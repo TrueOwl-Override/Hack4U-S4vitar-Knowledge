@@ -13,10 +13,17 @@ echo,$PWD,Variable with the current directory,echo $PWD
 echo,$OLDPWD,Variable with the previous directory,echo $OLDPWD
 echo,$TERM,Variable with the terminal type,echo $TERM
 echo,$HOSTNAME,Variable with the machine name (may be empty in zsh),echo $HOSTNAME
+echo,"-e ""\n""",\n is a line break; it needs the -e flag,"echo -e ""Hello\nWorld"""
+echo,"-e ""\t""",\t is a tab; it needs the -e flag,"echo -e ""Name\tAge"""
+echo,\e[1;34m,ANSI code: bold blue text (needs -e or $'...'),"echo -e ""\e[1;34mInfo\e[0m"""
+echo,\e[33m,ANSI code: yellow text,"echo -e ""\e[33mWarning\e[0m"""
+echo,\e[1;45m,ANSI code: bold text on a magenta background,"echo -e ""\e[1;45m Title \e[0m"""
+echo,\e[0m,Resets colors and styles to normal; close every color with it,"echo -e ""\e[31mError\e[0m"""
 cat,/etc/shells,File listing the shells installed and available,cat /etc/shells
 cat,/etc/passwd,"File with basic user info (UID, home, shell)",cat /etc/passwd
 cat,/proc/net/tcp,"Virtual file with the active TCP connections (IPs, ports and state) in hexadecimal",cat /proc/net/tcp
 cat,<< 'EOF',Heredoc: writes everything up to EOF into a file from the terminal,cat > /tmp/file.sh << 'EOF'\n...\nEOF
+cat,-A,"Shows hidden characters: $ at each line end, ^I for tabs and ^M for \r",cat -A file.txt
 grep,-v,Excludes the lines that match,"cat /etc/passwd | grep -v ""nologin"""
 grep,-E,Extended regex: lets you search several words separated by |,"cat /etc/passwd | grep -vE ""nologin|false"""
 grep,-vE,Excludes lines matching several patterns separated by | ([ is escaped with \),"grep -vE ""local|\["""
@@ -26,6 +33,8 @@ grep,-q,"Quiet: shows nothing, only sets the exit code","grep -q ""root"" /etc/p
 grep,-qE,Quiet + extended regex; good to validate formats like an IP,"echo ""$ip"" | grep -qE '^[0-9]{1,3}(\.[0-9]{1,3}){3}$'"
 grep,-oP,"-o shows only the matching part and -P enables Perl regex (\K drops what came before, (?=...) checks what comes after); this one extracts what's between brackets",grep -oP '\[\K.*?(?=\])' output.txt
 grep,-i,Ignores uppercase and lowercase when looking for matches,"grep -i ""error"" log.txt"
+grep,"[0-9]{1,3}",Regex quantifier: a digit repeated 1 to 3 times (one IP octet),"grep -oE '[0-9]{1,3}(\.[0-9]{1,3}){3}' file.txt"
+grep,\.,Escaped dot: matches a literal . (a bare . means any character),grep '192\.168' hosts.txt
 ps,aux,"Shows every process of every user, with its owner",ps aux | grep root | head
 ping,-c,Number of packets to send,ping -c 1 192.168.100.1
 ping,-W,Maximum seconds to wait for a reply,ping -c 1 -W 1 192.168.100.1
@@ -77,6 +86,7 @@ array=(1 2 3),${array[$key]:-0},"Reads a key's value, or 0 if that key doesn't e
 head,-n 1,Shows only the first line of the file or text,head -n 1 file.txt
 head,-c,Keeps the first N characters (bytes),cat /dev/urandom | tr -dc 'a-z' | head -c 16
 head,-1,Short form of head -n 1 (the first line),dig +short domain | head -1
+head,-10,Short form of head -n 10 (the first 10 lines),whois example.com | head -10
 $(( )),**,Raises to a power,echo $((2 ** 8))
 $(( )),/,"Divides, keeping only the integer part",echo $((10 / 3))
 bc,scale=2,Sets how many decimals bc uses,"echo ""scale=2; 10/3"" | bc"
@@ -93,6 +103,7 @@ tr,"' ' ','",Replaces spaces with commas,"echo ""a b c"" | tr ' ' ','"
 tr,':' ' ',"Replaces every "":"" with a space in the processed text","echo ""a:b:c"" | tr ':' ' '"
 tr,' ' '\n',Turns spaces into newlines,"echo ""a b c"" | tr ' ' '\n'"
 tr,-dc,Deletes everything that's NOT in the given set (delete complement),cat /dev/urandom | tr -dc 'a-zA-Z0-9' | head -c 16
+tr,-d '\r',Deletes carriage returns (\r) left by Windows line endings,curl -sI http://site | tr -d '\r'
 "$1, $2...",${1:-default},"Takes the first argument, or a default value if there isn't one",target=${1:-scanme.nmap.org}
 "$1, $2...",${10},"From argument 10 on, you need braces",echo ${10}
 rm,-r /tmp/$var,Careful: if the variable is empty it becomes rm -r /tmp; quote and check it,"rm -r ""/tmp/$dir"""
@@ -135,6 +146,7 @@ curl,--connect-timeout,Sets a maximum time to connect,curl --connect-timeout 2 h
 curl,-s,Silent mode: hides the progress bar and error messages,curl -s https://example.com
 curl,-X GET,"Sets the request's HTTP method (GET, POST, PUT...)",curl -s -X GET https://example.com
 curl,-I,Shows only the response headers (head),curl -s -I http://ip
+curl,-sI,Combines -s (silent) and -I (headers only),curl -sI https://example.com
 kill,-15,SIGTERM: ends the process in an orderly way (exit code 143),kill -15 $!
 kill,-9,Forces the process to end immediately (SIGKILL),kill -9 1234
 kill,%,Kills a job by its job number (after Ctrl + Z),kill %1
@@ -191,7 +203,9 @@ case,a|b),| acts as OR between patterns,"s|S|yes|YES) echo ""Accepted"" ;;"
 case,*.ext) [a-z]),"Patterns are globs, not regex: * any, ? one char, [...] a range","*.sh|*.bash) echo ""Bash"" ;;"
 case,;&,Runs the block and falls through to the next WITHOUT checking it (fall-through),critical) ... ;& high) ... ;;
 case,;;&,Runs the block and keeps checking the remaining patterns,80|443) ... ;;& 443) ... ;;
+case,m) command;;,Defines a pattern inside case and the block to run if it matches; ;; closes that block,"case $arg in m) echo ""option m"";; esac"
 sed,s/old/new/,Substitutes text (s/^/ / adds spaces at the start of each line),sed 's/HTTP/s4vitar/'
+sed,'/^$/d',Deletes empty lines (^$ is a line with nothing between start and end),sed '/^$/d' file.txt
 arp-scan,-I --localnet,"-I picks the interface, --localnet scans the whole local network",sudo arp-scan -I ens33 --localnet
 for,line in; do; done,Goes through the items of a list one by one and runs the block for each,for line in $(cat list.txt); do echo $line; done
 for,((i=0; i<10; i++)),C-style loop: start; condition; step,for ((i=0; i<10; i++)); do echo $i; done
@@ -213,3 +227,6 @@ apt,update,Refreshes the list of available packages from the repositories withou
 apt,upgrade,Installs updates for the packages you have installed (don't use it on Parrot),sudo apt upgrade
 apt,install,Installs one or more packages from the repositories,sudo apt install seclists
 /usr/share/seclists/,Discovery/Web-Content/directory-list-2.3-small.txt,Common wordlist of web directories for fuzzing,ffuf -u http://site/FUZZ -w /usr/share/seclists/Discovery/Web-Content/directory-list-2.3-small.txt
+select,PS3,Variable with the prompt select shows before reading the choice,"PS3=""Choose an option: """
+select,$REPLY,Holds the number the user typed in the select menu,"echo ""You typed $REPLY"""
+seq,1 10000,Generates every number from the first to the last value (here 1 to 10000),for port in $(seq 1 10000); do echo $port; done

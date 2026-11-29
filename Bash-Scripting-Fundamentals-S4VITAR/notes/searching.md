@@ -2,7 +2,7 @@
 
 > Find files anywhere on the system and locate where commands live.
 
-**Linux Commands** · **5** commands · **18** parameters  ·  [⬅ Back to index](../README.md)
+**Linux Commands** · **5** commands · **20** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -55,6 +55,8 @@ grep "error" log.txt
 | `-qE` | Quiet + extended regex; good to validate formats like an IP | `echo "$ip" \| grep -qE '^[0-9]{1,3}(\.[0-9]{1,3}){3}$'` |
 | `-oP` | -o shows only the matching part and -P enables Perl regex (\K drops what came before, (?=...) checks what comes after); this one extracts what's between brackets | `grep -oP '\[\K.*?(?=\])' output.txt` |
 | `-i` | Ignores uppercase and lowercase when looking for matches | `grep -i "error" log.txt` |
+| `[0-9]{1,3}` | Regex quantifier: a digit repeated 1 to 3 times (one IP octet) | `grep -oE '[0-9]{1,3}(\.[0-9]{1,3}){3}' file.txt` |
+| `\.` | Escaped dot: matches a literal . (a bare . means any character) | `grep '192\.168' hosts.txt` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 

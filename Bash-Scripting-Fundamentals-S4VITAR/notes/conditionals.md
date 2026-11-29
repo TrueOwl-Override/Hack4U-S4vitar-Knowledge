@@ -2,7 +2,7 @@
 
 > Make decisions with if and case.
 
-**Bash Scripting** · **8** commands · **34** parameters  ·  [⬅ Back to index](../README.md)
+**Bash Scripting** · **8** commands · **35** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -169,5 +169,6 @@ case $arg in m) echo "option m";; esac
 | `*.ext) [a-z])` | Patterns are globs, not regex: * any, ? one char, [...] a range | `*.sh\|*.bash) echo "Bash" ;;` |
 | `;&` | Runs the block and falls through to the next WITHOUT checking it (fall-through) | `critical) ... ;& high) ... ;;` |
 | `;;&` | Runs the block and keeps checking the remaining patterns | `80\|443) ... ;;& 443) ... ;;` |
+| `m) command;;` | Defines a pattern inside case and the block to run if it matches; ;; closes that block | `case $arg in m) echo "option m";; esac` |
 
 <sub>[⬆ Back to top](#commands)</sub>

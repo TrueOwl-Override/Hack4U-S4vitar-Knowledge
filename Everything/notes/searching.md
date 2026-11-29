@@ -2,7 +2,7 @@
 
 > Find files anywhere on the system and locate where commands live.
 
-**Linux Commands** · **6** commands · **33** parameters  ·  [⬅ Back to index](../README.md)
+**Linux Commands** · **6** commands · **35** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -76,6 +76,8 @@ grep "error" log.txt
 | `-qE` | Quiet + extended regex; good to validate formats like an IP | `echo "$ip" \| grep -qE '^[0-9]{1,3}(\.[0-9]{1,3}){3}$'` |
 | `-a` | Treats binary data (like a whole disk) as text; good for finding deleted text | `sudo grep -a -C 50 "a phrase" /dev/sdb1 > /media/usb/rescue.txt` |
 | `-l` | Shows only the names of the files that match | `grep -l "phrase" recup_dir*/*.txt` |
+| `[0-9]{1,3}` | Regex quantifier: a digit repeated 1 to 3 times (one IP octet) | `grep -oE '[0-9]{1,3}(\.[0-9]{1,3}){3}' file.txt` |
+| `\.` | Escaped dot: matches a literal . (a bare . means any character) | `grep '192\.168' hosts.txt` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 

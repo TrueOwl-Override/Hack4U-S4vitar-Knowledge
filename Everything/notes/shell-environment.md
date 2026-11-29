@@ -2,7 +2,7 @@
 
 > Shell settings, environment variables, aliases and handy history shortcuts.
 
-**Linux Commands** · **15** commands · **9** parameters  ·  [⬅ Back to index](../README.md)
+**Linux Commands** · **16** commands · **9** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -23,6 +23,7 @@
 | [`type`](#cmd-type) | Tells what a name is: builtin, keyword, alias or a file on disk |
 | [`shopt`](#cmd-shopt) | Turns shell options on or off (e.g. extglob for extended patterns) |
 | [`Ctrl + Z`](#cmd-ctrl-z) | Suspends the running process (resume with fg, kill it with kill %) |
+| [`zsh`](#cmd-zsh) | Zsh, an alternative shell to bash (arrays start at 1 and /dev/tcp doesn't work) |
 
 ---
 
@@ -251,6 +252,20 @@ Suspends the running process (resume with fg, kill it with kill %)
 
 ```bash
 Ctrl + Z
+```
+
+<sub>[⬆ Back to top](#commands)</sub>
+
+---
+
+<a id="cmd-zsh"></a>
+
+## `zsh`
+
+Zsh, an alternative shell to bash (arrays start at 1 and /dev/tcp doesn't work)
+
+```bash
+zsh
 ```
 
 <sub>[⬆ Back to top](#commands)</sub>

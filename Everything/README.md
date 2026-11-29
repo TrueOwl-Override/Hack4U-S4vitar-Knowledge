@@ -4,7 +4,7 @@
 
 **Everything I've learned from every course, mixed together and grouped by what it does, with copy-ready examples.**
 
-![Commands](https://img.shields.io/badge/commands-249-2ea44f?style=for-the-badge) ![Parameters](https://img.shields.io/badge/parameters-428-0969da?style=for-the-badge) ![Categories](https://img.shields.io/badge/categories-25-8250df?style=for-the-badge)
+![Commands](https://img.shields.io/badge/commands-252-2ea44f?style=for-the-badge) ![Parameters](https://img.shields.io/badge/parameters-442-0969da?style=for-the-badge) ![Categories](https://img.shields.io/badge/categories-25-8250df?style=for-the-badge)
 
 🌐 **Searchable web version:** [`docs/index.html`](docs/index.html)
 
@@ -25,9 +25,9 @@
 | 🔀 | **[Pipes, Redirection & Operators](notes/pipes-redirection-operators.md)** | `\|` `;` `&&` `\|\|` `&` `>` `>>` `2>/dev/null` `2>&1` `&>/dev/null` `exec` `disown` `<` `<<` `<<<` `\|&` `2>` `<(command)` `>(command)` `>&2` `\` |
 | 👤 | **[Users & Groups](notes/users-groups.md)** | `whoami` `id` `sudo` `su` `useradd` `usermod` `passwd` `groupadd` |
 | 🔐 | **[Permissions & Attributes](notes/permissions-attributes.md)** | `chmod` `chown` `chgrp` `lsattr` `chattr` `getcap` `setcap` |
-| 🐚 | **[Shell & Environment](notes/shell-environment.md)** | `bash` `export` `env` `tty` `alias` `!$` `!!` `!?` `Ctrl + L` `Tab` `Ctrl + C` `sh` `type` `shopt` `Ctrl + Z` |
+| 🐚 | **[Shell & Environment](notes/shell-environment.md)** | `bash` `export` `env` `tty` `alias` `!$` `!!` `!?` `Ctrl + L` `Tab` `Ctrl + C` `sh` `type` `shopt` `Ctrl + Z` `zsh` |
 | ⏱️ | **[Processes & Scheduling](notes/processes-scheduling.md)** | `ps` `kill` `fg` `sleep` `timeout` `time` `watch` `crontab` `pkill` `pgrep` |
-| 🌐 | **[Networking](notes/networking.md)** | `hostname` `ifconfig` `iwconfig` `ss` `lsof` `nc` `ncat` `ping` `ip` `dig` `arp-scan` `ipcalc` `ffuf` |
+| 🌐 | **[Networking](notes/networking.md)** | `hostname` `ifconfig` `iwconfig` `ss` `lsof` `nc` `ncat` `ping` `ip` `dig` `arp-scan` `ipcalc` `ffuf` `whois` |
 | 🔑 | **[SSH & Remote Access](notes/ssh-remote-access.md)** | `ssh` `sshpass` `ssh-keygen` `ssh-copy-id` |
 | 🧬 | **[Binary, Encoding & Compression](notes/binary-encoding-compression.md)** | `strings` `xxd` `ghex` `base64` `md5sum` `bc` `7z` `dd` `hexedit` `dump` `extundelete` `restore` `ext4magic` `photorec` `debugfs` `tar` |
 | 📦 | **[System & Packages](notes/system-packages.md)** | `apt` `parrot-upgrade` `reboot` `neofetch` `uname` `uptime` `date` `notify-send` `dunst` `mount` `umount` `lsblk` `fstrim` `df` `sync` `mkfs.ext4` `blkdiscard` `nvme` `systemctl` |
@@ -43,7 +43,7 @@
 | ➗ | **[Operators](notes/operators.md)** | `=` `+=` `+ - *` `%` `-eq` `-ne` `-gt` `-lt` `-le` `-ge` `==` `!` `**` `/` |
 | 🎯 | **[Arguments & Options](notes/arguments-options.md)** | `$0` `$1, $2...` `$#` `$*` `getopts` `$@` `shift` |
 | 🔀 | **[Conditionals](notes/conditionals.md)** | `if` `case` `test` `[` `true` `false` `[[ ]]` `BASH_REMATCH` |
-| 🔁 | **[Loops & Sequences](notes/loops-sequences.md)** | `for` `while` `seq` `{0000..9999}` `break` `until` `continue` |
+| 🔁 | **[Loops & Sequences](notes/loops-sequences.md)** | `for` `while` `seq` `{0000..9999}` `break` `until` `continue` `select` |
 | 🧩 | **[Functions & Signals](notes/functions-signals.md)** | `function name(){ commands }` `trap` `return` |
 | ⚙️ | **[Jobs, Temp Files & Terminal](notes/jobs-temp-files-terminal.md)** | `wait` `mktemp` `tput` |
 | 🌐 | **[Networking in Bash](notes/networking-in-bash.md)** | `/dev/tcp/$ip/$port` `curl` |

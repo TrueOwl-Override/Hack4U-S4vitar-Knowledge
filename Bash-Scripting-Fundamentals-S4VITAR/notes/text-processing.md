@@ -2,7 +2,7 @@
 
 > Filter, cut, transform and sort text coming from files or other commands.
 
-**Linux Commands** · **10** commands · **31** parameters  ·  [⬅ Back to index](../README.md)
+**Linux Commands** · **10** commands · **39** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -47,6 +47,12 @@ echo "Hello world"
 | `$OLDPWD` | Variable with the previous directory | `echo $OLDPWD` |
 | `$TERM` | Variable with the terminal type | `echo $TERM` |
 | `$HOSTNAME` | Variable with the machine name (may be empty in zsh) | `echo $HOSTNAME` |
+| `-e "\n"` | \n is a line break; it needs the -e flag | `echo -e "Hello\nWorld"` |
+| `-e "\t"` | \t is a tab; it needs the -e flag | `echo -e "Name\tAge"` |
+| `\e[1;34m` | ANSI code: bold blue text (needs -e or $'...') | `echo -e "\e[1;34mInfo\e[0m"` |
+| `\e[33m` | ANSI code: yellow text | `echo -e "\e[33mWarning\e[0m"` |
+| `\e[1;45m` | ANSI code: bold text on a magenta background | `echo -e "\e[1;45m Title \e[0m"` |
+| `\e[0m` | Resets colors and styles to normal; close every color with it | `echo -e "\e[31mError\e[0m"` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 
@@ -88,6 +94,7 @@ echo "a:b:c" | tr ':' ' '
 | `':' ' '` | Replaces every ":" with a space in the processed text | `echo "a:b:c" \| tr ':' ' '` |
 | `' ' '\n'` | Turns spaces into newlines | `echo "a b c" \| tr ' ' '\n'` |
 | `-dc` | Deletes everything that's NOT in the given set (delete complement) | `cat /dev/urandom \| tr -dc 'a-zA-Z0-9' \| head -c 16` |
+| `-d '\r'` | Deletes carriage returns (\r) left by Windows line endings | `curl -sI http://site \| tr -d '\r'` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 
@@ -214,5 +221,6 @@ sed 's/old/new/g' file.txt
 | Parameter | What it does | Example |
 |:--|:--|:--|
 | `s/old/new/` | Substitutes text (s/^/ / adds spaces at the start of each line) | `sed 's/HTTP/s4vitar/'` |
+| `'/^$/d'` | Deletes empty lines (^$ is a line with nothing between start and end) | `sed '/^$/d' file.txt` |
 
 <sub>[⬆ Back to top](#commands)</sub>

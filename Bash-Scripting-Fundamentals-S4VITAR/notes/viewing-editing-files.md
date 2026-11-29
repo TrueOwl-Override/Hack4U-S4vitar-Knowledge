@@ -2,7 +2,7 @@
 
 > Read files in the terminal, page through output, compare files and edit text.
 
-**Linux Commands** · **6** commands · **11** parameters  ·  [⬅ Back to index](../README.md)
+**Linux Commands** · **6** commands · **13** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -33,6 +33,7 @@ cat notes.txt
 | `/etc/passwd` | File with basic user info (UID, home, shell) | `cat /etc/passwd` |
 | `/proc/net/tcp` | Virtual file with the active TCP connections (IPs, ports and state) in hexadecimal | `cat /proc/net/tcp` |
 | `<< 'EOF'` | Heredoc: writes everything up to EOF into a file from the terminal | `cat > /tmp/file.sh << 'EOF'\n...\nEOF` |
+| `-A` | Shows hidden characters: $ at each line end, ^I for tabs and ^M for \r | `cat -A file.txt` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 
@@ -53,6 +54,7 @@ head -n 1 file.txt
 | `-n 1` | Shows only the first line of the file or text | `head -n 1 file.txt` |
 | `-c` | Keeps the first N characters (bytes) | `cat /dev/urandom \| tr -dc 'a-z' \| head -c 16` |
 | `-1` | Short form of head -n 1 (the first line) | `dig +short domain \| head -1` |
+| `-10` | Short form of head -n 10 (the first 10 lines) | `whois example.com \| head -10` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 

@@ -96,6 +96,7 @@ Shell & Environment,sh,"Runs a script with sh, ignoring its shebang (sh is often
 Shell & Environment,type,"Tells what a name is: builtin, keyword, alias or a file on disk",type [[
 Shell & Environment,shopt,Turns shell options on or off (e.g. extglob for extended patterns),shopt -s extglob
 Shell & Environment,Ctrl + Z,"Suspends the running process (resume with fg, kill it with kill %)",Ctrl + Z
+Shell & Environment,zsh,"Zsh, an alternative shell to bash (arrays start at 1 and /dev/tcp doesn't work)",zsh
 Processes & Scheduling,ps,Shows the processes running on the system,ps
 Processes & Scheduling,kill,Ends a process by its PID,kill 1234
 Processes & Scheduling,fg,Brings a background process back to the foreground,sleep 60 & then fg
@@ -119,6 +120,7 @@ Networking,dig,Resolves a domain's IP (DNS lookup),dig +short scanme.nmap.org
 Networking,arp-scan,Lists the devices connected to the network,sudo arp-scan -I ens33 --localnet
 Networking,ipcalc,Works out a network's host range (already discounts network and broadcast),ipcalc 192.168.1.0/24
 Networking,ffuf,"Fast web fuzzer: tries every word of a wordlist in place of FUZZ (directories, params, subdomains)",ffuf -u http://10.10.10.5/FUZZ -w directory-list-2.3-small.txt
+Networking,whois,"Shows a domain's registration info (registrar, dates, name servers)",whois example.com
 SSH & Remote Access,ssh,"Connects remotely and securely to another machine over the network, using a password or an SSH key",ssh user@192.168.1.10
 SSH & Remote Access,sshpass,Passes the SSH password directly in the command; handy for automation,sshpass -p 'my_password' ssh user@192.168.1.10
 SSH & Remote Access,ssh-keygen,Generates an SSH key pair (public and private) to log in without a password,ssh-keygen -t ed25519
@@ -237,6 +239,7 @@ Loops & Sequences,{0000..9999},"Brace expansion: generates a sequence of values 
 Loops & Sequences,break,Leaves only the current loop; the script keeps running after it,"while true; do break; done; echo ""out of the loop"""
 Loops & Sequences,until,Repeats a block of code until a condition becomes true (the opposite of while),"until ping -c 1 -W 1 ""$ip"" &>/dev/null; do sleep 1; done"
 Loops & Sequences,continue,Skips the rest of the current iteration and jumps to the next one,for i in {1..5}; do [[ $i -eq 3 ]] && continue; echo $i; done
+Loops & Sequences,select,"Builds a numbered menu from a list and loops reading the choice; leave it with break","select opt in Scan Exit; do echo $opt; break; done"
 Functions & Signals,function name(){ commands },Defines a custom function that groups several commands under one name,"function greet(){ echo ""Hello $1""; }"
 Functions & Signals,trap,Catches a signal (like Ctrl+C) and runs a function instead of stopping the script right away,trap ctrl_c INT
 Functions & Signals,return,Leaves the function (optionally with an exit code) without ending the script,"(( i == 3 )) && { echo ""found 3""; return; }"

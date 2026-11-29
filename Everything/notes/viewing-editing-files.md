@@ -2,7 +2,7 @@
 
 > Read files in the terminal, page through output, compare files and edit text.
 
-**Linux Commands** · **11** commands · **35** parameters  ·  [⬅ Back to index](../README.md)
+**Linux Commands** · **11** commands · **37** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -50,6 +50,7 @@ cat notes.txt
 | `~/.ssh/authorized_keys` | File with the SSH public keys allowed to log into that account without a password | `cat ~/.ssh/authorized_keys` |
 | `/proc/net/tcp` | Virtual file with the active TCP connections (IPs, ports and state) in hexadecimal | `cat /proc/net/tcp` |
 | `<< 'EOF'` | Heredoc: writes everything up to EOF into a file from the terminal | `cat > /tmp/file.sh << 'EOF'\n...\nEOF` |
+| `-A` | Shows hidden characters: $ at each line end, ^I for tabs and ^M for \r | `cat -A file.txt` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 
@@ -105,6 +106,7 @@ head -n 1 file.txt
 | `-n -3` | With a negative number, shows everything except the last 3 lines | `cat /etc/hosts \| head -n -3` |
 | `-c` | Keeps the first N characters (bytes) | `cat /dev/urandom \| tr -dc 'a-z' \| head -c 16` |
 | `-1` | Short form of head -n 1 (the first line) | `dig +short domain \| head -1` |
+| `-10` | Short form of head -n 10 (the first 10 lines) | `whois example.com \| head -10` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 

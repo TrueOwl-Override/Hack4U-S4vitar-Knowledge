@@ -2,7 +2,7 @@
 
 > Repeat work with for and while, and generate sequences to loop over.
 
-**Bash Scripting** · **7** commands · **9** parameters  ·  [⬅ Back to index](../README.md)
+**Bash Scripting** · **8** commands · **12** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -15,6 +15,7 @@
 | [`continue`](#cmd-continue) | Skips the rest of the current iteration and jumps to the next one |
 | [`{0000..9999}`](#cmd-0000-9999) | Brace expansion: generates a sequence of values (here 0000 to 9999), useful as a counter in loops |
 | [`break`](#cmd-break) | Leaves only the current loop; the script keeps running after it |
+| [`select`](#cmd-select) | Builds a numbered menu from a list and loops reading the choice; leave it with break |
 
 ---
 
@@ -27,6 +28,10 @@ Generates a sequence of numbers within a range, handy for loops
 ```bash
 seq 1 10
 ```
+
+| Parameter | What it does | Example |
+|:--|:--|:--|
+| `1 10000` | Generates every number from the first to the last value (here 1 to 10000) | `for port in $(seq 1 10000); do echo $port; done` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 
@@ -135,5 +140,24 @@ while true; do break; done; echo "out of the loop"
 | Parameter | What it does | Example |
 |:--|:--|:--|
 | `2` | Leaves 2 nested loops at once (break N leaves N loops) | `for h in $hosts; do for p in $ports; do break 2; done; done` |
+
+<sub>[⬆ Back to top](#commands)</sub>
+
+---
+
+<a id="cmd-select"></a>
+
+## `select`
+
+Builds a numbered menu from a list and loops reading the choice; leave it with break
+
+```bash
+select opt in Scan Exit; do echo $opt; break; done
+```
+
+| Parameter | What it does | Example |
+|:--|:--|:--|
+| `PS3` | Variable with the prompt select shows before reading the choice | `PS3="Choose an option: "` |
+| `$REPLY` | Holds the number the user typed in the select menu | `echo "You typed $REPLY"` |
 
 <sub>[⬆ Back to top](#commands)</sub>

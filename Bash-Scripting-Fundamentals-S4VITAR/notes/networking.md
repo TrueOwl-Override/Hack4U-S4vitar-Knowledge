@@ -2,7 +2,7 @@
 
 > Network interfaces, open ports and sockets, and raw connections with netcat.
 
-**Linux Commands** · **11** commands · **11** parameters  ·  [⬅ Back to index](../README.md)
+**Linux Commands** · **12** commands · **11** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -19,6 +19,7 @@
 | [`arp-scan`](#cmd-arp-scan) | Lists the devices connected to the network |
 | [`ipcalc`](#cmd-ipcalc) | Works out a network's host range (already discounts network and broadcast) |
 | [`ffuf`](#cmd-ffuf) | Fast web fuzzer: tries every word of a wordlist in place of FUZZ (directories, params, subdomains) |
+| [`whois`](#cmd-whois) | Shows a domain's registration info (registrar, dates, name servers) |
 
 ---
 
@@ -202,6 +203,20 @@ Fast web fuzzer: tries every word of a wordlist in place of FUZZ (directories, p
 
 ```bash
 ffuf -u http://10.10.10.5/FUZZ -w directory-list-2.3-small.txt
+```
+
+<sub>[⬆ Back to top](#commands)</sub>
+
+---
+
+<a id="cmd-whois"></a>
+
+## `whois`
+
+Shows a domain's registration info (registrar, dates, name servers)
+
+```bash
+whois example.com
 ```
 
 <sub>[⬆ Back to top](#commands)</sub>
