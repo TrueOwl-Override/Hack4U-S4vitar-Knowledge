@@ -23,6 +23,12 @@ Everything from every course, all mixed together and grouped by what it does (no
 |:--|:--|
 | 🧪 **[Practice Scripts](Practice-Scripts/README.md)** | Real Bash scripts I wrote while learning |
 
+## 🗂️ Helper Files
+
+| Section | What's inside |
+|:--|:--|
+| 🗂️ **[Helper Files](Helper-Files/README.md)** | Sample input files (like logs) to test the practice scripts |
+
 ## 🛠️ How it works
 
 Every course section (and Everything) is generated from its own CSVs:

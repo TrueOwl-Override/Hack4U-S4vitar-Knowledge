@@ -1,0 +1,30 @@
+Jul 14 10:23:01 server sshd[1234]: Failed password for admin from 192.168.1.50 port 54321 ssh2
+Jul 14 10:23:05 server sshd[1235]: Failed password for invalid user test from 10.10.14.5 port 44123 ssh2
+Jul 14 10:23:08 server sshd[1236]: Accepted password for root from 172.16.0.1 port 33210 ssh2
+Jul 14 10:23:12 server sshd[1237]: Failed password for admin from 192.168.1.50 port 54322 ssh2
+Jul 14 10:23:15 server sshd[1238]: Failed password for root from 10.10.14.5 port 44124 ssh2
+Jul 14 10:23:20 server sshd[1239]: Accepted password for security from 192.168.1.100 port 55555 ssh2
+Jul 14 10:23:25 server sshd[1240]: Failed password for invalid user admin from 10.10.14.5 port 44125 ssh2
+Jul 14 10:23:31 server sshd[1241]: Failed password for invalid user oracle from 10.10.14.5 port 44126 ssh2
+Jul 14 10:23:36 server sshd[1242]: Failed password for root from 10.10.14.5 port 44127 ssh2
+Jul 14 10:23:44 server sshd[1243]: Accepted password for admin from 192.168.1.50 port 54323 ssh2
+Jul 14 10:24:02 server sshd[1244]: Failed password for invalid user guest from 172.16.0.23 port 40110 ssh2
+Jul 14 10:24:09 server sshd[1245]: Failed password for invalid user guest from 172.16.0.23 port 40111 ssh2
+Jul 14 10:24:17 server sshd[1246]: Failed password for root from 10.10.14.5 port 44128 ssh2
+Jul 14 10:24:30 server sshd[1247]: Accepted password for backup from 192.168.1.120 port 50122 ssh2
+Jul 14 10:25:03 server sshd[1248]: Failed password for security from 192.168.1.100 port 55556 ssh2
+Jul 14 10:25:11 server sshd[1249]: Accepted password for security from 192.168.1.100 port 55557 ssh2
+Jul 14 10:26:40 server sshd[1250]: Failed password for invalid user mysql from 10.10.14.8 port 38801 ssh2
+Jul 14 10:26:42 server sshd[1251]: Failed password for invalid user postgres from 10.10.14.8 port 38802 ssh2
+Jul 14 10:26:44 server sshd[1252]: Failed password for invalid user ftp from 10.10.14.8 port 38803 ssh2
+Jul 14 10:26:46 server sshd[1253]: Failed password for root from 10.10.14.8 port 38804 ssh2
+Jul 14 10:27:15 server sshd[1254]: Accepted password for root from 172.16.0.1 port 33211 ssh2
+Jul 14 10:28:01 server sshd[1255]: Failed password for backup from 192.168.1.120 port 50123 ssh2
+Jul 14 10:28:22 server sshd[1256]: Failed password for root from 10.10.14.5 port 44129 ssh2
+Jul 14 10:28:25 server sshd[1257]: Failed password for root from 10.10.14.5 port 44130 ssh2
+Jul 14 10:28:29 server sshd[1258]: Accepted password for root from 10.10.14.5 port 44131 ssh2
+Jul 14 10:30:10 server sshd[1259]: Failed password for invalid user test from 172.16.0.23 port 40112 ssh2
+Jul 14 10:31:48 server sshd[1260]: Accepted password for admin from 192.168.1.50 port 54324 ssh2
+Jul 14 10:33:05 server sshd[1261]: Failed password for admin from 10.10.14.8 port 38805 ssh2
+Jul 14 10:33:07 server sshd[1262]: Failed password for admin from 10.10.14.8 port 38806 ssh2
+Jul 14 10:35:52 server sshd[1263]: Accepted password for backup from 192.168.1.120 port 50124 ssh2
