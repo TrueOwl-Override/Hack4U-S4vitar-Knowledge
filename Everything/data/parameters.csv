@@ -156,6 +156,7 @@ find,-exec ... {} \;,Runs a command on each file found ({} is the file),find fol
 uniq,-u,"Shows only completely unique lines, the ones that never repeat",sort data.txt | uniq -u
 uniq,-c,Counts how many times each line repeats,sort ips.txt | uniq -c
 base64,-d,Decodes Base64 text back to its original form,"echo ""aG9sYQ=="" | base64 -d"
+base64,-w0,Doesn't wrap the output: the whole Base64 string on one line,cat file.bin | base64 -w0
 tr,'[A-Za-z]' '[N-ZA-Mn-za-m]',"Replaces each letter with the one 13 positions ahead, applying the ROT13 cipher","echo ""Uryyb"" | tr '[A-Za-z]' '[N-ZA-Mn-za-m]'"
 tr,-d ' ',Deletes every space from the processed text,"echo ""h o l a"" | tr -d ' '"
 tr,"' ' ','",Replaces spaces with commas,"echo ""a b c"" | tr ' ' ','"
@@ -249,6 +250,7 @@ declare,-i,"Makes the variable an integer, so its value is treated as a number",
 declare,-a,Declares the variable as an array,declare -a my_array=(1 2 3 4)
 declare,-r,Makes the variable read-only; changing it gives a readonly variable error,"declare -r name=""test"""
 declare,-A,Declares an associative array (keys are text instead of numbers),declare -A students; students[marcelo]=30; echo ${students[marcelo]}
+declare,-p,Shows how a variable is declared (its attributes and value),declare -p my_array
 array=(1 2 3),$array,"Without an index, shows only the first element",echo $my_array
 array=(1 2 3),${array[@]},Shows all the elements,echo ${my_array[@]}
 array=(1 2 3),${#array[@]},Gives the total number of elements,echo ${#my_array[@]}
@@ -297,6 +299,17 @@ let,-=,Subtracts a value from what the variable already holds; without let it gi
 "variable=""Hello""",${var^},Capitalizes the first letter,echo ${name^}
 "variable=""Hello""","${var,,}",Converts the whole value to lowercase,"echo ${name,,}"
 "variable=""Hello""","${var,}",Lowercases the first letter,"echo ${name,}"
+"variable=""Hello""",${var:+value},"Uses 'value' only if the variable has content, otherwise nothing",echo ${debug:+--verbose}
+"variable=""Hello""",${var:?message},Stops the script with 'message' if the variable is empty or unset,"target=${1:?Usage: $0 <ip>}"
+"variable=""Hello""",${var-value},Uses 'value' only if the variable is unset (an empty value is kept),echo ${name-guest}
+"variable=""Hello""",${var=value},Assigns 'value' only if the variable is unset (an empty value is kept),echo ${name=guest}
+"variable=""Hello""",${!var},Indirect expansion: reads the variable whose name is stored in var,"ref=""HOME""; echo ${!ref}"
+"variable=""Hello""",${!prefix@},Lists the names of every variable that starts with prefix,echo ${!SCAN_@}
+"variable=""Hello""",${var@U},Converts the whole value to uppercase (like ^^),echo ${name@U}
+"variable=""Hello""",${var@u},Capitalizes the first letter (like ^),echo ${name@u}
+"variable=""Hello""",${var@Q},"Prints the value quoted, ready to reuse as shell input",echo ${text@Q}
+"variable=""Hello""",${var@a},Shows the variable's attributes (i integer; r read-only; a array...),echo ${counter@a}
+"variable=""Hello""",${var@A},Prints a declare command that recreates the variable,echo ${counter@A}
 $variable or ${variable},"""$variable text""",Sticks fixed text right after a variable's value,"echo ""$bad_plays]"""
 $(( )),+ - *,"Add, subtract and multiply inside the arithmetic expansion",echo $((5 + 3)) $((5 - 3)) $((5 * 3))
 $(( )),%,"Modulo: the remainder of a division, for example to limit a random number to a range",echo $(($RANDOM % 37))
@@ -368,6 +381,7 @@ curl,-w,"Chooses what to print, e.g. %{http_code} for the HTTP code","curl -s -o
 curl,--connect-timeout,Sets a maximum time to connect,curl --connect-timeout 2 http://ip
 curl,-I,Shows only the response headers (head),curl -s -I http://ip
 curl,-sI,Combines -s (silent) and -I (headers only),curl -sI https://example.com
+curl,-x,Sends the request through a proxy,curl -x http://127.0.0.1:8080 http://site
 vi,V,"In Vim, selects whole lines (visual line mode)",V (then move with j/k)
 vi,> / <,"In Vim, indents (>) or unindents (<) the selected lines","V, select the lines, then >"
 vi,y,"In Vim, copies (yanks) the selected lines","V, select the lines, then y"

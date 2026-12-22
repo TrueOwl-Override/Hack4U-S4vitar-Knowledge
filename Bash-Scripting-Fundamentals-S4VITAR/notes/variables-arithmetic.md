@@ -2,7 +2,7 @@
 
 > Store values in variables, read them back and do math with them.
 
-**Bash Scripting** · **10** commands · **55** parameters  ·  [⬅ Back to index](../README.md)
+**Bash Scripting** · **11** commands · **69** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -18,6 +18,7 @@
 | [`IFS`](#cmd-ifs) | Variable that sets the separator Bash uses to split text (default: space) |
 | [`(( ))`](#cmd-sym-40-40-41-41) | Arithmetic evaluation; handy to increment counters without $ |
 | [`mapfile`](#cmd-mapfile) | Reads lines of input into an array, one element per line |
+| [`$RANDOM`](#cmd-random) | Returns a random number between 0 and 32767 each time it's read |
 
 ---
 
@@ -35,6 +36,9 @@ declare -i counter=0
 |:--|:--|:--|
 | `-a` | Declares the variable as an array | `declare -a my_array=(1 2 3 4)` |
 | `-A` | Declares an associative array (keys are text instead of numbers) | `declare -A students; students[marcelo]=30; echo ${students[marcelo]}` |
+| `-i` | Makes the variable an integer, so its value is treated as a number | `declare -i counter=0` |
+| `-r` | Makes the variable read-only; changing it gives a readonly variable error | `declare -r name="test"` |
+| `-p` | Shows how a variable is declared (its attributes and value) | `declare -p my_array` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 
@@ -105,6 +109,17 @@ greeting="Hello"; echo $greeting
 | `${var^}` | Capitalizes the first letter | `echo ${name^}` |
 | `${var,,}` | Converts the whole value to lowercase | `echo ${name,,}` |
 | `${var,}` | Lowercases the first letter | `echo ${name,}` |
+| `${var:+value}` | Uses 'value' only if the variable has content, otherwise nothing | `echo ${debug:+--verbose}` |
+| `${var:?message}` | Stops the script with 'message' if the variable is empty or unset | `target=${1:?Usage: $0 <ip>}` |
+| `${var-value}` | Uses 'value' only if the variable is unset (an empty value is kept) | `echo ${name-guest}` |
+| `${var=value}` | Assigns 'value' only if the variable is unset (an empty value is kept) | `echo ${name=guest}` |
+| `${!var}` | Indirect expansion: reads the variable whose name is stored in var | `ref="HOME"; echo ${!ref}` |
+| `${!prefix@}` | Lists the names of every variable that starts with prefix | `echo ${!SCAN_@}` |
+| `${var@U}` | Converts the whole value to uppercase (like ^^) | `echo ${name@U}` |
+| `${var@u}` | Capitalizes the first letter (like ^) | `echo ${name@u}` |
+| `${var@Q}` | Prints the value quoted, ready to reuse as shell input | `echo ${text@Q}` |
+| `${var@a}` | Shows the variable's attributes (i integer; r read-only; a array...) | `echo ${counter@a}` |
+| `${var@A}` | Prints a declare command that recreates the variable | `echo ${counter@A}` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 
@@ -238,5 +253,19 @@ mapfile -t hosts < hosts.txt
 |:--|:--|:--|
 | `-t` | Removes the trailing newline from each line it stores | `mapfile -t lines < <(cat /etc/hosts)` |
 | `--help` | Shows mapfile's help (it's a builtin, so it has no man page of its own) | `mapfile --help` |
+
+<sub>[⬆ Back to top](#commands)</sub>
+
+---
+
+<a id="cmd-random"></a>
+
+## `$RANDOM`
+
+Returns a random number between 0 and 32767 each time it's read
+
+```bash
+echo $RANDOM
+```
 
 <sub>[⬆ Back to top](#commands)</sub>

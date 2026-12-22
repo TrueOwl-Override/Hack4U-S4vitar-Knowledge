@@ -2,7 +2,7 @@
 
 > Special device files and system paths you read from or write to.
 
-**Linux Commands** · **8** commands · **1** parameters  ·  [⬅ Back to index](../README.md)
+**Linux Commands** · **9** commands · **1** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -16,6 +16,7 @@
 | [`/usr/share/seclists/`](#cmd-usr-share-seclists) | Default SecLists folder (wordlists for fuzzing and brute force) after apt install seclists |
 | [`/opt/`](#cmd-opt) | Folder for optional third-party software installed by hand |
 | [`/var/log/auth.log`](#cmd-var-log-auth-log) | Log of logins, sudo use and SSH attempts (Debian-based systems) |
+| [`/bin/bash`](#cmd-bin-bash) | Path of the Bash binary (the one the shebang points to) |
 
 ---
 
@@ -129,6 +130,20 @@ Log of logins, sudo use and SSH attempts (Debian-based systems)
 
 ```bash
 grep "Failed password" /var/log/auth.log
+```
+
+<sub>[⬆ Back to top](#commands)</sub>
+
+---
+
+<a id="cmd-bin-bash"></a>
+
+## `/bin/bash`
+
+Path of the Bash binary (the one the shebang points to)
+
+```bash
+ls -l /bin/bash
 ```
 
 <sub>[⬆ Back to top](#commands)</sub>

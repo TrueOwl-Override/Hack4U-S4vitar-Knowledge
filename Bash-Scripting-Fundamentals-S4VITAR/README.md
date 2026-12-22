@@ -4,7 +4,7 @@
 
 **My notes from S4vitar's Bash scripting fundamentals course: commands, parameters and scripting, grouped by what they do, with copy-ready examples.**
 
-![Commands](https://img.shields.io/badge/commands-166-2ea44f?style=for-the-badge) ![Parameters](https://img.shields.io/badge/parameters-269-0969da?style=for-the-badge) ![Categories](https://img.shields.io/badge/categories-24-8250df?style=for-the-badge)
+![Commands](https://img.shields.io/badge/commands-171-2ea44f?style=for-the-badge) ![Parameters](https://img.shields.io/badge/parameters-286-0969da?style=for-the-badge) ![Categories](https://img.shields.io/badge/categories-24-8250df?style=for-the-badge)
 
 🌐 **Searchable web version:** [`docs/index.html`](docs/index.html)
 
@@ -29,16 +29,16 @@
 | ⏱️ | **[Processes & Scheduling](notes/processes-scheduling.md)** | `ps` `timeout` `pkill` `kill` `sleep` `pgrep` |
 | 🌐 | **[Networking](notes/networking.md)** | `ping` `hostname` `ip` `dig` `ifconfig` `nc` `lsof` `ss` `arp-scan` `ipcalc` `ffuf` `whois` |
 | 🔑 | **[SSH & Remote Access](notes/ssh-remote-access.md)** | `ssh-keygen` |
-| 🧬 | **[Binary, Encoding & Compression](notes/binary-encoding-compression.md)** | `bc` `strings` `dd` `hexedit` `xxd` `md5sum` `hashid` `hash-identifier` |
+| 🧬 | **[Binary, Encoding & Compression](notes/binary-encoding-compression.md)** | `bc` `strings` `dd` `hexedit` `xxd` `md5sum` `hashid` `hash-identifier` `base64` |
 | 📦 | **[System & Packages](notes/system-packages.md)** | `uname` `uptime` `date` `apt` `notify-send` `dunst` `paru` |
-| 🗂️ | **[System & Device Files](notes/system-device-files.md)** | `/dev/null` `/dev/zero` `/dev/urandom` `/etc/` `/tmp/` `/usr/share/seclists/` `/opt/` `/var/log/auth.log` |
+| 🗂️ | **[System & Device Files](notes/system-device-files.md)** | `/dev/null` `/dev/zero` `/dev/urandom` `/etc/` `/tmp/` `/usr/share/seclists/` `/opt/` `/var/log/auth.log` `/bin/bash` |
 
 ### 🐚 Bash Scripting
 
 | | Category | Commands |
 |:-:|:--|:--|
-| 📜 | **[Script Basics](notes/script-basics.md)** | `(command)` `$()` `$$` `exit` `#!/bin/bash` `./script.sh` `source` `set` `$!` `$_` `$SECONDS` `$BASHPID` `{ }` |
-| 📦 | **[Variables & Arithmetic](notes/variables-arithmetic.md)** | `declare` `array=(1 2 3)` `variable="Hello"` `$(( ))` `$variable or ${variable}` `unset` `read` `IFS` `(( ))` `mapfile` |
+| 📜 | **[Script Basics](notes/script-basics.md)** | `(command)` `$()` `$$` `exit` `#!/bin/bash` `./script.sh` `source` `set` `$!` `$_` `$SECONDS` `$BASHPID` `{ }` `:` |
+| 📦 | **[Variables & Arithmetic](notes/variables-arithmetic.md)** | `declare` `array=(1 2 3)` `variable="Hello"` `$(( ))` `$variable or ${variable}` `unset` `read` `IFS` `(( ))` `mapfile` `$RANDOM` |
 | ➗ | **[Operators](notes/operators.md)** | `**` `/` `!` `%` |
 | 🎯 | **[Arguments & Options](notes/arguments-options.md)** | `$0` `$1, $2...` `$@` `shift` `$#` `$*` |
 | 🔀 | **[Conditionals](notes/conditionals.md)** | `if` `test` `[` `true` `false` `[[ ]]` `BASH_REMATCH` `case` |
@@ -46,7 +46,7 @@
 | 🧩 | **[Functions & Signals](notes/functions-signals.md)** | `function name(){ commands }` `return` |
 | ⚙️ | **[Jobs, Temp Files & Terminal](notes/jobs-temp-files-terminal.md)** | `wait` `tput` `mktemp` |
 | 🌐 | **[Networking in Bash](notes/networking-in-bash.md)** | `/dev/tcp/$ip/$port` `curl` |
-| 🛠️ | **[Helper Tools](notes/helper-tools.md)** | `bat` `python` |
+| 🛠️ | **[Helper Tools](notes/helper-tools.md)** | `bat` `python` `php` |
 
 ## 🛠️ How to update
 

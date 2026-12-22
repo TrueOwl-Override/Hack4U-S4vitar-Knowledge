@@ -2,7 +2,7 @@
 
 > Open TCP connections from pure Bash and make HTTP requests.
 
-**Bash Scripting** · **2** commands · **9** parameters  ·  [⬅ Back to index](../README.md)
+**Bash Scripting** · **2** commands · **10** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -51,5 +51,6 @@ curl -s -X GET https://example.com
 | `-X GET` | Sets the request's HTTP method (GET, POST, PUT...) | `curl -s -X GET https://example.com` |
 | `-I` | Shows only the response headers (head) | `curl -s -I http://ip` |
 | `-sI` | Combines -s (silent) and -I (headers only) | `curl -sI https://example.com` |
+| `-x` | Sends the request through a proxy | `curl -x http://127.0.0.1:8080 http://site` |
 
 <sub>[⬆ Back to top](#commands)</sub>

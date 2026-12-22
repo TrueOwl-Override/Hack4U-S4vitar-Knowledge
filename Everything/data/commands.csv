@@ -172,6 +172,7 @@ System & Device Files,/tmp/,Temporary folder any user can write to; it's emptied
 System & Device Files,/usr/share/seclists/,Default SecLists folder (wordlists for fuzzing and brute force) after apt install seclists,ls /usr/share/seclists/
 System & Device Files,/opt/,Folder for optional third-party software installed by hand,ls /opt/
 System & Device Files,/var/log/auth.log,"Log of logins, sudo use and SSH attempts (Debian-based systems)","grep ""Failed password"" /var/log/auth.log"
+System & Device Files,/bin/bash,Path of the Bash binary (the one the shebang points to),ls -l /bin/bash
 Git,git clone,"Downloads a full copy of a remote repository (like GitHub), with all its files and history",git clone https://github.com/user/project.git
 Git,git log,"Lists every commit in the project with its ID, author, date and message",git log
 Git,git show,Shows the details and changes applied in a specific commit,git show a1b2c3d
@@ -195,6 +196,7 @@ Script Basics,$_,Last argument of the previous command,mkdir /tmp/x; cd $_
 Script Basics,$SECONDS,Seconds elapsed since the shell started,"echo ""$SECONDS seconds"""
 Script Basics,$BASHPID,"Real PID of the process, also inside subshells",echo $BASHPID
 Script Basics,{ },Groups commands in the current shell (variables persist; needs ; before }),{ cmd1; cmd2; }
+Script Basics,:,Null command: does nothing and always returns 0 (handy for while : or : ${var:=value}),while :; do sleep 1; done
 Variables & Arithmetic,"variable=""Hello""",Declares a variable and assigns it some text (no spaces around the =),"greeting=""Hello""; echo $greeting"
 Variables & Arithmetic,$variable or ${variable},Reads a variable's value; the braces mark where the name ends when it's stuck to other text,"file=""data""; echo ""${file}_backup.txt"""
 Variables & Arithmetic,${color_variable},Variables that hold ANSI color codes; put one before the text to color it and close with the end-color variable,"greenColour=""\e[0;32m\033[1m""; endColour=""\033[0m\e[0m""; echo -e ""${greenColour}[+] Hello${endColour}"""
@@ -256,3 +258,4 @@ Networking in Bash,curl,"Sends requests to a URL from the terminal (HTTP, HTTPS,
 Helper Tools,batcat,"Shows a file like cat, but with syntax highlighting and line numbers",batcat script.sh
 Helper Tools,js-beautify,Formats minified JavaScript or JSON so it's readable (line breaks and indentation),curl -s -X GET https://example.com/bundle.js | js-beautify
 Helper Tools,python,Runs Python code or scripts from the terminal,python3 -c 'print(2**10)'
+Helper Tools,php,Runs PHP code or scripts from the terminal,"php -r 'echo base64_encode(""hola"");'"

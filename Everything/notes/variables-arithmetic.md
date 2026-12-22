@@ -2,7 +2,7 @@
 
 > Store values in variables, read them back and do math with them.
 
-**Bash Scripting** · **13** commands · **70** parameters  ·  [⬅ Back to index](../README.md)
+**Bash Scripting** · **13** commands · **82** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -69,6 +69,17 @@ greeting="Hello"; echo $greeting
 | `${var^}` | Capitalizes the first letter | `echo ${name^}` |
 | `${var,,}` | Converts the whole value to lowercase | `echo ${name,,}` |
 | `${var,}` | Lowercases the first letter | `echo ${name,}` |
+| `${var:+value}` | Uses 'value' only if the variable has content, otherwise nothing | `echo ${debug:+--verbose}` |
+| `${var:?message}` | Stops the script with 'message' if the variable is empty or unset | `target=${1:?Usage: $0 <ip>}` |
+| `${var-value}` | Uses 'value' only if the variable is unset (an empty value is kept) | `echo ${name-guest}` |
+| `${var=value}` | Assigns 'value' only if the variable is unset (an empty value is kept) | `echo ${name=guest}` |
+| `${!var}` | Indirect expansion: reads the variable whose name is stored in var | `ref="HOME"; echo ${!ref}` |
+| `${!prefix@}` | Lists the names of every variable that starts with prefix | `echo ${!SCAN_@}` |
+| `${var@U}` | Converts the whole value to uppercase (like ^^) | `echo ${name@U}` |
+| `${var@u}` | Capitalizes the first letter (like ^) | `echo ${name@u}` |
+| `${var@Q}` | Prints the value quoted, ready to reuse as shell input | `echo ${text@Q}` |
+| `${var@a}` | Shows the variable's attributes (i integer; r read-only; a array...) | `echo ${counter@a}` |
+| `${var@A}` | Prints a declare command that recreates the variable | `echo ${counter@A}` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 
@@ -122,6 +133,7 @@ declare -i counter=0
 | `-a` | Declares the variable as an array | `declare -a my_array=(1 2 3 4)` |
 | `-r` | Makes the variable read-only; changing it gives a readonly variable error | `declare -r name="test"` |
 | `-A` | Declares an associative array (keys are text instead of numbers) | `declare -A students; students[marcelo]=30; echo ${students[marcelo]}` |
+| `-p` | Shows how a variable is declared (its attributes and value) | `declare -p my_array` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 

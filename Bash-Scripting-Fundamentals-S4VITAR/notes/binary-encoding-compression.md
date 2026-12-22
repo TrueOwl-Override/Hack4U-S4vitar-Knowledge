@@ -2,7 +2,7 @@
 
 > Inspect binary data, convert between formats, hash files and work with archives.
 
-**Linux Commands** · **8** commands · **5** parameters  ·  [⬅ Back to index](../README.md)
+**Linux Commands** · **9** commands · **7** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -16,6 +16,7 @@
 | [`md5sum`](#cmd-md5sum) | Calculates the MD5 hash of a file or input, useful to check whether its content has changed |
 | [`hashid`](#cmd-hashid) | Guesses which algorithm produced a hash |
 | [`hash-identifier`](#cmd-hash-identifier) | Interactive tool that lists the possible types of a hash |
+| [`base64`](#cmd-base64) | Encodes text or a file to Base64, or decodes it back to its original form, depending on the flag |
 
 ---
 
@@ -140,5 +141,24 @@ Interactive tool that lists the possible types of a hash
 ```bash
 hash-identifier
 ```
+
+<sub>[⬆ Back to top](#commands)</sub>
+
+---
+
+<a id="cmd-base64"></a>
+
+## `base64`
+
+Encodes text or a file to Base64, or decodes it back to its original form, depending on the flag
+
+```bash
+echo "hello" | base64
+```
+
+| Parameter | What it does | Example |
+|:--|:--|:--|
+| `-d` | Decodes Base64 text back to its original form | `echo "aG9sYQ==" \| base64 -d` |
+| `-w0` | Doesn't wrap the output: the whole Base64 string on one line | `cat file.bin \| base64 -w0` |
 
 <sub>[⬆ Back to top](#commands)</sub>

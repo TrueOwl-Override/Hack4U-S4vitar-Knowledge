@@ -2,7 +2,7 @@
 
 > The building blocks of every script: the shebang, exit codes, command substitution and subshells.
 
-**Bash Scripting** · **14** commands · **12** parameters  ·  [⬅ Back to index](../README.md)
+**Bash Scripting** · **15** commands · **12** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -22,6 +22,7 @@
 | [`$SECONDS`](#cmd-seconds) | Seconds elapsed since the shell started |
 | [`$BASHPID`](#cmd-bashpid) | Real PID of the process, also inside subshells |
 | [`{ }`](#cmd-sym-123-125) | Groups commands in the current shell (variables persist; needs ; before }) |
+| [`:`](#cmd-sym-58) | Null command: does nothing and always returns 0 (handy for while : or : ${var:=value}) |
 
 ---
 
@@ -245,6 +246,20 @@ Groups commands in the current shell (variables persist; needs ; before })
 
 ```bash
 { cmd1; cmd2; }
+```
+
+<sub>[⬆ Back to top](#commands)</sub>
+
+---
+
+<a id="cmd-sym-58"></a>
+
+## `:`
+
+Null command: does nothing and always returns 0 (handy for while : or : ${var:=value})
+
+```bash
+while :; do sleep 1; done
 ```
 
 <sub>[⬆ Back to top](#commands)</sub>

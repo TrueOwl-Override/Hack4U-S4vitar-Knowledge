@@ -81,6 +81,9 @@ ip,a,Lists the interfaces with their IP addresses,ip a | grep inet | head -n 1 |
 ip,-4 addr show,Shows the IPv4 of an interface; pair it with grep -oP to pull just the IP,ip -4 addr show eth0 | grep -oP '(?<=inet\s)\d+(\.\d+){3}'
 declare,-a,Declares the variable as an array,declare -a my_array=(1 2 3 4)
 declare,-A,Declares an associative array (keys are text instead of numbers),declare -A students; students[marcelo]=30; echo ${students[marcelo]}
+declare,-i,"Makes the variable an integer, so its value is treated as a number",declare -i counter=0
+declare,-r,Makes the variable read-only; changing it gives a readonly variable error,"declare -r name=""test"""
+declare,-p,Shows how a variable is declared (its attributes and value),declare -p my_array
 array=(1 2 3),${array[0]},Gives the first element (the braces are required),echo ${my_array[0]}
 array=(1 2 3),${array[@]},Shows all the elements,echo ${my_array[@]}
 array=(1 2 3),array[$key]=value,Assigns a value to a key (or index) of the array,alerts[$port]=0
@@ -128,6 +131,17 @@ set,-u,Aborts the script if you use an undefined variable,set -u
 "variable=""Hello""",${var^},Capitalizes the first letter,echo ${name^}
 "variable=""Hello""","${var,,}",Converts the whole value to lowercase,"echo ${name,,}"
 "variable=""Hello""","${var,}",Lowercases the first letter,"echo ${name,}"
+"variable=""Hello""",${var:+value},"Uses 'value' only if the variable has content, otherwise nothing",echo ${debug:+--verbose}
+"variable=""Hello""",${var:?message},Stops the script with 'message' if the variable is empty or unset,"target=${1:?Usage: $0 <ip>}"
+"variable=""Hello""",${var-value},Uses 'value' only if the variable is unset (an empty value is kept),echo ${name-guest}
+"variable=""Hello""",${var=value},Assigns 'value' only if the variable is unset (an empty value is kept),echo ${name=guest}
+"variable=""Hello""",${!var},Indirect expansion: reads the variable whose name is stored in var,"ref=""HOME""; echo ${!ref}"
+"variable=""Hello""",${!prefix@},Lists the names of every variable that starts with prefix,echo ${!SCAN_@}
+"variable=""Hello""",${var@U},Converts the whole value to uppercase (like ^^),echo ${name@U}
+"variable=""Hello""",${var@u},Capitalizes the first letter (like ^),echo ${name@u}
+"variable=""Hello""",${var@Q},"Prints the value quoted, ready to reuse as shell input",echo ${text@Q}
+"variable=""Hello""",${var@a},Shows the variable's attributes (i integer; r read-only; a array...),echo ${counter@a}
+"variable=""Hello""",${var@A},Prints a declare command that recreates the variable,echo ${counter@A}
 dig,+short,Shows only the resolved IP,dig +short scanme.nmap.org
 nc,-nlvp,"Leaves a listener on a port (n no DNS, l listen, v verbose, p port)",nc -nlvp 443
 tr,"' ' ','",Replaces spaces with commas,"echo ""a b c"" | tr ' ' ','"
@@ -179,6 +193,7 @@ curl,-s,Silent mode: hides the progress bar and error messages,curl -s https://e
 curl,-X GET,"Sets the request's HTTP method (GET, POST, PUT...)",curl -s -X GET https://example.com
 curl,-I,Shows only the response headers (head),curl -s -I http://ip
 curl,-sI,Combines -s (silent) and -I (headers only),curl -sI https://example.com
+curl,-x,Sends the request through a proxy,curl -x http://127.0.0.1:8080 http://site
 kill,-15,SIGTERM: ends the process in an orderly way (exit code 143),kill -15 $!
 kill,-9,Forces the process to end immediately (SIGKILL),kill -9 1234
 kill,%,Kills a job by its job number (after Ctrl + Z),kill %1
@@ -268,3 +283,5 @@ seq,1 10000,Generates every number from the first to the last value (here 1 to 1
 paru,-S,Installs a package (also from the AUR),paru -S hash-identifier
 python,hashlib.md5(b'...').hexdigest(),Python: MD5 hash of a bytes string in hexadecimal,"python3 -c ""import hashlib; print(hashlib.md5(b'hola').hexdigest())"""
 python,hashlib.sha1(b'...').hexdigest(),Python: SHA1 hash of a bytes string in hexadecimal,"python3 -c ""import hashlib; print(hashlib.sha1(b'hola').hexdigest())"""
+base64,-d,Decodes Base64 text back to its original form,"echo ""aG9sYQ=="" | base64 -d"
+base64,-w0,Doesn't wrap the output: the whole Base64 string on one line,cat file.bin | base64 -w0

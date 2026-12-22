@@ -2,7 +2,7 @@
 
 > Inspect binary data, convert between formats, hash files and work with archives.
 
-**Linux Commands** · **18** commands · **22** parameters  ·  [⬅ Back to index](../README.md)
+**Linux Commands** · **18** commands · **23** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -91,6 +91,7 @@ echo "hello" | base64
 | Parameter | What it does | Example |
 |:--|:--|:--|
 | `-d` | Decodes Base64 text back to its original form | `echo "aG9sYQ==" \| base64 -d` |
+| `-w0` | Doesn't wrap the output: the whole Base64 string on one line | `cat file.bin \| base64 -w0` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 
