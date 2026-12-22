@@ -2,7 +2,7 @@
 
 > Update the system, manage packages and check system info.
 
-**Linux Commands** · **6** commands · **8** parameters  ·  [⬅ Back to index](../README.md)
+**Linux Commands** · **7** commands · **9** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -14,6 +14,7 @@
 | [`apt`](#cmd-apt) | Debian's package manager: refreshes the package list (update) and installs available updates (upgrade) |
 | [`notify-send`](#cmd-notify-send) | Shows a desktop notification (needs a notification daemon like dunst) |
 | [`dunst`](#cmd-dunst) | Lightweight notification daemon that displays the notify-send pop-ups |
+| [`paru`](#cmd-paru) | AUR helper for Arch Linux: installs packages from the official repos and the AUR |
 
 ---
 
@@ -116,5 +117,23 @@ Lightweight notification daemon that displays the notify-send pop-ups
 ```bash
 dunst &
 ```
+
+<sub>[⬆ Back to top](#commands)</sub>
+
+---
+
+<a id="cmd-paru"></a>
+
+## `paru`
+
+AUR helper for Arch Linux: installs packages from the official repos and the AUR
+
+```bash
+paru -S hashid
+```
+
+| Parameter | What it does | Example |
+|:--|:--|:--|
+| `-S` | Installs a package (also from the AUR) | `paru -S hash-identifier` |
 
 <sub>[⬆ Back to top](#commands)</sub>

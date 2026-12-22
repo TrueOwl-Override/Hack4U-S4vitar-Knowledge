@@ -17,6 +17,7 @@ Navigation & Files,popd,Returns to the directory saved by pushd,popd
 Navigation & Files,mv,Moves or renames files and folders,mv old.txt new.txt
 Navigation & Files,shred,"Overwrites a file several times so it can't be recovered (unreliable on SSDs, journaling and CoW filesystems)",shred -u secret.txt
 Navigation & Files,rsync,"Copies or syncs folders, sending only what changed (handy for backups to another disk)",rsync -av ~/projects/ /media/usb/projects/
+Navigation & Files,dirname,"Keeps just the path, without the file name",dirname /tmp/scan.txt
 Viewing & Editing Files,cat,Prints a file's contents to the terminal,cat notes.txt
 Viewing & Editing Files,more,"Shows a command's output or a file one page at a time (space to advance, q to quit)",cat /etc/passwd | more
 Viewing & Editing Files,less,"Shows a long output or file with scroll (arrows to move, q to quit)",cat output.txt | less
@@ -141,6 +142,8 @@ SSH & Remote Access,ssh-copy-id,Copies your SSH public key to a remote server's 
 "Binary, Encoding & Compression",photorec,"Recovers files by their signatures (JPG, PDF, ZIP...) on any filesystem, without original names",sudo photorec /dev/sdb1
 "Binary, Encoding & Compression",debugfs,Low-level ext2/3/4 debugger to inspect inodes and blocks by hand,sudo debugfs /dev/sdb1
 "Binary, Encoding & Compression",tar,Packs (and optionally compresses) files and folders into a single archive,tar -czf backup.tar.gz project/
+"Binary, Encoding & Compression",hashid,Guesses which algorithm produced a hash,hashid 5d41402abc4b2a76b9719d911017c592
+"Binary, Encoding & Compression",hash-identifier,Interactive tool that lists the possible types of a hash,hash-identifier
 System & Packages,apt,Debian's package manager: refreshes the package list (update) and installs available updates (upgrade),sudo apt update
 System & Packages,parrot-upgrade,Safely upgrades Parrot OS without breaking its own components,sudo parrot-upgrade
 System & Packages,reboot,Restarts the machine,sudo reboot
@@ -160,6 +163,7 @@ System & Packages,mkfs.ext4,Formats a partition (or image file) with the ext4 fi
 System & Packages,blkdiscard,"Discards every block of an SSD (TRIM), wiping it fast",sudo blkdiscard /dev/sdb
 System & Packages,nvme,Manages NVMe SSDs (package nvme-cli),sudo nvme list
 System & Packages,systemctl,"Manages systemd services and timers (start, stop, status)",systemctl status fstrim.timer
+System & Packages,paru,AUR helper for Arch Linux: installs packages from the official repos and the AUR,paru -S hashid
 System & Device Files,/dev/null,The black hole: anything sent here is discarded,command 2>/dev/null
 System & Device Files,/dev/zero,An endless source of null bytes,dd if=/dev/zero of=file bs=1M count=1
 System & Device Files,/dev/urandom,A source of random data,cat /dev/urandom | tr -dc 'a-zA-Z0-9' | head -c 16
@@ -167,6 +171,7 @@ System & Device Files,/etc/,System folder that holds the configuration files,ls 
 System & Device Files,/tmp/,Temporary folder any user can write to; it's emptied on reboot,cd /tmp/
 System & Device Files,/usr/share/seclists/,Default SecLists folder (wordlists for fuzzing and brute force) after apt install seclists,ls /usr/share/seclists/
 System & Device Files,/opt/,Folder for optional third-party software installed by hand,ls /opt/
+System & Device Files,/var/log/auth.log,"Log of logins, sudo use and SSH attempts (Debian-based systems)","grep ""Failed password"" /var/log/auth.log"
 Git,git clone,"Downloads a full copy of a remote repository (like GitHub), with all its files and history",git clone https://github.com/user/project.git
 Git,git log,"Lists every commit in the project with its ID, author, date and message",git log
 Git,git show,Shows the details and changes applied in a specific commit,git show a1b2c3d

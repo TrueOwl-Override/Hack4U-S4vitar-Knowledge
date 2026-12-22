@@ -2,7 +2,7 @@
 
 > Repeat work with for and while, and generate sequences to loop over.
 
-**Bash Scripting** · **8** commands · **15** parameters  ·  [⬅ Back to index](../README.md)
+**Bash Scripting** · **8** commands · **16** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -55,6 +55,7 @@ while [ $i -lt 5 ]; do echo $i; i=$((i+1)); done
 | `[ ]; do; done` | Repeats the block while the condition inside the brackets is true | `while [ -f file.gz ]; do gunzip file.gz; done` |
 | `read line; do; done` | Reads input line by line and runs the block for each line | `cat list.txt \| while read line; do echo $line; done` |
 | `true` | Infinite loop; it only stops with break, exit or Ctrl+C | `while true; do echo "playing"; sleep 1; done` |
+| `read -r line; do; done < file` | Reads a file line by line, with < after done | `while IFS= read -r line; do echo "$line"; done < /var/log/auth.log` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 

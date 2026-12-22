@@ -2,7 +2,7 @@
 
 > Store values in variables, read them back and do math with them.
 
-**Bash Scripting** · **13** commands · **42** parameters  ·  [⬅ Back to index](../README.md)
+**Bash Scripting** · **13** commands · **70** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -42,6 +42,33 @@ greeting="Hello"; echo $greeting
 | `${name:-default}` | Uses 'default' if the variable is empty, without assigning it | `echo ${name:-Marcelo}` |
 | `${name:=default}` | Uses 'default' and also assigns it to the variable | `echo ${name:=Marcelo}` |
 | `${var##*:}` | Removes the longest match from the start (here everything up to the last :) | `port=${addr##*:}` |
+| `${#var}` | Length of the value (number of characters) | `echo ${#password}` |
+| `${var:pos}` | Substring from position pos (starts at 0) to the end | `echo ${text:4}` |
+| `${var:pos:len}` | Substring of len characters starting at pos | `echo ${text:0:3}` |
+| `${var: -3}` | Last 3 characters (the space before - is required) | `echo ${text: -3}` |
+| `${var: -5:2}` | 2 characters starting 5 from the end | `echo ${text: -5:2}` |
+| `${var#pattern}` | Removes the shortest match of the pattern from the start | `echo ${path#*/}` |
+| `${var##pattern}` | Removes the longest match of the pattern from the start | `echo ${path##*/}` |
+| `${var%pattern}` | Removes the shortest match of the pattern from the end | `echo ${path%/*}` |
+| `${var%%pattern}` | Removes the longest match of the pattern from the end | `echo ${url%%://*}` |
+| `${var#*/}` | Removes everything up to the first / | `path="a/b/c"; echo ${path#*/}` |
+| `${var##*/}` | Keeps only what's after the last / (like basename) | `echo ${file##*/}` |
+| `${var%/*}` | Removes the last / and what follows (like dirname) | `echo ${file%/*}` |
+| `${var##*.}` | Keeps only the file extension | `echo ${file##*.}` |
+| `${var%.*}` | Removes the file extension | `echo ${file%.*}` |
+| `${var%,}` | Removes a trailing comma | `echo ${list%,}` |
+| `${var%%://*}` | Keeps only the URL scheme (http/https) | `echo ${url%%://*}` |
+| `${var#*://}` | Removes the URL scheme | `echo ${url#*://}` |
+| `${var#*\?}` | Keeps the query string after ? (\? escapes the ? wildcard) | `echo ${url#*\?}` |
+| `${var/pattern/replacement}` | Replaces the first match | `echo ${text/cat/dog}` |
+| `${var//pattern/replacement}` | Replaces every match | `echo ${text//a/A}` |
+| `${var/#pattern/replacement}` | Replaces only if the match is at the start | `echo ${url/#http:/https:}` |
+| `${var/%pattern/replacement}` | Replaces only if the match is at the end | `echo ${file/%.txt/.bak}` |
+| `${var// /$'\n'}` | Turns every space into a line break | `echo "${list// /$'\n'}"` |
+| `${var^^}` | Converts the whole value to uppercase | `echo ${name^^}` |
+| `${var^}` | Capitalizes the first letter | `echo ${name^}` |
+| `${var,,}` | Converts the whole value to lowercase | `echo ${name,,}` |
+| `${var,}` | Lowercases the first letter | `echo ${name,}` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 
@@ -161,6 +188,7 @@ my_array=(1 2 3 4)
 | `=(${array[@]})` | Re-indexes the array after an unset, so positions don't stay shifted | `my_array=(${my_array[@]})` |
 | `array[$key]=value` | Assigns a value to a key (or index) of the array | `alerts[$port]=0` |
 | `${array[$key]:-0}` | Reads a key's value, or 0 if that key doesn't exist yet | `count=${alerts[$port]:-0}` |
+| `${!array[@]}` | Gives all the keys (indexes) of the array | `for key in "${!alerts[@]}"; do echo $key; done` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 

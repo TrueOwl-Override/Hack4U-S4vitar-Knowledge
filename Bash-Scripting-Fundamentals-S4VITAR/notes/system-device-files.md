@@ -2,7 +2,7 @@
 
 > Special device files and system paths you read from or write to.
 
-**Linux Commands** · **7** commands · **1** parameters  ·  [⬅ Back to index](../README.md)
+**Linux Commands** · **8** commands · **1** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -15,6 +15,7 @@
 | [`/tmp/`](#cmd-tmp) | Temporary folder any user can write to; it's emptied on reboot |
 | [`/usr/share/seclists/`](#cmd-usr-share-seclists) | Default SecLists folder (wordlists for fuzzing and brute force) after apt install seclists |
 | [`/opt/`](#cmd-opt) | Folder for optional third-party software installed by hand |
+| [`/var/log/auth.log`](#cmd-var-log-auth-log) | Log of logins, sudo use and SSH attempts (Debian-based systems) |
 
 ---
 
@@ -114,6 +115,20 @@ Folder for optional third-party software installed by hand
 
 ```bash
 ls /opt/
+```
+
+<sub>[⬆ Back to top](#commands)</sub>
+
+---
+
+<a id="cmd-var-log-auth-log"></a>
+
+## `/var/log/auth.log`
+
+Log of logins, sudo use and SSH attempts (Debian-based systems)
+
+```bash
+grep "Failed password" /var/log/auth.log
 ```
 
 <sub>[⬆ Back to top](#commands)</sub>

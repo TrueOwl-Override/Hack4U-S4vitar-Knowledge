@@ -2,7 +2,7 @@
 
 > Repeat work with for and while, and generate sequences to loop over.
 
-**Bash Scripting** · **8** commands · **12** parameters  ·  [⬅ Back to index](../README.md)
+**Bash Scripting** · **8** commands · **13** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -70,6 +70,7 @@ while [ $i -lt 5 ]; do echo $i; i=$((i+1)); done
 | Parameter | What it does | Example |
 |:--|:--|:--|
 | `true` | Infinite loop; it only stops with break, exit or Ctrl+C | `while true; do echo "playing"; sleep 1; done` |
+| `read -r line; do; done < file` | Reads a file line by line, with < after done | `while IFS= read -r line; do echo "$line"; done < /var/log/auth.log` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 

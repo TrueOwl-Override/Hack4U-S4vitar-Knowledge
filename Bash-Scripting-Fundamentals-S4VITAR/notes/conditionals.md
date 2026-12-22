@@ -2,7 +2,7 @@
 
 > Make decisions with if and case.
 
-**Bash Scripting** · **8** commands · **35** parameters  ·  [⬅ Back to index](../README.md)
+**Bash Scripting** · **8** commands · **37** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -133,6 +133,8 @@ Bash's improved test: no word-splitting, allows && || inside, glob == and regex 
 | `&& \|\|` | Joins conditions inside a single [[ ]] (they error inside [ ]) | `[[ $u == root && $uid -eq 0 ]]` |
 | `@(a\|b)` | extglob: matches one of several alternatives (needs shopt -s extglob) | `[[ $f == *.@(tar\|gz\|zip) ]]` |
 | `!(...)` | extglob: matches everything except those | `[[ $f == !(*.sh\|*.py) ]]` |
+| `!=` | Negated glob match: true if the text does NOT fit the pattern | `[[ "$line" != *sshd* ]]` |
+| `*"text"*` | Quoted part of a pattern is taken literally (it can hold spaces) | `[[ "$line" == *"Failed password"* ]]` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 

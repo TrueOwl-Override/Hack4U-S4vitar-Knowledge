@@ -2,7 +2,7 @@
 
 > Inspect binary data, convert between formats, hash files and work with archives.
 
-**Linux Commands** · **6** commands · **5** parameters  ·  [⬅ Back to index](../README.md)
+**Linux Commands** · **8** commands · **5** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -14,6 +14,8 @@
 | [`hexedit`](#cmd-hexedit) | Opens a file in a hex editor to view and change its bytes |
 | [`xxd`](#cmd-xxd) | Shows a file's contents in hexadecimal |
 | [`md5sum`](#cmd-md5sum) | Calculates the MD5 hash of a file or input, useful to check whether its content has changed |
+| [`hashid`](#cmd-hashid) | Guesses which algorithm produced a hash |
+| [`hash-identifier`](#cmd-hash-identifier) | Interactive tool that lists the possible types of a hash |
 
 ---
 
@@ -109,6 +111,34 @@ Calculates the MD5 hash of a file or input, useful to check whether its content 
 
 ```bash
 md5sum file.txt
+```
+
+<sub>[⬆ Back to top](#commands)</sub>
+
+---
+
+<a id="cmd-hashid"></a>
+
+## `hashid`
+
+Guesses which algorithm produced a hash
+
+```bash
+hashid 5d41402abc4b2a76b9719d911017c592
+```
+
+<sub>[⬆ Back to top](#commands)</sub>
+
+---
+
+<a id="cmd-hash-identifier"></a>
+
+## `hash-identifier`
+
+Interactive tool that lists the possible types of a hash
+
+```bash
+hash-identifier
 ```
 
 <sub>[⬆ Back to top](#commands)</sub>

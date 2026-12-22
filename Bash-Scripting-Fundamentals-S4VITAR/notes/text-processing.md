@@ -2,7 +2,7 @@
 
 > Filter, cut, transform and sort text coming from files or other commands.
 
-**Linux Commands** · **10** commands · **39** parameters  ·  [⬅ Back to index](../README.md)
+**Linux Commands** · **10** commands · **41** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -53,6 +53,7 @@ echo "Hello world"
 | `\e[33m` | ANSI code: yellow text | `echo -e "\e[33mWarning\e[0m"` |
 | `\e[1;45m` | ANSI code: bold text on a magenta background | `echo -e "\e[1;45m Title \e[0m"` |
 | `\e[0m` | Resets colors and styles to normal; close every color with it | `echo -e "\e[31mError\e[0m"` |
+| `-n` | Doesn't add the final line break, so whatever comes next stays on the same line | `echo -n "Bet: "; read initial_bet` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 
@@ -203,6 +204,7 @@ cat file.txt | wc
 | Parameter | What it does | Example |
 |:--|:--|:--|
 | `-l` | Counts the lines | `find / -perm -4000 2>&1 \| wc -l` |
+| `-c` | Counts the characters (including the line break) | `echo "$line" \| wc -c` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 

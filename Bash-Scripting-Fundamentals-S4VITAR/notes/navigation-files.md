@@ -2,7 +2,7 @@
 
 > Move around the filesystem and create, copy, delete and inspect files and folders.
 
-**Linux Commands** · **12** commands · **7** parameters  ·  [⬅ Back to index](../README.md)
+**Linux Commands** · **13** commands · **7** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -20,6 +20,7 @@
 | [`popd`](#cmd-popd) | Returns to the directory saved by pushd |
 | [`cp`](#cmd-cp) | Copies files or folders from one place to another |
 | [`*`](#cmd-sym-42) | Wildcard that matches anything, to select several files at once |
+| [`dirname`](#cmd-dirname) | Keeps just the path, without the file name |
 
 ---
 
@@ -207,6 +208,20 @@ Wildcard that matches anything, to select several files at once
 
 ```bash
 ls *.txt
+```
+
+<sub>[⬆ Back to top](#commands)</sub>
+
+---
+
+<a id="cmd-dirname"></a>
+
+## `dirname`
+
+Keeps just the path, without the file name
+
+```bash
+dirname /tmp/scan.txt
 ```
 
 <sub>[⬆ Back to top](#commands)</sub>

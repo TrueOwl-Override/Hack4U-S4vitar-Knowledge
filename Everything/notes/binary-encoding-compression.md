@@ -2,7 +2,7 @@
 
 > Inspect binary data, convert between formats, hash files and work with archives.
 
-**Linux Commands** · **16** commands · **22** parameters  ·  [⬅ Back to index](../README.md)
+**Linux Commands** · **18** commands · **22** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -24,6 +24,8 @@
 | [`photorec`](#cmd-photorec) | Recovers files by their signatures (JPG, PDF, ZIP...) on any filesystem, without original names |
 | [`debugfs`](#cmd-debugfs) | Low-level ext2/3/4 debugger to inspect inodes and blocks by hand |
 | [`tar`](#cmd-tar) | Packs (and optionally compresses) files and folders into a single archive |
+| [`hashid`](#cmd-hashid) | Guesses which algorithm produced a hash |
+| [`hash-identifier`](#cmd-hash-identifier) | Interactive tool that lists the possible types of a hash |
 
 ---
 
@@ -291,6 +293,34 @@ Packs (and optionally compresses) files and folders into a single archive
 
 ```bash
 tar -czf backup.tar.gz project/
+```
+
+<sub>[⬆ Back to top](#commands)</sub>
+
+---
+
+<a id="cmd-hashid"></a>
+
+## `hashid`
+
+Guesses which algorithm produced a hash
+
+```bash
+hashid 5d41402abc4b2a76b9719d911017c592
+```
+
+<sub>[⬆ Back to top](#commands)</sub>
+
+---
+
+<a id="cmd-hash-identifier"></a>
+
+## `hash-identifier`
+
+Interactive tool that lists the possible types of a hash
+
+```bash
+hash-identifier
 ```
 
 <sub>[⬆ Back to top](#commands)</sub>

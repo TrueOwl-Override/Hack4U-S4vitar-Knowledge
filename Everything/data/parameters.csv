@@ -148,6 +148,7 @@ grep,-a,Treats binary data (like a whole disk) as text; good for finding deleted
 grep,-l,Shows only the names of the files that match,"grep -l ""phrase"" recup_dir*/*.txt"
 grep,"[0-9]{1,3}",Regex quantifier: a digit repeated 1 to 3 times (one IP octet),"grep -oE '[0-9]{1,3}(\.[0-9]{1,3}){3}' file.txt"
 grep,\.,Escaped dot: matches a literal . (a bare . means any character),grep '192\.168' hosts.txt
+grep,"""inet """,Matches the IPv4 lines of ip a (the space leaves out inet6),"ip a | grep ""inet "" | awk '{print $2}'"
 find,-size,Filters the search by file size,find -size 1033c
 find,-perm -o+w,Finds files that others can write to,"find / -type f -name ""*.sh"" -user root -perm -o+w 2>/dev/null"
 find,-perm -2000,Finds files with the SGID permission,find / -perm -2000 2>/dev/null
@@ -257,6 +258,7 @@ array=(1 2 3),+=(5),Adds an element to the end,my_array+=(5)
 array=(1 2 3),=(${array[@]}),"Re-indexes the array after an unset, so positions don't stay shifted",my_array=(${my_array[@]})
 array=(1 2 3),array[$key]=value,Assigns a value to a key (or index) of the array,alerts[$port]=0
 array=(1 2 3),${array[$key]:-0},"Reads a key's value, or 0 if that key doesn't exist yet",count=${alerts[$port]:-0}
+array=(1 2 3),${!array[@]},Gives all the keys (indexes) of the array,"for key in ""${!alerts[@]}""; do echo $key; done"
 unset,array[0],Deletes the first element of the array,unset my_array[0]
 unset,array[-1],Deletes the last element of the array,unset my_array[-1]
 unset,variable,Removes a variable,unset my_var
@@ -268,6 +270,33 @@ let,-=,Subtracts a value from what the variable already holds; without let it gi
 "variable=""Hello""",${name:-default},"Uses 'default' if the variable is empty, without assigning it",echo ${name:-Marcelo}
 "variable=""Hello""",${name:=default},Uses 'default' and also assigns it to the variable,echo ${name:=Marcelo}
 "variable=""Hello""",${var##*:},Removes the longest match from the start (here everything up to the last :),port=${addr##*:}
+"variable=""Hello""",${#var},Length of the value (number of characters),"echo ${#password}"
+"variable=""Hello""",${var:pos},Substring from position pos (starts at 0) to the end,echo ${text:4}
+"variable=""Hello""",${var:pos:len},Substring of len characters starting at pos,echo ${text:0:3}
+"variable=""Hello""",${var: -3},Last 3 characters (the space before - is required),echo ${text: -3}
+"variable=""Hello""",${var: -5:2},2 characters starting 5 from the end,echo ${text: -5:2}
+"variable=""Hello""",${var#pattern},Removes the shortest match of the pattern from the start,echo ${path#*/}
+"variable=""Hello""",${var##pattern},Removes the longest match of the pattern from the start,echo ${path##*/}
+"variable=""Hello""",${var%pattern},Removes the shortest match of the pattern from the end,echo ${path%/*}
+"variable=""Hello""",${var%%pattern},Removes the longest match of the pattern from the end,echo ${url%%://*}
+"variable=""Hello""",${var#*/},Removes everything up to the first /,"path=""a/b/c""; echo ${path#*/}"
+"variable=""Hello""",${var##*/},Keeps only what's after the last / (like basename),echo ${file##*/}
+"variable=""Hello""",${var%/*},Removes the last / and what follows (like dirname),echo ${file%/*}
+"variable=""Hello""",${var##*.},Keeps only the file extension,echo ${file##*.}
+"variable=""Hello""",${var%.*},Removes the file extension,echo ${file%.*}
+"variable=""Hello""","${var%,}",Removes a trailing comma,"echo ${list%,}"
+"variable=""Hello""",${var%%://*},Keeps only the URL scheme (http/https),echo ${url%%://*}
+"variable=""Hello""",${var#*://},Removes the URL scheme,echo ${url#*://}
+"variable=""Hello""",${var#*\?},Keeps the query string after ? (\? escapes the ? wildcard),echo ${url#*\?}
+"variable=""Hello""",${var/pattern/replacement},Replaces the first match,echo ${text/cat/dog}
+"variable=""Hello""",${var//pattern/replacement},Replaces every match,echo ${text//a/A}
+"variable=""Hello""",${var/#pattern/replacement},Replaces only if the match is at the start,echo ${url/#http:/https:}
+"variable=""Hello""",${var/%pattern/replacement},Replaces only if the match is at the end,echo ${file/%.txt/.bak}
+"variable=""Hello""",${var// /$'\n'},Turns every space into a line break,"echo ""${list// /$'\n'}"""
+"variable=""Hello""",${var^^},Converts the whole value to uppercase,echo ${name^^}
+"variable=""Hello""",${var^},Capitalizes the first letter,echo ${name^}
+"variable=""Hello""","${var,,}",Converts the whole value to lowercase,"echo ${name,,}"
+"variable=""Hello""","${var,}",Lowercases the first letter,"echo ${name,}"
 $variable or ${variable},"""$variable text""",Sticks fixed text right after a variable's value,"echo ""$bad_plays]"""
 $(( )),+ - *,"Add, subtract and multiply inside the arithmetic expansion",echo $((5 + 3)) $((5 - 3)) $((5 * 3))
 $(( )),%,"Modulo: the remainder of a division, for example to limit a random number to a range",echo $(($RANDOM % 37))
@@ -316,6 +345,7 @@ case,;;&,Runs the block and keeps checking the remaining patterns,80|443) ... ;;
 while,[ ]; do; done,Repeats the block while the condition inside the brackets is true,while [ -f file.gz ]; do gunzip file.gz; done
 while,read line; do; done,Reads input line by line and runs the block for each line,cat list.txt | while read line; do echo $line; done
 while,true,"Infinite loop; it only stops with break, exit or Ctrl+C","while true; do echo ""playing""; sleep 1; done"
+while,read -r line; do; done < file,"Reads a file line by line, with < after done","while IFS= read -r line; do echo ""$line""; done < /var/log/auth.log"
 for,line in; do; done,Goes through the items of a list one by one and runs the block for each,for line in $(cat list.txt); do echo $line; done
 for,element in ${array[@]}; do; done,Goes through each element of an array,for element in ${my_array[@]}; do echo $element; done
 for,((i=0; i<10; i++)),C-style loop: start; condition; step,for ((i=0; i<10; i++)); do echo $i; done
@@ -400,6 +430,8 @@ ssh-keygen,-f,Sets the path/name of the key files,ssh-keygen -f ~/.ssh/my_key
 [[ ]],&& ||,Joins conditions inside a single [[ ]] (they error inside [ ]),[[ $u == root && $uid -eq 0 ]]
 [[ ]],@(a|b),extglob: matches one of several alternatives (needs shopt -s extglob),[[ $f == *.@(tar|gz|zip) ]]
 [[ ]],!(...),extglob: matches everything except those,[[ $f == !(*.sh|*.py) ]]
+[[ ]],!=,Negated glob match: true if the text does NOT fit the pattern,"[[ ""$line"" != *sshd* ]]"
+[[ ]],"*""text""*",Quoted part of a pattern is taken literally (it can hold spaces),"[[ ""$line"" == *""Failed password""* ]]"
 shopt,-s,Enables (sets) a shell option,shopt -s extglob
 shopt,-s globstar,Lets ** match files in any subfolder (recursive glob),shopt -s globstar; ls /etc/**/*.conf
 arp-scan,-I --localnet,"-I picks the interface, --localnet scans the whole local network",sudo arp-scan -I ens33 --localnet
@@ -441,3 +473,6 @@ systemctl,status,Shows whether a service or timer is active and its latest logs,
 select,PS3,Variable with the prompt select shows before reading the choice,"PS3=""Choose an option: """
 select,$REPLY,Holds the number the user typed in the select menu,"echo ""You typed $REPLY"""
 seq,1 10000,Generates every number from the first to the last value (here 1 to 10000),for port in $(seq 1 10000); do echo $port; done
+paru,-S,Installs a package (also from the AUR),paru -S hash-identifier
+python,hashlib.md5(b'...').hexdigest(),Python: MD5 hash of a bytes string in hexadecimal,"python3 -c ""import hashlib; print(hashlib.md5(b'hola').hexdigest())"""
+python,hashlib.sha1(b'...').hexdigest(),Python: SHA1 hash of a bytes string in hexadecimal,"python3 -c ""import hashlib; print(hashlib.sha1(b'hola').hexdigest())"""

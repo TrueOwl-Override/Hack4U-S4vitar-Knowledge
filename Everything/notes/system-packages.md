@@ -2,7 +2,7 @@
 
 > Update the system, manage packages and check system info.
 
-**Linux Commands** · **19** commands · **16** parameters  ·  [⬅ Back to index](../README.md)
+**Linux Commands** · **20** commands · **17** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -27,6 +27,7 @@
 | [`blkdiscard`](#cmd-blkdiscard) | Discards every block of an SSD (TRIM), wiping it fast |
 | [`nvme`](#cmd-nvme) | Manages NVMe SSDs (package nvme-cli) |
 | [`systemctl`](#cmd-systemctl) | Manages systemd services and timers (start, stop, status) |
+| [`paru`](#cmd-paru) | AUR helper for Arch Linux: installs packages from the official repos and the AUR |
 
 ---
 
@@ -337,5 +338,23 @@ systemctl status fstrim.timer
 | Parameter | What it does | Example |
 |:--|:--|:--|
 | `status` | Shows whether a service or timer is active and its latest logs | `systemctl status fstrim.timer` |
+
+<sub>[⬆ Back to top](#commands)</sub>
+
+---
+
+<a id="cmd-paru"></a>
+
+## `paru`
+
+AUR helper for Arch Linux: installs packages from the official repos and the AUR
+
+```bash
+paru -S hashid
+```
+
+| Parameter | What it does | Example |
+|:--|:--|:--|
+| `-S` | Installs a package (also from the AUR) | `paru -S hash-identifier` |
 
 <sub>[⬆ Back to top](#commands)</sub>

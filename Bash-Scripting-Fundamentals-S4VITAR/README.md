@@ -4,7 +4,7 @@
 
 **My notes from S4vitar's Bash scripting fundamentals course: commands, parameters and scripting, grouped by what they do, with copy-ready examples.**
 
-![Commands](https://img.shields.io/badge/commands-161-2ea44f?style=for-the-badge) ![Parameters](https://img.shields.io/badge/parameters-231-0969da?style=for-the-badge) ![Categories](https://img.shields.io/badge/categories-24-8250df?style=for-the-badge)
+![Commands](https://img.shields.io/badge/commands-166-2ea44f?style=for-the-badge) ![Parameters](https://img.shields.io/badge/parameters-269-0969da?style=for-the-badge) ![Categories](https://img.shields.io/badge/categories-24-8250df?style=for-the-badge)
 
 🌐 **Searchable web version:** [`docs/index.html`](docs/index.html)
 
@@ -18,7 +18,7 @@
 
 | | Category | Commands |
 |:-:|:--|:--|
-| 📁 | **[Navigation & Files](notes/navigation-files.md)** | `file` `ls` `ln` `readlink` `touch` `rm` `mkdir` `basename` `pushd` `popd` `cp` `*` |
+| 📁 | **[Navigation & Files](notes/navigation-files.md)** | `file` `ls` `ln` `readlink` `touch` `rm` `mkdir` `basename` `pushd` `popd` `cp` `*` `dirname` |
 | 📝 | **[Viewing & Editing Files](notes/viewing-editing-files.md)** | `cat` `head` `man` `tail` `diff` `vi` |
 | 🔍 | **[Searching](notes/searching.md)** | `which` `grep` `find` `xargs` `locate` |
 | ✂️ | **[Text Processing](notes/text-processing.md)** | `echo` `awk` `tr` `sort` `uniq` `tee` `cut` `column` `wc` `sed` |
@@ -29,9 +29,9 @@
 | ⏱️ | **[Processes & Scheduling](notes/processes-scheduling.md)** | `ps` `timeout` `pkill` `kill` `sleep` `pgrep` |
 | 🌐 | **[Networking](notes/networking.md)** | `ping` `hostname` `ip` `dig` `ifconfig` `nc` `lsof` `ss` `arp-scan` `ipcalc` `ffuf` `whois` |
 | 🔑 | **[SSH & Remote Access](notes/ssh-remote-access.md)** | `ssh-keygen` |
-| 🧬 | **[Binary, Encoding & Compression](notes/binary-encoding-compression.md)** | `bc` `strings` `dd` `hexedit` `xxd` `md5sum` |
-| 📦 | **[System & Packages](notes/system-packages.md)** | `uname` `uptime` `date` `apt` `notify-send` `dunst` |
-| 🗂️ | **[System & Device Files](notes/system-device-files.md)** | `/dev/null` `/dev/zero` `/dev/urandom` `/etc/` `/tmp/` `/usr/share/seclists/` `/opt/` |
+| 🧬 | **[Binary, Encoding & Compression](notes/binary-encoding-compression.md)** | `bc` `strings` `dd` `hexedit` `xxd` `md5sum` `hashid` `hash-identifier` |
+| 📦 | **[System & Packages](notes/system-packages.md)** | `uname` `uptime` `date` `apt` `notify-send` `dunst` `paru` |
+| 🗂️ | **[System & Device Files](notes/system-device-files.md)** | `/dev/null` `/dev/zero` `/dev/urandom` `/etc/` `/tmp/` `/usr/share/seclists/` `/opt/` `/var/log/auth.log` |
 
 ### 🐚 Bash Scripting
 

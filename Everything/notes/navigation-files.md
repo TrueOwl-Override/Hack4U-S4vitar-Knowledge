@@ -2,7 +2,7 @@
 
 > Move around the filesystem and create, copy, delete and inspect files and folders.
 
-**Linux Commands** · **18** commands · **29** parameters  ·  [⬅ Back to index](../README.md)
+**Linux Commands** · **19** commands · **29** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -26,6 +26,7 @@
 | [`mv`](#cmd-mv) | Moves or renames files and folders |
 | [`shred`](#cmd-shred) | Overwrites a file several times so it can't be recovered (unreliable on SSDs, journaling and CoW filesystems) |
 | [`rsync`](#cmd-rsync) | Copies or syncs folders, sending only what changed (handy for backups to another disk) |
+| [`dirname`](#cmd-dirname) | Keeps just the path, without the file name |
 
 ---
 
@@ -325,6 +326,20 @@ Copies or syncs folders, sending only what changed (handy for backups to another
 
 ```bash
 rsync -av ~/projects/ /media/usb/projects/
+```
+
+<sub>[⬆ Back to top](#commands)</sub>
+
+---
+
+<a id="cmd-dirname"></a>
+
+## `dirname`
+
+Keeps just the path, without the file name
+
+```bash
+dirname /tmp/scan.txt
 ```
 
 <sub>[⬆ Back to top](#commands)</sub>
