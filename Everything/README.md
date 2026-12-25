@@ -4,7 +4,7 @@
 
 **Everything I've learned from every course, mixed together and grouped by what it does, with copy-ready examples.**
 
-![Commands](https://img.shields.io/badge/commands-260-2ea44f?style=for-the-badge) ![Parameters](https://img.shields.io/badge/parameters-491-0969da?style=for-the-badge) ![Categories](https://img.shields.io/badge/categories-25-8250df?style=for-the-badge)
+![Commands](https://img.shields.io/badge/commands-261-2ea44f?style=for-the-badge) ![Parameters](https://img.shields.io/badge/parameters-502-0969da?style=for-the-badge) ![Categories](https://img.shields.io/badge/categories-25-8250df?style=for-the-badge)
 
 🌐 **Searchable web version:** [`docs/index.html`](docs/index.html)
 
@@ -44,7 +44,7 @@
 | 🎯 | **[Arguments & Options](notes/arguments-options.md)** | `$0` `$1, $2...` `$#` `$*` `getopts` `$@` `shift` |
 | 🔀 | **[Conditionals](notes/conditionals.md)** | `if` `case` `test` `[` `true` `false` `[[ ]]` `BASH_REMATCH` |
 | 🔁 | **[Loops & Sequences](notes/loops-sequences.md)** | `for` `while` `seq` `{0000..9999}` `break` `until` `continue` `select` |
-| 🧩 | **[Functions & Signals](notes/functions-signals.md)** | `function name(){ commands }` `trap` `return` |
+| 🧩 | **[Functions & Signals](notes/functions-signals.md)** | `function name(){ commands }` `trap` `return` `local` |
 | ⚙️ | **[Jobs, Temp Files & Terminal](notes/jobs-temp-files-terminal.md)** | `wait` `mktemp` `tput` |
 | 🌐 | **[Networking in Bash](notes/networking-in-bash.md)** | `/dev/tcp/$ip/$port` `curl` |
 | 🛠️ | **[Helper Tools](notes/helper-tools.md)** | `batcat` `js-beautify` `python` `php` |

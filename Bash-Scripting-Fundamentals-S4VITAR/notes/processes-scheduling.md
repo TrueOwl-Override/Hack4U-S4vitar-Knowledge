@@ -2,7 +2,7 @@
 
 > See what's running, limit or repeat commands, and schedule jobs with cron.
 
-**Linux Commands** · **6** commands · **6** parameters  ·  [⬅ Back to index](../README.md)
+**Linux Commands** · **7** commands · **6** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -14,6 +14,7 @@
 | [`kill`](#cmd-kill) | Ends a process by its PID |
 | [`sleep`](#cmd-sleep) | Pauses for a given number of seconds |
 | [`pgrep`](#cmd-pgrep) | Finds a process's PID by name |
+| [`time`](#cmd-time) | Measures how long a command takes to run |
 
 ---
 
@@ -114,5 +115,19 @@ pgrep -x nginx
 | Parameter | What it does | Example |
 |:--|:--|:--|
 | `-x` | Matches the exact process name | `pgrep -x nginx` |
+
+<sub>[⬆ Back to top](#commands)</sub>
+
+---
+
+<a id="cmd-time"></a>
+
+## `time`
+
+Measures how long a command takes to run
+
+```bash
+time sleep 2
+```
 
 <sub>[⬆ Back to top](#commands)</sub>

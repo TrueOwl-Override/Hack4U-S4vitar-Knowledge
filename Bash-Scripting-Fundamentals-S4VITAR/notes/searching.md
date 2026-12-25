@@ -2,7 +2,7 @@
 
 > Find files anywhere on the system and locate where commands live.
 
-**Linux Commands** · **5** commands · **21** parameters  ·  [⬅ Back to index](../README.md)
+**Linux Commands** · **5** commands · **23** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -29,6 +29,7 @@ which python3
 | Parameter | What it does | Example |
 |:--|:--|:--|
 | `/usr/bin/bash /bin/bash /usr/bin/zsh /bin/zsh` | Typical paths where the shells live | `which bash` |
+| `tool &>/dev/null` | Checks quietly whether a tool is installed (exit code 0 if found) | `which nmap &>/dev/null && echo "installed"` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 
@@ -58,6 +59,7 @@ grep "error" log.txt
 | `[0-9]{1,3}` | Regex quantifier: a digit repeated 1 to 3 times (one IP octet) | `grep -oE '[0-9]{1,3}(\.[0-9]{1,3}){3}' file.txt` |
 | `\.` | Escaped dot: matches a literal . (a bare . means any character) | `grep '192\.168' hosts.txt` |
 | `"inet "` | Matches the IPv4 lines of ip a (the space leaves out inet6) | `ip a \| grep "inet " \| awk '{print $2}'` |
+| `-c` | Counts the matching lines instead of printing them | `grep -c "Failed password" /var/log/auth.log` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 

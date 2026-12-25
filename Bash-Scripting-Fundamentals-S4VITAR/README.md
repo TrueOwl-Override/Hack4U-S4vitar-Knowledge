@@ -4,7 +4,7 @@
 
 **My notes from S4vitar's Bash scripting fundamentals course: commands, parameters and scripting, grouped by what they do, with copy-ready examples.**
 
-![Commands](https://img.shields.io/badge/commands-171-2ea44f?style=for-the-badge) ![Parameters](https://img.shields.io/badge/parameters-286-0969da?style=for-the-badge) ![Categories](https://img.shields.io/badge/categories-24-8250df?style=for-the-badge)
+![Commands](https://img.shields.io/badge/commands-173-2ea44f?style=for-the-badge) ![Parameters](https://img.shields.io/badge/parameters-304-0969da?style=for-the-badge) ![Categories](https://img.shields.io/badge/categories-24-8250df?style=for-the-badge)
 
 🌐 **Searchable web version:** [`docs/index.html`](docs/index.html)
 
@@ -26,7 +26,7 @@
 | 👤 | **[Users & Groups](notes/users-groups.md)** | `sudo` `id` `whoami` |
 | 🔐 | **[Permissions & Attributes](notes/permissions-attributes.md)** | `chmod` `getcap` `lsattr` |
 | 🐚 | **[Shell & Environment](notes/shell-environment.md)** | `bash` `sh` `env` `export` `type` `shopt` `Ctrl + Z` `Ctrl + C` `zsh` |
-| ⏱️ | **[Processes & Scheduling](notes/processes-scheduling.md)** | `ps` `timeout` `pkill` `kill` `sleep` `pgrep` |
+| ⏱️ | **[Processes & Scheduling](notes/processes-scheduling.md)** | `ps` `timeout` `pkill` `kill` `sleep` `pgrep` `time` |
 | 🌐 | **[Networking](notes/networking.md)** | `ping` `hostname` `ip` `dig` `ifconfig` `nc` `lsof` `ss` `arp-scan` `ipcalc` `ffuf` `whois` |
 | 🔑 | **[SSH & Remote Access](notes/ssh-remote-access.md)** | `ssh-keygen` |
 | 🧬 | **[Binary, Encoding & Compression](notes/binary-encoding-compression.md)** | `bc` `strings` `dd` `hexedit` `xxd` `md5sum` `hashid` `hash-identifier` `base64` |
@@ -43,7 +43,7 @@
 | 🎯 | **[Arguments & Options](notes/arguments-options.md)** | `$0` `$1, $2...` `$@` `shift` `$#` `$*` |
 | 🔀 | **[Conditionals](notes/conditionals.md)** | `if` `test` `[` `true` `false` `[[ ]]` `BASH_REMATCH` `case` |
 | 🔁 | **[Loops & Sequences](notes/loops-sequences.md)** | `seq` `for` `while` `until` `continue` `{0000..9999}` `break` `select` |
-| 🧩 | **[Functions & Signals](notes/functions-signals.md)** | `function name(){ commands }` `return` |
+| 🧩 | **[Functions & Signals](notes/functions-signals.md)** | `function name(){ commands }` `return` `local` |
 | ⚙️ | **[Jobs, Temp Files & Terminal](notes/jobs-temp-files-terminal.md)** | `wait` `tput` `mktemp` |
 | 🌐 | **[Networking in Bash](notes/networking-in-bash.md)** | `/dev/tcp/$ip/$port` `curl` |
 | 🛠️ | **[Helper Tools](notes/helper-tools.md)** | `bat` `python` `php` |

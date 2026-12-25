@@ -71,6 +71,7 @@ Processes & Scheduling,pkill,Kills processes by name instead of by PID,sudo pkil
 Processes & Scheduling,kill,Ends a process by its PID,kill 1234
 Processes & Scheduling,sleep,Pauses for a given number of seconds,sleep 5
 Processes & Scheduling,pgrep,Finds a process's PID by name,pgrep -x nginx
+Processes & Scheduling,time,Measures how long a command takes to run,time sleep 2
 Networking,ping,Sends packets to a host to check if it's reachable,ping -c 1 192.168.100.1
 Networking,hostname,Shows or changes the machine's network name,hostname
 Networking,ip,Shows and manages network interfaces and their IPs,ip a
@@ -162,6 +163,7 @@ Loops & Sequences,break,Leaves only the current loop; the script keeps running a
 Loops & Sequences,select,"Builds a numbered menu from a list and loops reading the choice; leave it with break","select opt in Scan Exit; do echo $opt; break; done"
 Functions & Signals,function name(){ commands },Defines a custom function that groups several commands under one name,"function greet(){ echo ""Hello $1""; }"
 Functions & Signals,return,Leaves the function (optionally with an exit code) without ending the script,"(( i == 3 )) && { echo ""found 3""; return; }"
+Functions & Signals,local,"Declares a variable that only exists inside the function, so it doesn't touch the global one","local ip=""$1"""
 "Jobs, Temp Files & Terminal",wait,Waits for one or more background processes to finish before continuing,sleep 5 & wait
 "Jobs, Temp Files & Terminal",tput,"Controls the terminal, for example hiding or showing the cursor",tput civis
 "Jobs, Temp Files & Terminal",mktemp,"Creates a temporary file with a unique name, avoiding clashes with other files",mktemp

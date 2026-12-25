@@ -2,7 +2,7 @@
 
 > Group commands into functions and react to signals like Ctrl+C.
 
-**Bash Scripting** · **3** commands · **4** parameters  ·  [⬅ Back to index](../README.md)
+**Bash Scripting** · **4** commands · **4** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -11,6 +11,7 @@
 | [`function name(){ commands }`](#cmd-function-name-commands) | Defines a custom function that groups several commands under one name |
 | [`trap`](#cmd-trap) | Catches a signal (like Ctrl+C) and runs a function instead of stopping the script right away |
 | [`return`](#cmd-return) | Leaves the function (optionally with an exit code) without ending the script |
+| [`local`](#cmd-local) | Declares a variable that only exists inside the function, so it doesn't touch the global one |
 
 ---
 
@@ -60,6 +61,20 @@ Leaves the function (optionally with an exit code) without ending the script
 
 ```bash
 (( i == 3 )) && { echo "found 3"; return; }
+```
+
+<sub>[⬆ Back to top](#commands)</sub>
+
+---
+
+<a id="cmd-local"></a>
+
+## `local`
+
+Declares a variable that only exists inside the function, so it doesn't touch the global one
+
+```bash
+local ip="$1"
 ```
 
 <sub>[⬆ Back to top](#commands)</sub>

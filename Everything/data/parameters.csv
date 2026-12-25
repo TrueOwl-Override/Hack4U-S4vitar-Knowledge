@@ -149,6 +149,7 @@ grep,-l,Shows only the names of the files that match,"grep -l ""phrase"" recup_d
 grep,"[0-9]{1,3}",Regex quantifier: a digit repeated 1 to 3 times (one IP octet),"grep -oE '[0-9]{1,3}(\.[0-9]{1,3}){3}' file.txt"
 grep,\.,Escaped dot: matches a literal . (a bare . means any character),grep '192\.168' hosts.txt
 grep,"""inet """,Matches the IPv4 lines of ip a (the space leaves out inet6),"ip a | grep ""inet "" | awk '{print $2}'"
+grep,-c,Counts the matching lines instead of printing them,"grep -c ""Failed password"" /var/log/auth.log"
 find,-size,Filters the search by file size,find -size 1033c
 find,-perm -o+w,Finds files that others can write to,"find / -type f -name ""*.sh"" -user root -perm -o+w 2>/dev/null"
 find,-perm -2000,Finds files with the SGID permission,find / -perm -2000 2>/dev/null
@@ -261,9 +262,16 @@ array=(1 2 3),=(${array[@]}),"Re-indexes the array after an unset, so positions 
 array=(1 2 3),array[$key]=value,Assigns a value to a key (or index) of the array,alerts[$port]=0
 array=(1 2 3),${array[$key]:-0},"Reads a key's value, or 0 if that key doesn't exist yet",count=${alerts[$port]:-0}
 array=(1 2 3),${!array[@]},Gives all the keys (indexes) of the array,"for key in ""${!alerts[@]}""; do echo $key; done"
+array=(1 2 3),${#array[-1]},Length (number of characters) of the last element,echo ${#my_array[-1]}
+array=(1 2 3),${array[i]},"The index is arithmetic, so a variable works without $",for ((i=0; i<${#ports[@]}; i++)); do echo ${ports[i]}; done
+array=(1 2 3),${array[@]:start:count},Slice: count elements starting at index start,echo ${my_array[@]:1:2}
+array=(1 2 3),${array[*]},All elements as a single string (joined by the first character of IFS),"echo ""${my_array[*]}"""
+array=(1 2 3),((array[key]++)),Adds 1 to a key's value (an empty key starts at 0),((attempts[$ip]++))
+array=(1 2 3),"[[ "" ${array[*]} "" == *"" $item ""* ]]",Checks whether the array contains an element (the spaces avoid partial matches),"[[ "" ${hosts[*]} "" == *"" $ip ""* ]] && echo ""already added"""
 unset,array[0],Deletes the first element of the array,unset my_array[0]
 unset,array[-1],Deletes the last element of the array,unset my_array[-1]
 unset,variable,Removes a variable,unset my_var
+unset,array[key],Removes one key from an associative array,unset attempts[$ip]
 let,+=,Adds a value to what the variable already holds,let counter+=1
 let,-=,Subtracts a value from what the variable already holds; without let it gives an error,let money-=$bet
 "variable=""Hello""",=$other_variable,Copies another variable's value into this one,backup_bet=$initial_bet
@@ -402,6 +410,7 @@ ping,-W,Maximum seconds to wait for a reply,ping -c 1 -W 1 192.168.100.1
 #!/bin/bash,#!/usr/bin/perl,Shebang for a Perl script,#!/usr/bin/perl
 #!/bin/bash,#!/usr/bin/env bash,Portable shebang: looks for bash in the PATH instead of a fixed path,#!/usr/bin/env bash
 which,/usr/bin/bash /bin/bash /usr/bin/zsh /bin/zsh,Typical paths where the shells live,which bash
+which,tool &>/dev/null,Checks quietly whether a tool is installed (exit code 0 if found),"which nmap &>/dev/null && echo ""installed"""
 readlink,-f,Follows every link to the real path; with /proc/$$/exe shows the real shell running,readlink -f /proc/$$/exe
 uptime,-p,Shows the uptime in a readable format,uptime -p
 ip,a,Lists the interfaces with their IP addresses,ip a | grep inet | head -n 1 | awk '{print $2}'
@@ -446,6 +455,8 @@ ssh-keygen,-f,Sets the path/name of the key files,ssh-keygen -f ~/.ssh/my_key
 [[ ]],!(...),extglob: matches everything except those,[[ $f == !(*.sh|*.py) ]]
 [[ ]],!=,Negated glob match: true if the text does NOT fit the pattern,"[[ ""$line"" != *sshd* ]]"
 [[ ]],"*""text""*",Quoted part of a pattern is taken literally (it can hold spaces),"[[ ""$line"" == *""Failed password""* ]]"
+[[ ]],-v,True if the variable or array key exists (is set),"[[ -v attempts[$ip] ]] && echo ""seen before"""
+[[ ]],! -v,True if the variable or array key does NOT exist yet,[[ ! -v attempts[$ip] ]] && attempts[$ip]=0
 shopt,-s,Enables (sets) a shell option,shopt -s extglob
 shopt,-s globstar,Lets ** match files in any subfolder (recursive glob),shopt -s globstar; ls /etc/**/*.conf
 arp-scan,-I --localnet,"-I picks the interface, --localnet scans the whole local network",sudo arp-scan -I ens33 --localnet

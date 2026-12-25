@@ -2,7 +2,7 @@
 
 > Store values in variables, read them back and do math with them.
 
-**Bash Scripting** · **11** commands · **69** parameters  ·  [⬅ Back to index](../README.md)
+**Bash Scripting** · **11** commands · **82** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -61,6 +61,17 @@ my_array=(1 2 3 4)
 | `array[$key]=value` | Assigns a value to a key (or index) of the array | `alerts[$port]=0` |
 | `${array[$key]:-0}` | Reads a key's value, or 0 if that key doesn't exist yet | `count=${alerts[$port]:-0}` |
 | `${!array[@]}` | Gives all the keys (indexes) of the array | `for key in "${!alerts[@]}"; do echo $key; done` |
+| `$array` | Without an index, shows only the first element | `echo $my_array` |
+| `${#array[@]}` | Gives the total number of elements | `echo ${#my_array[@]}` |
+| `${array[-1]}` | Gives the last element | `echo ${my_array[-1]}` |
+| `+=(5)` | Adds an element to the end | `my_array+=(5)` |
+| `=(${array[@]})` | Re-indexes the array after an unset, so positions don't stay shifted | `my_array=(${my_array[@]})` |
+| `${#array[-1]}` | Length (number of characters) of the last element | `echo ${#my_array[-1]}` |
+| `${array[i]}` | The index is arithmetic, so a variable works without $ | `for ((i=0; i<${#ports[@]}; i++)); do echo ${ports[i]}; done` |
+| `${array[@]:start:count}` | Slice: count elements starting at index start | `echo ${my_array[@]:1:2}` |
+| `${array[*]}` | All elements as a single string (joined by the first character of IFS) | `echo "${my_array[*]}"` |
+| `((array[key]++))` | Adds 1 to a key's value (an empty key starts at 0) | `((attempts[$ip]++))` |
+| `[[ " ${array[*]} " == *" $item "* ]]` | Checks whether the array contains an element (the spaces avoid partial matches) | `[[ " ${hosts[*]} " == *" $ip "* ]] && echo "already added"` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 
@@ -172,6 +183,8 @@ unset my_array[0]
 |:--|:--|:--|
 | `variable` | Removes a variable | `unset my_var` |
 | `array[0]` | Deletes the first element of the array | `unset my_array[0]` |
+| `array[-1]` | Deletes the last element of the array | `unset my_array[-1]` |
+| `array[key]` | Removes one key from an associative array | `unset attempts[$ip]` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 

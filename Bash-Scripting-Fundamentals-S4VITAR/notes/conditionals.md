@@ -2,7 +2,7 @@
 
 > Make decisions with if and case.
 
-**Bash Scripting** · **8** commands · **37** parameters  ·  [⬅ Back to index](../README.md)
+**Bash Scripting** · **8** commands · **39** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -135,6 +135,8 @@ Bash's improved test: no word-splitting, allows && || inside, glob == and regex 
 | `!(...)` | extglob: matches everything except those | `[[ $f == !(*.sh\|*.py) ]]` |
 | `!=` | Negated glob match: true if the text does NOT fit the pattern | `[[ "$line" != *sshd* ]]` |
 | `*"text"*` | Quoted part of a pattern is taken literally (it can hold spaces) | `[[ "$line" == *"Failed password"* ]]` |
+| `-v` | True if the variable or array key exists (is set) | `[[ -v attempts[$ip] ]] && echo "seen before"` |
+| `! -v` | True if the variable or array key does NOT exist yet | `[[ ! -v attempts[$ip] ]] && attempts[$ip]=0` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 

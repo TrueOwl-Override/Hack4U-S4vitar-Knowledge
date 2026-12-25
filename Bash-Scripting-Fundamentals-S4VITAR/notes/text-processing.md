@@ -2,7 +2,7 @@
 
 > Filter, cut, transform and sort text coming from files or other commands.
 
-**Linux Commands** · **10** commands · **41** parameters  ·  [⬅ Back to index](../README.md)
+**Linux Commands** · **10** commands · **42** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -96,6 +96,7 @@ echo "a:b:c" | tr ':' ' '
 | `' ' '\n'` | Turns spaces into newlines | `echo "a b c" \| tr ' ' '\n'` |
 | `-dc` | Deletes everything that's NOT in the given set (delete complement) | `cat /dev/urandom \| tr -dc 'a-zA-Z0-9' \| head -c 16` |
 | `-d '\r'` | Deletes carriage returns (\r) left by Windows line endings | `curl -sI http://site \| tr -d '\r'` |
+| `-d ' '` | Deletes every space from the processed text | `echo "h o l a" \| tr -d ' '` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 
