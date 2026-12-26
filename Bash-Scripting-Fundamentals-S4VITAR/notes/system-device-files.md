@@ -2,7 +2,7 @@
 
 > Special device files and system paths you read from or write to.
 
-**Linux Commands** · **9** commands · **1** parameters  ·  [⬅ Back to index](../README.md)
+**Linux Commands** · **10** commands · **1** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -17,6 +17,7 @@
 | [`/opt/`](#cmd-opt) | Folder for optional third-party software installed by hand |
 | [`/var/log/auth.log`](#cmd-var-log-auth-log) | Log of logins, sudo use and SSH attempts (Debian-based systems) |
 | [`/bin/bash`](#cmd-bin-bash) | Path of the Bash binary (the one the shebang points to) |
+| [`/etc/passwd`](#cmd-etc-passwd) | List of the system's users, one per line (user:x:UID:GID:info:home:shell) |
 
 ---
 
@@ -144,6 +145,20 @@ Path of the Bash binary (the one the shebang points to)
 
 ```bash
 ls -l /bin/bash
+```
+
+<sub>[⬆ Back to top](#commands)</sub>
+
+---
+
+<a id="cmd-etc-passwd"></a>
+
+## `/etc/passwd`
+
+List of the system's users, one per line (user:x:UID:GID:info:home:shell)
+
+```bash
+cat /etc/passwd
 ```
 
 <sub>[⬆ Back to top](#commands)</sub>

@@ -120,6 +120,8 @@ awk,'NF{print $NF}',Prints the last field of each line; NF is the number of fiel
 awk,"""/name: \""Forge\""/,/resuelta:/""",Prints the block of lines from the one matching the first pattern up to the one matching the second,"awk ""/name: \""Forge\""/,/resuelta:/"" bundle.js"
 awk,-F,Sets the field separator,awk -F: '{print $2}' /etc/passwd
 awk,NR>1 {print $N},Skips the first line (the header) and prints a field,ss -tn | awk 'NR>1 {print $5}'
+awk,'$N ~ /regex/',Prints the lines whose field N matches the regex,awk -F: '$7 ~ /bash/' /etc/passwd
+awk,'$N !~ /regex/',Prints the lines whose field N does NOT match the regex,awk -F: '$7 !~ /nologin/' /etc/passwd
 tail,-n 1,Shows only the last line of the file or text,tail -n 1 file.txt
 tail,-1,Short form of tail -n 1 (the last line),dig +short domain | tail -1
 head,-n 1,Shows only the first line of the file or text,head -n 1 file.txt
@@ -150,6 +152,35 @@ grep,"[0-9]{1,3}",Regex quantifier: a digit repeated 1 to 3 times (one IP octet)
 grep,\.,Escaped dot: matches a literal . (a bare . means any character),grep '192\.168' hosts.txt
 grep,"""inet """,Matches the IPv4 lines of ip a (the space leaves out inet6),"ip a | grep ""inet "" | awk '{print $2}'"
 grep,-c,Counts the matching lines instead of printing them,"grep -c ""Failed password"" /var/log/auth.log"
+grep,--help,Shows every grep option with a short description,grep --help | grep -- '-o'
+grep,-o,"Shows only the matching part, not the whole line","grep -o ""root"" /etc/passwd"
+grep,-P,"Perl regex: enables \d, \s, \K and lookarounds","grep -P '\d{3}' file.txt"
+grep,--color,Highlights the match (--color=always keeps it through pipes),"grep --color=always ""root"" /etc/passwd | less -R"
+grep,.,Regex: any single character,grep 'r..t' /etc/passwd
+grep,*,Regex: the previous item 0 or more times,grep 'ro*t' file.txt
+grep,+,Regex: the previous item 1 or more times (needs -E),grep -E '[0-9]+' file.txt
+grep,?,Regex: the previous item is optional (0 or 1 times; needs -E),grep -E 'https?://' urls.txt
+grep,{n},Regex: the previous item exactly n times (needs -E),grep -E '^[0-9]{4}$' file.txt
+grep,"{n,}",Regex: the previous item n or more times (needs -E),"grep -E '[a-z]{8,}' words.txt"
+grep,"{n,m}",Regex: the previous item between n and m times (needs -E),"grep -E '^[a-z]{3,8}$' users.txt"
+grep,[0-9] [a-z] [A-Z],"Regex ranges: a digit, a lowercase letter, an uppercase letter",grep -E '[A-Z][a-z]+' file.txt
+grep,[a-zA-Z],Several ranges in one class: any letter,grep -oE '[a-zA-Z]+' file.txt
+grep,[a-fA-F0-9],A hexadecimal character (good for hashes),grep -oE '[a-fA-F0-9]{32}' hashes.txt
+grep,[abc],Regex: any one of the characters inside the brackets,grep 'gr[ae]y' file.txt
+grep,[^abc],"Regex: any character EXCEPT those (^ inside [ ] negates)",grep -E '^[^#]' config.conf
+grep,[[:alpha:]],POSIX class: any letter,grep -E '^[[:alpha:]]+$' words.txt
+grep,[[:digit:]],POSIX class: any digit (same as [0-9]),grep -E '[[:digit:]]{3}' file.txt
+grep,[[:alnum:]],POSIX class: any letter or digit,grep -oE '[[:alnum:]]+' file.txt
+grep,[[:upper:]],POSIX class: any uppercase letter,grep -E '^[[:upper:]]' file.txt
+grep,[[:lower:]],POSIX class: any lowercase letter,grep -E '^[[:lower:]]+$' users.txt
+grep,[[:space:]],"POSIX class: a space, tab or other whitespace",grep -E '[[:space:]]+$' file.txt
+grep,[[:punct:]],POSIX class: any punctuation character,grep -E '[[:punct:]]' passwords.txt
+grep,[[:xdigit:]],POSIX class: any hexadecimal character,grep -oE '[[:xdigit:]]{32}' hashes.txt
+grep,(...),"Groups part of a regex so a quantifier or | applies to it, and captures it","grep -oE '([0-9]{1,3}\.){3}[0-9]{1,3}' file.txt"
+grep,(...)?,Makes the whole group optional,grep -E 'https?://(www\.)?' urls.txt
+grep,(?<=...),Lookbehind (-P): the match must come right after ... (which isn't shown),grep -oP '(?<=from )[0-9.]+' auth.log
+grep,\d,Perl regex (-P): any digit,grep -oP '\d+' file.txt
+grep,\s,"Perl regex (-P): a whitespace character (space, tab)",grep -oP 'port\s\d+' auth.log
 find,-size,Filters the search by file size,find -size 1033c
 find,-perm -o+w,Finds files that others can write to,"find / -type f -name ""*.sh"" -user root -perm -o+w 2>/dev/null"
 find,-perm -2000,Finds files with the SGID permission,find / -perm -2000 2>/dev/null
@@ -243,6 +274,9 @@ git push,-u origin branch,Pushes commits to the given branch on the origin remot
 sed,'s/^ *//',Removes the spaces at the start of each line,"echo ""   hello"" | sed 's/^ *//'"
 sed,s/old/new/,Substitutes text (s/^/ / adds spaces at the start of each line),sed 's/HTTP/s4vitar/'
 sed,'/^$/d',Deletes empty lines (^$ is a line with nothing between start and end),sed '/^$/d' file.txt
+sed,-E,Extended regex in sed: + ? {} () | without backslashes,sed -E 's/[0-9]+/N/' file.txt
+sed,s///g,The g flag replaces every match on the line (not only the first),sed 's/a/A/g' file.txt
+sed,\1 \2 \3,"Back-references: put back what groups 1, 2, 3 captured",sed -E 's/(\w+) (\w+)/\2 \1/' file.txt
 sleep,0.4,Accepts decimals to pause for less than a second,sleep 0.4
 exit,0,"Ends the script with exit code 0, signalling success",exit 0
 exit,1,"Ends the script with exit code 1, signalling an error",exit 1

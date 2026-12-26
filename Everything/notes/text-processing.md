@@ -2,7 +2,7 @@
 
 > Filter, cut, transform and sort text coming from files or other commands.
 
-**Linux Commands** · **11** commands · **54** parameters  ·  [⬅ Back to index](../README.md)
+**Linux Commands** · **11** commands · **59** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -83,6 +83,8 @@ awk '{print $2}' data.txt
 | `"/name: \"Forge\"/,/resuelta:/"` | Prints the block of lines from the one matching the first pattern up to the one matching the second | `awk "/name: \"Forge\"/,/resuelta:/" bundle.js` |
 | `-F` | Sets the field separator | `awk -F: '{print $2}' /etc/passwd` |
 | `NR>1 {print $N}` | Skips the first line (the header) and prints a field | `ss -tn \| awk 'NR>1 {print $5}'` |
+| `'$N ~ /regex/'` | Prints the lines whose field N matches the regex | `awk -F: '$7 ~ /bash/' /etc/passwd` |
+| `'$N !~ /regex/'` | Prints the lines whose field N does NOT match the regex | `awk -F: '$7 !~ /nologin/' /etc/passwd` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 
@@ -148,6 +150,9 @@ sed 's/old/new/g' file.txt
 | `'s/^ *//'` | Removes the spaces at the start of each line | `echo "   hello" \| sed 's/^ *//'` |
 | `s/old/new/` | Substitutes text (s/^/ / adds spaces at the start of each line) | `sed 's/HTTP/s4vitar/'` |
 | `'/^$/d'` | Deletes empty lines (^$ is a line with nothing between start and end) | `sed '/^$/d' file.txt` |
+| `-E` | Extended regex in sed: + ? {} () \| without backslashes | `sed -E 's/[0-9]+/N/' file.txt` |
+| `s///g` | The g flag replaces every match on the line (not only the first) | `sed 's/a/A/g' file.txt` |
+| `\1 \2 \3` | Back-references: put back what groups 1, 2, 3 captured | `sed -E 's/(\w+) (\w+)/\2 \1/' file.txt` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 

@@ -110,6 +110,7 @@ System & Device Files,/usr/share/seclists/,Default SecLists folder (wordlists fo
 System & Device Files,/opt/,Folder for optional third-party software installed by hand,ls /opt/
 System & Device Files,/var/log/auth.log,"Log of logins, sudo use and SSH attempts (Debian-based systems)","grep ""Failed password"" /var/log/auth.log"
 System & Device Files,/bin/bash,Path of the Bash binary (the one the shebang points to),ls -l /bin/bash
+System & Device Files,/etc/passwd,"List of the system's users, one per line (user:x:UID:GID:info:home:shell)",cat /etc/passwd
 Script Basics,(command),"Runs the command in a subshell, a child process separate from the main script",(ping -c 1 192.168.1.1) &
 Script Basics,$(),Runs the command inside the parentheses and uses its output (command substitution),"echo ""I'm in $(pwd)"""
 Script Basics,$$,Special variable with the PID of the current shell,echo $$

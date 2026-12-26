@@ -2,7 +2,7 @@
 
 > Find files anywhere on the system and locate where commands live.
 
-**Linux Commands** · **6** commands · **38** parameters  ·  [⬅ Back to index](../README.md)
+**Linux Commands** · **6** commands · **67** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -80,6 +80,35 @@ grep "error" log.txt
 | `\.` | Escaped dot: matches a literal . (a bare . means any character) | `grep '192\.168' hosts.txt` |
 | `"inet "` | Matches the IPv4 lines of ip a (the space leaves out inet6) | `ip a \| grep "inet " \| awk '{print $2}'` |
 | `-c` | Counts the matching lines instead of printing them | `grep -c "Failed password" /var/log/auth.log` |
+| `--help` | Shows every grep option with a short description | `grep --help \| grep -- '-o'` |
+| `-o` | Shows only the matching part, not the whole line | `grep -o "root" /etc/passwd` |
+| `-P` | Perl regex: enables \d, \s, \K and lookarounds | `grep -P '\d{3}' file.txt` |
+| `--color` | Highlights the match (--color=always keeps it through pipes) | `grep --color=always "root" /etc/passwd \| less -R` |
+| `.` | Regex: any single character | `grep 'r..t' /etc/passwd` |
+| `*` | Regex: the previous item 0 or more times | `grep 'ro*t' file.txt` |
+| `+` | Regex: the previous item 1 or more times (needs -E) | `grep -E '[0-9]+' file.txt` |
+| `?` | Regex: the previous item is optional (0 or 1 times; needs -E) | `grep -E 'https?://' urls.txt` |
+| `{n}` | Regex: the previous item exactly n times (needs -E) | `grep -E '^[0-9]{4}$' file.txt` |
+| `{n,}` | Regex: the previous item n or more times (needs -E) | `grep -E '[a-z]{8,}' words.txt` |
+| `{n,m}` | Regex: the previous item between n and m times (needs -E) | `grep -E '^[a-z]{3,8}$' users.txt` |
+| `[0-9] [a-z] [A-Z]` | Regex ranges: a digit, a lowercase letter, an uppercase letter | `grep -E '[A-Z][a-z]+' file.txt` |
+| `[a-zA-Z]` | Several ranges in one class: any letter | `grep -oE '[a-zA-Z]+' file.txt` |
+| `[a-fA-F0-9]` | A hexadecimal character (good for hashes) | `grep -oE '[a-fA-F0-9]{32}' hashes.txt` |
+| `[abc]` | Regex: any one of the characters inside the brackets | `grep 'gr[ae]y' file.txt` |
+| `[^abc]` | Regex: any character EXCEPT those (^ inside [ ] negates) | `grep -E '^[^#]' config.conf` |
+| `[[:alpha:]]` | POSIX class: any letter | `grep -E '^[[:alpha:]]+$' words.txt` |
+| `[[:digit:]]` | POSIX class: any digit (same as [0-9]) | `grep -E '[[:digit:]]{3}' file.txt` |
+| `[[:alnum:]]` | POSIX class: any letter or digit | `grep -oE '[[:alnum:]]+' file.txt` |
+| `[[:upper:]]` | POSIX class: any uppercase letter | `grep -E '^[[:upper:]]' file.txt` |
+| `[[:lower:]]` | POSIX class: any lowercase letter | `grep -E '^[[:lower:]]+$' users.txt` |
+| `[[:space:]]` | POSIX class: a space, tab or other whitespace | `grep -E '[[:space:]]+$' file.txt` |
+| `[[:punct:]]` | POSIX class: any punctuation character | `grep -E '[[:punct:]]' passwords.txt` |
+| `[[:xdigit:]]` | POSIX class: any hexadecimal character | `grep -oE '[[:xdigit:]]{32}' hashes.txt` |
+| `(...)` | Groups part of a regex so a quantifier or \| applies to it, and captures it | `grep -oE '([0-9]{1,3}\.){3}[0-9]{1,3}' file.txt` |
+| `(...)?` | Makes the whole group optional | `grep -E 'https?://(www\.)?' urls.txt` |
+| `(?<=...)` | Lookbehind (-P): the match must come right after ... (which isn't shown) | `grep -oP '(?<=from )[0-9.]+' auth.log` |
+| `\d` | Perl regex (-P): any digit | `grep -oP '\d+' file.txt` |
+| `\s` | Perl regex (-P): a whitespace character (space, tab) | `grep -oP 'port\s\d+' auth.log` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 
