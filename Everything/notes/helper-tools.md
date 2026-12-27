@@ -2,7 +2,7 @@
 
 > Handy tools for reading and prettifying code while you script.
 
-**Bash Scripting** · **4** commands · **2** parameters  ·  [⬅ Back to index](../README.md)
+**Bash Scripting** · **4** commands · **3** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -57,6 +57,7 @@ python3 -c 'print(2**10)'
 |:--|:--|:--|
 | `hashlib.md5(b'...').hexdigest()` | Python: MD5 hash of a bytes string in hexadecimal | `python3 -c "import hashlib; print(hashlib.md5(b'hola').hexdigest())"` |
 | `hashlib.sha1(b'...').hexdigest()` | Python: SHA1 hash of a bytes string in hexadecimal | `python3 -c "import hashlib; print(hashlib.sha1(b'hola').hexdigest())"` |
+| `-c` | Runs the Python code given in quotes and exits | `python3 -c 'print(2**10)'` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 

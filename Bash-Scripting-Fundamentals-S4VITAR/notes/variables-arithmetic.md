@@ -2,7 +2,7 @@
 
 > Store values in variables, read them back and do math with them.
 
-**Bash Scripting** · **11** commands · **82** parameters  ·  [⬅ Back to index](../README.md)
+**Bash Scripting** · **12** commands · **97** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -19,6 +19,7 @@
 | [`(( ))`](#cmd-sym-40-40-41-41) | Arithmetic evaluation; handy to increment counters without $ |
 | [`mapfile`](#cmd-mapfile) | Reads lines of input into an array, one element per line |
 | [`$RANDOM`](#cmd-random) | Returns a random number between 0 and 32767 each time it's read |
+| [`let`](#cmd-let) | Does arithmetic on variables |
 
 ---
 
@@ -131,6 +132,7 @@ greeting="Hello"; echo $greeting
 | `${var@Q}` | Prints the value quoted, ready to reuse as shell input | `echo ${text@Q}` |
 | `${var@a}` | Shows the variable's attributes (i integer; r read-only; a array...) | `echo ${counter@a}` |
 | `${var@A}` | Prints a declare command that recreates the variable | `echo ${counter@A}` |
+| `${var//?/*}` | Replaces every character with * (masks a password) | `echo "${password//?/*}"` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 
@@ -150,6 +152,17 @@ money=$(($money - $initial_bet))
 |:--|:--|:--|
 | `**` | Raises to a power | `echo $((2 ** 8))` |
 | `/` | Divides, keeping only the integer part | `echo $((10 / 3))` |
+| `+ - *` | Add, subtract and multiply inside the arithmetic expansion | `echo $((5 + 3)) $((5 - 3)) $((5 * 3))` |
+| `%` | Modulo: the remainder of a division, for example to limit a random number to a range | `echo $(($RANDOM % 37))` |
+| `? :` | Ternary: condition ? value if true : value if false | `echo $(( port < 1024 ? 1 : 0 ))` |
+| `&` | Bitwise AND (keeps the bits that are 1 in both) | `echo $(( 0xF0 & 0x3C ))` |
+| `\|` | Bitwise OR (keeps the bits that are 1 in either) | `echo $(( 0xF0 \| 0x0F ))` |
+| `^` | Bitwise XOR (keeps the bits that differ; not a power) | `echo $(( 0xFF ^ 0x0F ))` |
+| `~` | Bitwise NOT (flips every bit) | `echo $(( ~0 ))` |
+| `<< >>` | Shifts the bits left or right (<< 1 doubles; >> 1 halves) | `echo $(( 1 << 4 )) $(( 256 >> 2 ))` |
+| `0xFF` | A leading 0x reads the number as hexadecimal | `echo $(( 0xFF ))` |
+| `0777` | A leading 0 reads the number as octal | `echo $(( 0777 ))` |
+| `base#number` | Reads a number in any base from 2 to 64 (16#FF; 8#777; 2#11111111) | `echo $(( 2#11111111 ))` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 
@@ -247,6 +260,7 @@ Arithmetic evaluation; handy to increment counters without $
 | `(( a > b ))` | Arithmetic comparison without $ or quotes (>, <, >=, <=, ==, && ) | `(( port > 0 && port <= 65535 ))` |
 | `((var+=5))` | Compound arithmetic assignment (+=, -=, **, ...) | `((counter += 5))` |
 | `((var--))` | Decrements a counter (same as var=$((var-1))) | `((j--))` |
+| `((var*=2))` | Other compound assignments: *=, /= and %= | `(( total *= 2 ))` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 
@@ -280,5 +294,24 @@ Returns a random number between 0 and 32767 each time it's read
 ```bash
 echo $RANDOM
 ```
+
+<sub>[⬆ Back to top](#commands)</sub>
+
+---
+
+<a id="cmd-let"></a>
+
+## `let`
+
+Does arithmetic on variables
+
+```bash
+let counter+=1
+```
+
+| Parameter | What it does | Example |
+|:--|:--|:--|
+| `+=` | Adds a value to what the variable already holds | `let counter+=1` |
+| `-=` | Subtracts a value from what the variable already holds; without let it gives an error | `let money-=$bet` |
 
 <sub>[⬆ Back to top](#commands)</sub>

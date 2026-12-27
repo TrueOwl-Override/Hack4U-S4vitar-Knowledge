@@ -2,7 +2,7 @@
 
 > Inspect binary data, convert between formats, hash files and work with archives.
 
-**Linux Commands** · **18** commands · **23** parameters  ·  [⬅ Back to index](../README.md)
+**Linux Commands** · **18** commands · **25** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -124,6 +124,8 @@ echo "obase=10; ibase=16; FF" | bc
 | Parameter | What it does | Example |
 |:--|:--|:--|
 | `scale=2` | Sets how many decimals bc uses | `echo "scale=2; 10/3" \| bc` |
+| `sqrt()` | Square root (add scale for decimals) | `echo "scale=2; sqrt(2)" \| bc` |
+| `^` | Power in bc (in Bash it's ** instead) | `echo "2^10" \| bc` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 

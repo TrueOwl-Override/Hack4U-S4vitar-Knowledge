@@ -137,7 +137,20 @@ head,-1,Short form of head -n 1 (the first line),dig +short domain | head -1
 head,-10,Short form of head -n 10 (the first 10 lines),whois example.com | head -10
 $(( )),**,Raises to a power,echo $((2 ** 8))
 $(( )),/,"Divides, keeping only the integer part",echo $((10 / 3))
+$(( )),+ - *,"Add, subtract and multiply inside the arithmetic expansion",echo $((5 + 3)) $((5 - 3)) $((5 * 3))
+$(( )),%,"Modulo: the remainder of a division, for example to limit a random number to a range",echo $(($RANDOM % 37))
+$(( )),? :,"Ternary: condition ? value if true : value if false","echo $(( port < 1024 ? 1 : 0 ))"
+$(( )),&,Bitwise AND (keeps the bits that are 1 in both),echo $(( 0xF0 & 0x3C ))
+$(( )),|,Bitwise OR (keeps the bits that are 1 in either),echo $(( 0xF0 | 0x0F ))
+$(( )),^,Bitwise XOR (keeps the bits that differ; not a power),echo $(( 0xFF ^ 0x0F ))
+$(( )),~,Bitwise NOT (flips every bit),echo $(( ~0 ))
+$(( )),<< >>,Shifts the bits left or right (<< 1 doubles; >> 1 halves),echo $(( 1 << 4 )) $(( 256 >> 2 ))
+$(( )),0xFF,A leading 0x reads the number as hexadecimal,echo $(( 0xFF ))
+$(( )),0777,A leading 0 reads the number as octal,echo $(( 0777 ))
+$(( )),base#number,Reads a number in any base from 2 to 64 (16#FF; 8#777; 2#11111111),echo $(( 2#11111111 ))
 bc,scale=2,Sets how many decimals bc uses,"echo ""scale=2; 10/3"" | bc"
+bc,sqrt(),Square root (add scale for decimals),"echo ""scale=2; sqrt(2)"" | bc"
+bc,^,Power in bc (in Bash it's ** instead),"echo ""2^10"" | bc"
 awk,-F,Sets the field separator,awk -F: '{print $2}' /etc/passwd
 awk,'{print $1}',Prints the first column of each line,ls -l | awk '{print $1}'
 awk,NR>1 {print $N},Skips the first line (the header) and prints a field,ss -tn | awk 'NR>1 {print $5}'
@@ -186,6 +199,7 @@ set,-u,Aborts the script if you use an undefined variable,set -u
 "variable=""Hello""",${var@Q},"Prints the value quoted, ready to reuse as shell input",echo ${text@Q}
 "variable=""Hello""",${var@a},Shows the variable's attributes (i integer; r read-only; a array...),echo ${counter@a}
 "variable=""Hello""",${var@A},Prints a declare command that recreates the variable,echo ${counter@A}
+"variable=""Hello""",${var//?/*},Replaces every character with * (masks a password),"echo ""${password//?/*}"""
 dig,+short,Shows only the resolved IP,dig +short scanme.nmap.org
 nc,-nlvp,"Leaves a listener on a port (n no DNS, l listen, v verbose, p port)",nc -nlvp 443
 tr,"' ' ','",Replaces spaces with commas,"echo ""a b c"" | tr ' ' ','"
@@ -255,6 +269,7 @@ wait,-n,Waits only for the next background job to finish (handy to cap parallel 
 (( )),(( a > b )),"Arithmetic comparison without $ or quotes (>, <, >=, <=, ==, && )",(( port > 0 && port <= 65535 ))
 (( )),((var+=5)),"Compound arithmetic assignment (+=, -=, **, ...)",((counter += 5))
 (( )),((var--)),Decrements a counter (same as var=$((var-1))),((j--))
+(( )),((var*=2)),"Other compound assignments: *=, /= and %=",(( total *= 2 ))
 if,=,Compares two strings (equal),"[ ""$name"" = ""sabitar"" ]"
 if,!=,Compares two strings (not equal),"[ ""$name"" != ""test"" ]"
 if,-z,True if the variable is empty,"[ -z ""$var"" ]"
@@ -335,5 +350,13 @@ seq,1 10000,Generates every number from the first to the last value (here 1 to 1
 paru,-S,Installs a package (also from the AUR),paru -S hash-identifier
 python,hashlib.md5(b'...').hexdigest(),Python: MD5 hash of a bytes string in hexadecimal,"python3 -c ""import hashlib; print(hashlib.md5(b'hola').hexdigest())"""
 python,hashlib.sha1(b'...').hexdigest(),Python: SHA1 hash of a bytes string in hexadecimal,"python3 -c ""import hashlib; print(hashlib.sha1(b'hola').hexdigest())"""
+python,-c,Runs the Python code given in quotes and exits,python3 -c 'print(2**10)'
 base64,-d,Decodes Base64 text back to its original form,"echo ""aG9sYQ=="" | base64 -d"
 base64,-w0,Doesn't wrap the output: the whole Base64 string on one line,cat file.bin | base64 -w0
+printf,'%x',Prints a number in lowercase hexadecimal,printf '%x\n' 255
+printf,'%X',Prints a number in uppercase hexadecimal,printf '%X\n' 255
+printf,'%02X',"Uppercase hex padded with zeros to 2 digits (one byte, e.g. 0A)",printf '%02X\n' 10
+printf,'%08X',Uppercase hex padded with zeros to 8 digits,printf '%08X\n' 3735928559
+printf,'%o',Prints a number in octal,printf '%o\n' 511
+let,+=,Adds a value to what the variable already holds,let counter+=1
+let,-=,Subtracts a value from what the variable already holds; without let it gives an error,let money-=$bet

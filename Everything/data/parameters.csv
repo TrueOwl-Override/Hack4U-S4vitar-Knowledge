@@ -352,11 +352,21 @@ let,-=,Subtracts a value from what the variable already holds; without let it gi
 "variable=""Hello""",${var@Q},"Prints the value quoted, ready to reuse as shell input",echo ${text@Q}
 "variable=""Hello""",${var@a},Shows the variable's attributes (i integer; r read-only; a array...),echo ${counter@a}
 "variable=""Hello""",${var@A},Prints a declare command that recreates the variable,echo ${counter@A}
+"variable=""Hello""",${var//?/*},Replaces every character with * (masks a password),"echo ""${password//?/*}"""
 $variable or ${variable},"""$variable text""",Sticks fixed text right after a variable's value,"echo ""$bad_plays]"""
 $(( )),+ - *,"Add, subtract and multiply inside the arithmetic expansion",echo $((5 + 3)) $((5 - 3)) $((5 * 3))
 $(( )),%,"Modulo: the remainder of a division, for example to limit a random number to a range",echo $(($RANDOM % 37))
 $(( )),**,Raises to a power,echo $((2 ** 8))
 $(( )),/,"Divides, keeping only the integer part",echo $((10 / 3))
+$(( )),? :,"Ternary: condition ? value if true : value if false","echo $(( port < 1024 ? 1 : 0 ))"
+$(( )),&,Bitwise AND (keeps the bits that are 1 in both),echo $(( 0xF0 & 0x3C ))
+$(( )),|,Bitwise OR (keeps the bits that are 1 in either),echo $(( 0xF0 | 0x0F ))
+$(( )),^,Bitwise XOR (keeps the bits that differ; not a power),echo $(( 0xFF ^ 0x0F ))
+$(( )),~,Bitwise NOT (flips every bit),echo $(( ~0 ))
+$(( )),<< >>,Shifts the bits left or right (<< 1 doubles; >> 1 halves),echo $(( 1 << 4 )) $(( 256 >> 2 ))
+$(( )),0xFF,A leading 0x reads the number as hexadecimal,echo $(( 0xFF ))
+$(( )),0777,A leading 0 reads the number as octal,echo $(( 0777 ))
+$(( )),base#number,Reads a number in any base from 2 to 64 (16#FF; 8#777; 2#11111111),echo $(( 2#11111111 ))
 getopts,"""m:h"" arg","List of valid options, stored in arg; a "":"" after a letter means that option takes a value, which ends up in $OPTARG","while getopts ""m:h"" arg; do case $arg in m) name=$OPTARG;; h) help;; esac; done"
 getopts,$OPTARG,Holds the value that comes with the option getopts is currently processing,"while getopts ""m:h"" arg; do case $arg in m) name=$OPTARG;; esac; done"
 if,-eq,Checks whether two numbers are equal,"if [ $a -eq $b ]; then echo ""equal""; fi"
@@ -450,6 +460,8 @@ uptime,-p,Shows the uptime in a readable format,uptime -p
 ip,a,Lists the interfaces with their IP addresses,ip a | grep inet | head -n 1 | awk '{print $2}'
 ip,-4 addr show,Shows the IPv4 of an interface; pair it with grep -oP to pull just the IP,ip -4 addr show eth0 | grep -oP '(?<=inet\s)\d+(\.\d+){3}'
 bc,scale=2,Sets how many decimals bc uses,"echo ""scale=2; 10/3"" | bc"
+bc,sqrt(),Square root (add scale for decimals),"echo ""scale=2; sqrt(2)"" | bc"
+bc,^,Power in bc (in Bash it's ** instead),"echo ""2^10"" | bc"
 set,-u,Aborts the script if you use an undefined variable,set -u
 dig,+short,Shows only the resolved IP,dig +short scanme.nmap.org
 nc,-nlvp,"Leaves a listener on a port (n no DNS, l listen, v verbose, p port)",nc -nlvp 443
@@ -479,6 +491,7 @@ wait,-n,Waits only for the next background job to finish (handy to cap parallel 
 (( )),(( a > b )),"Arithmetic comparison without $ or quotes (>, <, >=, <=, ==, && )",(( port > 0 && port <= 65535 ))
 (( )),((var+=5)),"Compound arithmetic assignment (+=, -=, **, ...)",((counter += 5))
 (( )),((var--)),Decrements a counter (same as var=$((var-1))),((j--))
+(( )),((var*=2)),"Other compound assignments: *=, /= and %=",(( total *= 2 ))
 id,-u,Shows your UID (0 = root),"[ ""$(id -u)"" -eq 0 ]"
 ssh-keygen,-f,Sets the path/name of the key files,ssh-keygen -f ~/.ssh/my_key
 [[ ]],==,"Glob pattern match, pattern without quotes: *.py, arch*, *chi*",[[ $name == *.py ]]
@@ -535,3 +548,9 @@ seq,1 10000,Generates every number from the first to the last value (here 1 to 1
 paru,-S,Installs a package (also from the AUR),paru -S hash-identifier
 python,hashlib.md5(b'...').hexdigest(),Python: MD5 hash of a bytes string in hexadecimal,"python3 -c ""import hashlib; print(hashlib.md5(b'hola').hexdigest())"""
 python,hashlib.sha1(b'...').hexdigest(),Python: SHA1 hash of a bytes string in hexadecimal,"python3 -c ""import hashlib; print(hashlib.sha1(b'hola').hexdigest())"""
+python,-c,Runs the Python code given in quotes and exits,python3 -c 'print(2**10)'
+printf,'%x',Prints a number in lowercase hexadecimal,printf '%x\n' 255
+printf,'%X',Prints a number in uppercase hexadecimal,printf '%X\n' 255
+printf,'%02X',"Uppercase hex padded with zeros to 2 digits (one byte, e.g. 0A)",printf '%02X\n' 10
+printf,'%08X',Uppercase hex padded with zeros to 8 digits,printf '%08X\n' 3735928559
+printf,'%o',Prints a number in octal,printf '%o\n' 511

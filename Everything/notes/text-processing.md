@@ -2,7 +2,7 @@
 
 > Filter, cut, transform and sort text coming from files or other commands.
 
-**Linux Commands** · **11** commands · **59** parameters  ·  [⬅ Back to index](../README.md)
+**Linux Commands** · **12** commands · **64** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -19,6 +19,7 @@
 | [`tee`](#cmd-tee) | Shows a command's output on screen and saves it to a file at the same time |
 | [`sponge`](#cmd-sponge) | Reads all of its input before writing it to a file, avoiding problems when overwriting the same file you're reading |
 | [`column`](#cmd-column) | Arranges incoming text into aligned columns, like a table |
+| [`printf`](#cmd-printf) | Prints formatted text with placeholders (%s, %d, %x...); adds no line break by itself |
 
 ---
 
@@ -257,5 +258,27 @@ Arranges incoming text into aligned columns, like a table
 ```bash
 cat /etc/passwd | column -t -s ':'
 ```
+
+<sub>[⬆ Back to top](#commands)</sub>
+
+---
+
+<a id="cmd-printf"></a>
+
+## `printf`
+
+Prints formatted text with placeholders (%s, %d, %x...); adds no line break by itself
+
+```bash
+printf "%s is %d years old\n" Ashton 20
+```
+
+| Parameter | What it does | Example |
+|:--|:--|:--|
+| `'%x'` | Prints a number in lowercase hexadecimal | `printf '%x\n' 255` |
+| `'%X'` | Prints a number in uppercase hexadecimal | `printf '%X\n' 255` |
+| `'%02X'` | Uppercase hex padded with zeros to 2 digits (one byte, e.g. 0A) | `printf '%02X\n' 10` |
+| `'%08X'` | Uppercase hex padded with zeros to 8 digits | `printf '%08X\n' 3735928559` |
+| `'%o'` | Prints a number in octal | `printf '%o\n' 511` |
 
 <sub>[⬆ Back to top](#commands)</sub>

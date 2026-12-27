@@ -33,6 +33,7 @@ Text Processing,cut,"Extracts parts of a line of text, splitting it by a delimit
 Text Processing,column,"Arranges incoming text into aligned columns, like a table",cat /etc/passwd | column -t -s ':'
 Text Processing,wc,"Counts the lines, words or characters of a text",cat file.txt | wc
 Text Processing,sed,"Finds, replaces, deletes or modifies text in a file or stream, usually with regular expressions",sed 's/old/new/g' file.txt
+Text Processing,printf,"Prints formatted text with placeholders (%s, %d, %x...); adds no line break by itself","printf ""%s is %d years old\n"" Ashton 20"
 "Pipes, Redirection & Operators",|,Pipe: sends one command's output as the next command's input,cat /etc/passwd | grep root
 "Pipes, Redirection & Operators",&>/dev/null,"Sends both normal output and errors to /dev/null, hiding everything",ping -c 1 8.8.8.8 &>/dev/null
 "Pipes, Redirection & Operators",2>/dev/null,Sends errors (stderr) to /dev/null so they aren't shown,"find / -name ""*.conf"" 2>/dev/null"
@@ -136,6 +137,7 @@ Variables & Arithmetic,IFS,Variable that sets the separator Bash uses to split t
 Variables & Arithmetic,(( )),Arithmetic evaluation; handy to increment counters without $,((count++))
 Variables & Arithmetic,mapfile,"Reads lines of input into an array, one element per line",mapfile -t hosts < hosts.txt
 Variables & Arithmetic,$RANDOM,Returns a random number between 0 and 32767 each time it's read,echo $RANDOM
+Variables & Arithmetic,let,Does arithmetic on variables,let counter+=1
 Operators,**,Raises a number to a power inside $(( )),echo $((2 ** 8))
 Operators,/,Divides inside $(( )); keeps only the integer part,echo $((10 / 3))
 Operators,!,Negates the condition: [ ! $a -le 0 ] is the same as [ $a -gt 0 ],"if [ ! ""$money"" -le 0 ]; then echo ""still have money""; fi"

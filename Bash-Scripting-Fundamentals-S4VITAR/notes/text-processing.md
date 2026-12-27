@@ -2,7 +2,7 @@
 
 > Filter, cut, transform and sort text coming from files or other commands.
 
-**Linux Commands** · **10** commands · **47** parameters  ·  [⬅ Back to index](../README.md)
+**Linux Commands** · **11** commands · **52** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -18,6 +18,7 @@
 | [`column`](#cmd-column) | Arranges incoming text into aligned columns, like a table |
 | [`wc`](#cmd-wc) | Counts the lines, words or characters of a text |
 | [`sed`](#cmd-sed) | Finds, replaces, deletes or modifies text in a file or stream, usually with regular expressions |
+| [`printf`](#cmd-printf) | Prints formatted text with placeholders (%s, %d, %x...); adds no line break by itself |
 
 ---
 
@@ -230,5 +231,27 @@ sed 's/old/new/g' file.txt
 | `-E` | Extended regex in sed: + ? {} () \| without backslashes | `sed -E 's/[0-9]+/N/' file.txt` |
 | `s///g` | The g flag replaces every match on the line (not only the first) | `sed 's/a/A/g' file.txt` |
 | `\1 \2 \3` | Back-references: put back what groups 1, 2, 3 captured | `sed -E 's/(\w+) (\w+)/\2 \1/' file.txt` |
+
+<sub>[⬆ Back to top](#commands)</sub>
+
+---
+
+<a id="cmd-printf"></a>
+
+## `printf`
+
+Prints formatted text with placeholders (%s, %d, %x...); adds no line break by itself
+
+```bash
+printf "%s is %d years old\n" Ashton 20
+```
+
+| Parameter | What it does | Example |
+|:--|:--|:--|
+| `'%x'` | Prints a number in lowercase hexadecimal | `printf '%x\n' 255` |
+| `'%X'` | Prints a number in uppercase hexadecimal | `printf '%X\n' 255` |
+| `'%02X'` | Uppercase hex padded with zeros to 2 digits (one byte, e.g. 0A) | `printf '%02X\n' 10` |
+| `'%08X'` | Uppercase hex padded with zeros to 8 digits | `printf '%08X\n' 3735928559` |
+| `'%o'` | Prints a number in octal | `printf '%o\n' 511` |
 
 <sub>[⬆ Back to top](#commands)</sub>
