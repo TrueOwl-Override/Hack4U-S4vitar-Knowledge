@@ -255,6 +255,7 @@ curl,-X GET,"Sets the request's HTTP method (GET, POST, PUT...)",curl -s -X GET 
 curl,-I,Shows only the response headers (head),curl -s -I http://ip
 curl,-sI,Combines -s (silent) and -I (headers only),curl -sI https://example.com
 curl,-x,Sends the request through a proxy,curl -x http://127.0.0.1:8080 http://site
+curl,-k,Skips the SSL certificate check (self-signed or invalid certificates),curl -sk https://10.10.10.5
 kill,-15,SIGTERM: ends the process in an orderly way (exit code 143),kill -15 $!
 kill,-9,Forces the process to end immediately (SIGKILL),kill -9 1234
 kill,%,Kills a job by its job number (after Ctrl + Z),kill %1
@@ -307,6 +308,7 @@ ssh-keygen,-f,Sets the path/name of the key files,ssh-keygen -f ~/.ssh/my_key
 [[ ]],! -v,True if the variable or array key does NOT exist yet,[[ ! -v attempts[$ip] ]] && attempts[$ip]=0
 function name(){ commands },local,Creates a variable that only exists inside the function,"local file=""$1"""
 function name(){ commands },name() { ...; },The function keyword is optional; call it just by its name,my_function() { echo hi; }; my_function
+function name(){ commands },function name { },Other syntax: with the function keyword the () are optional,"function check { echo ""$1""; }"
 shopt,-s,Enables (sets) a shell option,shopt -s extglob
 shopt,-s globstar,Lets ** match files in any subfolder (recursive glob),shopt -s globstar; ls /etc/**/*.conf
 vi,:%s/old/new/g,"In Vim/Neovim, replaces in the whole file (% = whole file, g = all per line)",:%s/local_port/port/g
@@ -360,3 +362,5 @@ printf,'%08X',Uppercase hex padded with zeros to 8 digits,printf '%08X\n' 373592
 printf,'%o',Prints a number in octal,printf '%o\n' 511
 let,+=,Adds a value to what the variable already holds,let counter+=1
 let,-=,Subtracts a value from what the variable already holds; without let it gives an error,let money-=$bet
+return,0,Ends the function with exit code 0 (success),return 0
+return,1,"Ends the function with exit code 1 (failure), without closing the script","[[ -z ""$1"" ]] && return 1"

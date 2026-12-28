@@ -2,7 +2,7 @@
 
 > Group commands into functions and react to signals like Ctrl+C.
 
-**Bash Scripting** · **3** commands · **2** parameters  ·  [⬅ Back to index](../README.md)
+**Bash Scripting** · **3** commands · **5** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -28,6 +28,7 @@ function greet(){ echo "Hello $1"; }
 |:--|:--|:--|
 | `local` | Creates a variable that only exists inside the function | `local file="$1"` |
 | `name() { ...; }` | The function keyword is optional; call it just by its name | `my_function() { echo hi; }; my_function` |
+| `function name { }` | Other syntax: with the function keyword the () are optional | `function check { echo "$1"; }` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 
@@ -42,6 +43,11 @@ Leaves the function (optionally with an exit code) without ending the script
 ```bash
 (( i == 3 )) && { echo "found 3"; return; }
 ```
+
+| Parameter | What it does | Example |
+|:--|:--|:--|
+| `0` | Ends the function with exit code 0 (success) | `return 0` |
+| `1` | Ends the function with exit code 1 (failure), without closing the script | `[[ -z "$1" ]] && return 1` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 

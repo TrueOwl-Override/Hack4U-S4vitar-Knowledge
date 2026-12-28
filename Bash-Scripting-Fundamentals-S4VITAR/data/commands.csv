@@ -51,6 +51,7 @@ Text Processing,printf,"Prints formatted text with placeholders (%s, %d, %x...);
 "Pipes, Redirection & Operators",>&2,Sends the output to stderr (e.g. usage messages),"echo ""Usage: $0 <ip>"" >&2"
 "Pipes, Redirection & Operators",\,"At the end of a line, splits a long command across several lines",whoami && \\\n ls
 "Pipes, Redirection & Operators",>>,"Redirects output to a file, appending it to the end","echo ""another line"" >> file.txt"
+"Pipes, Redirection & Operators",;,Runs commands in sequence whether or not the previous one failed,cd /tmp ; ls
 Users & Groups,sudo,Runs a single command with administrator privileges without switching users,sudo apt update
 Users & Groups,id,"Shows user info: UID, GID and the groups they belong to",id root
 Users & Groups,whoami,Shows the name of the user you're currently logged in as,whoami

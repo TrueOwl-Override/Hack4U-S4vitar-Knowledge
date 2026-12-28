@@ -418,6 +418,7 @@ for,"((i=1, j=10; i<10; i++, j--))","C-style loop with two variables, separated 
 function name(){ commands },ctrl_c(){},Defines the ctrl_c function that runs when trap catches Ctrl+C,"function ctrl_c(){ echo ""Exiting...""; exit 1; }"
 function name(){ commands },local,Creates a variable that only exists inside the function,"local file=""$1"""
 function name(){ commands },name() { ...; },The function keyword is optional; call it just by its name,my_function() { echo hi; }; my_function
+function name(){ commands },function name { },Other syntax: with the function keyword the () are optional,"function check { echo ""$1""; }"
 trap,ctrl_c INT,Catches the Ctrl+C signal and runs the ctrl_c function instead of stopping the script,trap ctrl_c INT
 timeout,"1 bash -c """"","Runs a command with a 1-second limit; if it doesn't finish, it's cancelled","timeout 1 bash -c ""echo > /dev/tcp/127.0.0.1/22"" && echo ""open"""
 mktemp,-d,"Creates a temporary folder instead of a file, with a unique name",mktemp -d
@@ -434,6 +435,7 @@ curl,--connect-timeout,Sets a maximum time to connect,curl --connect-timeout 2 h
 curl,-I,Shows only the response headers (head),curl -s -I http://ip
 curl,-sI,Combines -s (silent) and -I (headers only),curl -sI https://example.com
 curl,-x,Sends the request through a proxy,curl -x http://127.0.0.1:8080 http://site
+curl,-k,Skips the SSL certificate check (self-signed or invalid certificates),curl -sk https://10.10.10.5
 vi,V,"In Vim, selects whole lines (visual line mode)",V (then move with j/k)
 vi,> / <,"In Vim, indents (>) or unindents (<) the selected lines","V, select the lines, then >"
 vi,y,"In Vim, copies (yanks) the selected lines","V, select the lines, then y"
@@ -554,3 +556,5 @@ printf,'%X',Prints a number in uppercase hexadecimal,printf '%X\n' 255
 printf,'%02X',"Uppercase hex padded with zeros to 2 digits (one byte, e.g. 0A)",printf '%02X\n' 10
 printf,'%08X',Uppercase hex padded with zeros to 8 digits,printf '%08X\n' 3735928559
 printf,'%o',Prints a number in octal,printf '%o\n' 511
+return,0,Ends the function with exit code 0 (success),return 0
+return,1,"Ends the function with exit code 1 (failure), without closing the script","[[ -z ""$1"" ]] && return 1"
