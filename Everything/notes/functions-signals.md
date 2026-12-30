@@ -2,7 +2,7 @@
 
 > Group commands into functions and react to signals like Ctrl+C.
 
-**Bash Scripting** · **4** commands · **7** parameters  ·  [⬅ Back to index](../README.md)
+**Bash Scripting** · **4** commands · **8** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -82,5 +82,9 @@ Declares a variable that only exists inside the function, so it doesn't touch th
 ```bash
 local ip="$1"
 ```
+
+| Parameter | What it does | Example |
+|:--|:--|:--|
+| `-n` | Nameref: the local variable points to another variable by its name, so a function can change an array passed to it | `fill(){ local -n ref=$1; ref+=(new); }; fill my_array` |
 
 <sub>[⬆ Back to top](#commands)</sub>

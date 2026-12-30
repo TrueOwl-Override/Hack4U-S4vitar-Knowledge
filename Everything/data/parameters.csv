@@ -558,3 +558,4 @@ printf,'%08X',Uppercase hex padded with zeros to 8 digits,printf '%08X\n' 373592
 printf,'%o',Prints a number in octal,printf '%o\n' 511
 return,0,Ends the function with exit code 0 (success),return 0
 return,1,"Ends the function with exit code 1 (failure), without closing the script","[[ -z ""$1"" ]] && return 1"
+local,-n,"Nameref: the local variable points to another variable by its name, so a function can change an array passed to it","fill(){ local -n ref=$1; ref+=(new); }; fill my_array"

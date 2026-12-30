@@ -199,6 +199,7 @@ Script Basics,$SECONDS,Seconds elapsed since the shell started,"echo ""$SECONDS 
 Script Basics,$BASHPID,"Real PID of the process, also inside subshells",echo $BASHPID
 Script Basics,{ },Groups commands in the current shell (variables persist; needs ; before }),{ cmd1; cmd2; }
 Script Basics,:,Null command: does nothing and always returns 0 (handy for while : or : ${var:=value}),while :; do sleep 1; done
+Script Basics,$?,Exit code of the last command (0 = success; anything else = error),"ping -c 1 -W 1 10.10.10.5 &>/dev/null; echo $?"
 Variables & Arithmetic,"variable=""Hello""",Declares a variable and assigns it some text (no spaces around the =),"greeting=""Hello""; echo $greeting"
 Variables & Arithmetic,$variable or ${variable},Reads a variable's value; the braces mark where the name ends when it's stuck to other text,"file=""data""; echo ""${file}_backup.txt"""
 Variables & Arithmetic,${color_variable},Variables that hold ANSI color codes; put one before the text to color it and close with the end-color variable,"greenColour=""\e[0;32m\033[1m""; endColour=""\033[0m\e[0m""; echo -e ""${greenColour}[+] Hello${endColour}"""

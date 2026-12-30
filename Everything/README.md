@@ -4,7 +4,7 @@
 
 **Everything I've learned from every course, mixed together and grouped by what it does, with copy-ready examples.**
 
-![Commands](https://img.shields.io/badge/commands-263-2ea44f?style=for-the-badge) ![Parameters](https://img.shields.io/badge/parameters-559-0969da?style=for-the-badge) ![Categories](https://img.shields.io/badge/categories-25-8250df?style=for-the-badge)
+![Commands](https://img.shields.io/badge/commands-264-2ea44f?style=for-the-badge) ![Parameters](https://img.shields.io/badge/parameters-560-0969da?style=for-the-badge) ![Categories](https://img.shields.io/badge/categories-25-8250df?style=for-the-badge)
 
 🌐 **Searchable web version:** [`docs/index.html`](docs/index.html)
 
@@ -38,7 +38,7 @@
 
 | | Category | Commands |
 |:-:|:--|:--|
-| 📜 | **[Script Basics](notes/script-basics.md)** | `#!/bin/bash` `exit` `$()` `(command)` `#` `$$` `./script.sh` `source` `set` `$!` `$_` `$SECONDS` `$BASHPID` `{ }` `:` |
+| 📜 | **[Script Basics](notes/script-basics.md)** | `#!/bin/bash` `exit` `$()` `(command)` `#` `$$` `./script.sh` `source` `set` `$!` `$_` `$SECONDS` `$BASHPID` `{ }` `:` `$?` |
 | 📦 | **[Variables & Arithmetic](notes/variables-arithmetic.md)** | `variable="Hello"` `$variable or ${variable}` `${color_variable}` `declare` `let` `$(( ))` `array=(1 2 3)` `unset` `read` `$RANDOM` `IFS` `(( ))` `mapfile` |
 | ➗ | **[Operators](notes/operators.md)** | `=` `+=` `+ - *` `%` `-eq` `-ne` `-gt` `-lt` `-le` `-ge` `==` `!` `**` `/` |
 | 🎯 | **[Arguments & Options](notes/arguments-options.md)** | `$0` `$1, $2...` `$#` `$*` `getopts` `$@` `shift` |

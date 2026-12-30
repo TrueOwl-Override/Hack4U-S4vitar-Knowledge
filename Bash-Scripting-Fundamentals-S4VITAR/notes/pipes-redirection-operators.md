@@ -2,7 +2,7 @@
 
 > Chain commands, decide where output and errors go, and run things in the background.
 
-**Linux Commands** · **18** commands · **2** parameters  ·  [⬅ Back to index](../README.md)
+**Linux Commands** · **19** commands · **2** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -26,6 +26,7 @@
 | [`\`](#cmd-sym-92) | At the end of a line, splits a long command across several lines |
 | [`>>`](#cmd-sym-62-62) | Redirects output to a file, appending it to the end |
 | [`;`](#cmd-sym-59) | Runs commands in sequence whether or not the previous one failed |
+| [`2>&1`](#cmd-2-1) | Redirects stderr to stdout, showing everything together |
 
 ---
 
@@ -283,6 +284,20 @@ Runs commands in sequence whether or not the previous one failed
 
 ```bash
 cd /tmp ; ls
+```
+
+<sub>[⬆ Back to top](#commands)</sub>
+
+---
+
+<a id="cmd-2-1"></a>
+
+## `2>&1`
+
+Redirects stderr to stdout, showing everything together
+
+```bash
+ls /doesnotexist > output.txt 2>&1
 ```
 
 <sub>[⬆ Back to top](#commands)</sub>

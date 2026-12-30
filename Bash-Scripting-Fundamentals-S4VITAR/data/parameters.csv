@@ -364,3 +364,4 @@ let,+=,Adds a value to what the variable already holds,let counter+=1
 let,-=,Subtracts a value from what the variable already holds; without let it gives an error,let money-=$bet
 return,0,Ends the function with exit code 0 (success),return 0
 return,1,"Ends the function with exit code 1 (failure), without closing the script","[[ -z ""$1"" ]] && return 1"
+local,-n,"Nameref: the local variable points to another variable by its name, so a function can change an array passed to it","fill(){ local -n ref=$1; ref+=(new); }; fill my_array"
