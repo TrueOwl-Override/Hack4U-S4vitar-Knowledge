@@ -2,7 +2,7 @@
 
 > Store values in variables, read them back and do math with them.
 
-**Bash Scripting** · **12** commands · **97** parameters  ·  [⬅ Back to index](../README.md)
+**Bash Scripting** · **12** commands · **98** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -73,6 +73,7 @@ my_array=(1 2 3 4)
 | `${array[*]}` | All elements as a single string (joined by the first character of IFS) | `echo "${my_array[*]}"` |
 | `((array[key]++))` | Adds 1 to a key's value (an empty key starts at 0) | `((attempts[$ip]++))` |
 | `[[ " ${array[*]} " == *" $item "* ]]` | Checks whether the array contains an element (the spaces avoid partial matches) | `[[ " ${hosts[*]} " == *" $ip "* ]] && echo "already added"` |
+| `${array[@]:start}` | Every element from index start to the end | `echo ${my_array[@]:2}` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 

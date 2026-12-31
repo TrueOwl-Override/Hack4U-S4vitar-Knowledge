@@ -302,6 +302,7 @@ array=(1 2 3),${array[@]:start:count},Slice: count elements starting at index st
 array=(1 2 3),${array[*]},All elements as a single string (joined by the first character of IFS),"echo ""${my_array[*]}"""
 array=(1 2 3),((array[key]++)),Adds 1 to a key's value (an empty key starts at 0),((attempts[$ip]++))
 array=(1 2 3),"[[ "" ${array[*]} "" == *"" $item ""* ]]",Checks whether the array contains an element (the spaces avoid partial matches),"[[ "" ${hosts[*]} "" == *"" $ip ""* ]] && echo ""already added"""
+array=(1 2 3),${array[@]:start},Every element from index start to the end,echo ${my_array[@]:2}
 unset,array[0],Deletes the first element of the array,unset my_array[0]
 unset,array[-1],Deletes the last element of the array,unset my_array[-1]
 unset,variable,Removes a variable,unset my_var
@@ -559,3 +560,7 @@ printf,'%o',Prints a number in octal,printf '%o\n' 511
 return,0,Ends the function with exit code 0 (success),return 0
 return,1,"Ends the function with exit code 1 (failure), without closing the script","[[ -z ""$1"" ]] && return 1"
 local,-n,"Nameref: the local variable points to another variable by its name, so a function can change an array passed to it","fill(){ local -n ref=$1; ref+=(new); }; fill my_array"
+local,-i,Local integer variable: its value is treated as a number,local -i count=0
+local,-r,Local read-only variable: it can't be changed inside the function,"local -r hash=""$1"""
+local,-a,Local indexed array,local -a ports=(22 80 443)
+local,-A,Local associative array (key=value),local -A users=([root]=0)

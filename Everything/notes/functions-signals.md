@@ -2,7 +2,7 @@
 
 > Group commands into functions and react to signals like Ctrl+C.
 
-**Bash Scripting** · **4** commands · **8** parameters  ·  [⬅ Back to index](../README.md)
+**Bash Scripting** · **4** commands · **12** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -86,5 +86,9 @@ local ip="$1"
 | Parameter | What it does | Example |
 |:--|:--|:--|
 | `-n` | Nameref: the local variable points to another variable by its name, so a function can change an array passed to it | `fill(){ local -n ref=$1; ref+=(new); }; fill my_array` |
+| `-i` | Local integer variable: its value is treated as a number | `local -i count=0` |
+| `-r` | Local read-only variable: it can't be changed inside the function | `local -r hash="$1"` |
+| `-a` | Local indexed array | `local -a ports=(22 80 443)` |
+| `-A` | Local associative array (key=value) | `local -A users=([root]=0)` |
 
 <sub>[⬆ Back to top](#commands)</sub>
