@@ -2,7 +2,7 @@
 
 > Make decisions with if and case.
 
-**Bash Scripting** · **8** commands · **39** parameters  ·  [⬅ Back to index](../README.md)
+**Bash Scripting** · **8** commands · **41** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -137,6 +137,8 @@ Bash's improved test: no word-splitting, allows && || inside, glob == and regex 
 | `*"text"*` | Quoted part of a pattern is taken literally (it can hold spaces) | `[[ "$line" == *"Failed password"* ]]` |
 | `-v` | True if the variable or array key exists (is set) | `[[ -v attempts[$ip] ]] && echo "seen before"` |
 | `! -v` | True if the variable or array key does NOT exist yet | `[[ ! -v attempts[$ip] ]] && attempts[$ip]=0` |
+| `-u` | True if the file has the SUID bit | `[[ -u /usr/bin/passwd ]] && echo "SUID"` |
+| `-g` | True if the file has the SGID bit | `[[ -g "$file" ]] && echo "SGID"` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 

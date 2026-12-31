@@ -2,7 +2,7 @@
 
 > Find files anywhere on the system and locate where commands live.
 
-**Linux Commands** · **5** commands · **52** parameters  ·  [⬅ Back to index](../README.md)
+**Linux Commands** · **5** commands · **53** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -113,6 +113,7 @@ find /home -name "*.txt"
 | `-name` | Searches for files by exact name or with wildcards | `find -name '*xampl*.sh'` |
 | `-user` | Filters by owning user | `find /home -user john` |
 | `-writable` | Shows only files you have write permission on | `find /etc -writable 2>/dev/null` |
+| `.` | Lists every file and folder in the current directory, including subdirectories | `find .` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 

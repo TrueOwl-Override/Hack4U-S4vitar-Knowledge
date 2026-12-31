@@ -175,6 +175,8 @@ System & Device Files,/opt/,Folder for optional third-party software installed b
 System & Device Files,/var/log/auth.log,"Log of logins, sudo use and SSH attempts (Debian-based systems)","grep ""Failed password"" /var/log/auth.log"
 System & Device Files,/bin/bash,Path of the Bash binary (the one the shebang points to),ls -l /bin/bash
 System & Device Files,/etc/passwd,"List of the system's users, one per line (user:x:UID:GID:info:home:shell)",cat /etc/passwd
+System & Device Files,/etc/ssh/,SSH client and server configuration (sshd_config) and host keys,ls -l /etc/ssh/
+System & Device Files,/usr/local/,Programs and scripts installed by hand by the admin (bin/ sbin/ share/),ls -l /usr/local/bin/
 Git,git clone,"Downloads a full copy of a remote repository (like GitHub), with all its files and history",git clone https://github.com/user/project.git
 Git,git log,"Lists every commit in the project with its ID, author, date and message",git log
 Git,git show,Shows the details and changes applied in a specific commit,git show a1b2c3d

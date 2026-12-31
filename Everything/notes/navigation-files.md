@@ -2,7 +2,7 @@
 
 > Move around the filesystem and create, copy, delete and inspect files and folders.
 
-**Linux Commands** · **19** commands · **29** parameters  ·  [⬅ Back to index](../README.md)
+**Linux Commands** · **19** commands · **32** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -66,6 +66,7 @@ ls /etc
 | `/home` | Folder holding each user's personal directory (/home/mary, /home/john) | `ls -l /home` |
 | `~/.local/share/Trash/files/` | Trash folder of the desktop (files deleted with rm never go here) | `ls ~/.local/share/Trash/files/` |
 | `/mnt` | Folder used to temporarily mount disks and partitions | `sudo mount /dev/nvme0n1p3 /mnt && ls /mnt/Users/` |
+| `-ld` | Shows the directory's own details (permissions, owner) instead of listing its content | `ls -ld /etc/ssh` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 
@@ -202,6 +203,11 @@ Shows detailed info about a file or directory: permissions, size and access/modi
 ```bash
 stat file.txt
 ```
+
+| Parameter | What it does | Example |
+|:--|:--|:--|
+| `-c%s` | Prints only the size in bytes | `stat -c%s file.txt` |
+| `-c%U` | Prints only the owner's user name | `stat -c%U /etc/shadow` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 

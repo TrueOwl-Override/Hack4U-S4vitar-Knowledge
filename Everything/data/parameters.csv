@@ -256,6 +256,7 @@ ls,-l /usr/bin/sh,"On a link, shows where it points (sh → dash or bash)",ls -l
 ls,/home,"Folder holding each user's personal directory (/home/mary, /home/john)",ls -l /home
 ls,~/.local/share/Trash/files/,Trash folder of the desktop (files deleted with rm never go here),ls ~/.local/share/Trash/files/
 ls,/mnt,Folder used to temporarily mount disks and partitions,sudo mount /dev/nvme0n1p3 /mnt && ls /mnt/Users/
+ls,-ld,"Shows the directory's own details (permissions, owner) instead of listing its content",ls -ld /etc/ssh
 crontab,* * * * * command,"Cron job format: Minute Hour Day-of-month Month Day-of-week Command; * means every value (every minute, hour, etc.)",* * * * * /home/user/script.sh
 crontab,*/3 * * * *,*/N means every N units; this one runs every 3 minutes,*/3 * * * * /home/user/script.sh
 crontab,* * * * 6,The 5th field is the day of the week: 0 or 7 Sunday ... 6 Saturday; this one runs every minute on Saturdays,* * * * 6 /home/user/script.sh
@@ -507,6 +508,8 @@ ssh-keygen,-f,Sets the path/name of the key files,ssh-keygen -f ~/.ssh/my_key
 [[ ]],"*""text""*",Quoted part of a pattern is taken literally (it can hold spaces),"[[ ""$line"" == *""Failed password""* ]]"
 [[ ]],-v,True if the variable or array key exists (is set),"[[ -v attempts[$ip] ]] && echo ""seen before"""
 [[ ]],! -v,True if the variable or array key does NOT exist yet,[[ ! -v attempts[$ip] ]] && attempts[$ip]=0
+[[ ]],-u,True if the file has the SUID bit,"[[ -u /usr/bin/passwd ]] && echo ""SUID"""
+[[ ]],-g,True if the file has the SGID bit,"[[ -g ""$file"" ]] && echo ""SGID"""
 shopt,-s,Enables (sets) a shell option,shopt -s extglob
 shopt,-s globstar,Lets ** match files in any subfolder (recursive glob),shopt -s globstar; ls /etc/**/*.conf
 arp-scan,-I --localnet,"-I picks the interface, --localnet scans the whole local network",sudo arp-scan -I ens33 --localnet
@@ -564,3 +567,5 @@ local,-i,Local integer variable: its value is treated as a number,local -i count
 local,-r,Local read-only variable: it can't be changed inside the function,"local -r hash=""$1"""
 local,-a,Local indexed array,local -a ports=(22 80 443)
 local,-A,Local associative array (key=value),local -A users=([root]=0)
+stat,-c%s,Prints only the size in bytes,stat -c%s file.txt
+stat,-c%U,Prints only the owner's user name,stat -c%U /etc/shadow

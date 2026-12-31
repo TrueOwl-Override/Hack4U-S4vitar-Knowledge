@@ -2,7 +2,7 @@
 
 > Special device files and system paths you read from or write to.
 
-**Linux Commands** · **10** commands · **1** parameters  ·  [⬅ Back to index](../README.md)
+**Linux Commands** · **12** commands · **1** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -18,6 +18,8 @@
 | [`/var/log/auth.log`](#cmd-var-log-auth-log) | Log of logins, sudo use and SSH attempts (Debian-based systems) |
 | [`/bin/bash`](#cmd-bin-bash) | Path of the Bash binary (the one the shebang points to) |
 | [`/etc/passwd`](#cmd-etc-passwd) | List of the system's users, one per line (user:x:UID:GID:info:home:shell) |
+| [`/etc/ssh/`](#cmd-etc-ssh) | SSH client and server configuration (sshd_config) and host keys |
+| [`/usr/local/`](#cmd-usr-local) | Programs and scripts installed by hand by the admin (bin/ sbin/ share/) |
 
 ---
 
@@ -159,6 +161,34 @@ List of the system's users, one per line (user:x:UID:GID:info:home:shell)
 
 ```bash
 cat /etc/passwd
+```
+
+<sub>[⬆ Back to top](#commands)</sub>
+
+---
+
+<a id="cmd-etc-ssh"></a>
+
+## `/etc/ssh/`
+
+SSH client and server configuration (sshd_config) and host keys
+
+```bash
+ls -l /etc/ssh/
+```
+
+<sub>[⬆ Back to top](#commands)</sub>
+
+---
+
+<a id="cmd-usr-local"></a>
+
+## `/usr/local/`
+
+Programs and scripts installed by hand by the admin (bin/ sbin/ share/)
+
+```bash
+ls -l /usr/local/bin/
 ```
 
 <sub>[⬆ Back to top](#commands)</sub>

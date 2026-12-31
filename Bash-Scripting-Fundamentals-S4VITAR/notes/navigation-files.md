@@ -2,7 +2,7 @@
 
 > Move around the filesystem and create, copy, delete and inspect files and folders.
 
-**Linux Commands** · **13** commands · **7** parameters  ·  [⬅ Back to index](../README.md)
+**Linux Commands** · **14** commands · **10** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -21,6 +21,7 @@
 | [`cp`](#cmd-cp) | Copies files or folders from one place to another |
 | [`*`](#cmd-sym-42) | Wildcard that matches anything, to select several files at once |
 | [`dirname`](#cmd-dirname) | Keeps just the path, without the file name |
+| [`stat`](#cmd-stat) | Shows detailed info about a file or directory: permissions, size and access/modification dates |
 
 ---
 
@@ -52,6 +53,7 @@ ls /etc
 |:--|:--|:--|
 | `-l /usr/bin/sh` | On a link, shows where it points (sh → dash or bash) | `ls -l /usr/bin/sh` |
 | `-l` | Detailed listing (permissions, owner, size, date) | `ls -l /etc` |
+| `-ld` | Shows the directory's own details (permissions, owner) instead of listing its content | `ls -ld /etc/ssh` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 
@@ -223,5 +225,24 @@ Keeps just the path, without the file name
 ```bash
 dirname /tmp/scan.txt
 ```
+
+<sub>[⬆ Back to top](#commands)</sub>
+
+---
+
+<a id="cmd-stat"></a>
+
+## `stat`
+
+Shows detailed info about a file or directory: permissions, size and access/modification dates
+
+```bash
+stat file.txt
+```
+
+| Parameter | What it does | Example |
+|:--|:--|:--|
+| `-c%s` | Prints only the size in bytes | `stat -c%s file.txt` |
+| `-c%U` | Prints only the owner's user name | `stat -c%U /etc/shadow` |
 
 <sub>[⬆ Back to top](#commands)</sub>
