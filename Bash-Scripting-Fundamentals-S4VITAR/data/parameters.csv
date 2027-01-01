@@ -67,6 +67,20 @@ grep,(...)?,Makes the whole group optional,grep -E 'https?://(www\.)?' urls.txt
 grep,(?<=...),Lookbehind (-P): the match must come right after ... (which isn't shown),grep -oP '(?<=from )[0-9.]+' auth.log
 grep,\d,Perl regex (-P): any digit,grep -oP '\d+' file.txt
 grep,\s,"Perl regex (-P): a whitespace character (space, tab)",grep -oP 'port\s\d+' auth.log
+grep,-n,Shows the line number of each match,"grep -n ""root"" /etc/passwd"
+grep,-A 5,Shows the match and the 5 lines that come after it (After),"grep -A 5 ""root"" /etc/passwd"
+grep,-B 5,Shows the match and the 5 lines that come before it (Before),"grep -B 5 ""root"" /etc/passwd"
+grep,-C 5,Shows the match with 5 lines of context before and after it (Context),"grep -C 5 ""root"" /etc/passwd"
+grep,-l,Shows only the names of the files that match,"grep -l ""phrase"" recup_dir*/*.txt"
+grep,-r,Searches every file inside a folder and its subfolders,"grep -r ""password"" /var/www/"
+grep,-R,"Like -r, but also follows symbolic links","grep -R ""password"" /etc/"
+grep,-w,"Matches whole words only (root, not rootkit)",grep -w root /etc/passwd
+grep,-F,Fixed string: no regex; special characters are taken literally,"grep -F ""1.2.3.4"" access.log"
+grep,\|,OR in basic regex (without -E),"grep ""root\|admin"" /etc/passwd"
+grep,\b,Word boundary: the start or end of a word,grep -P '\bport\b' sshd_config
+grep,(?=...),Lookahead (-P): the match must be followed by ... (which isn't shown),grep -oP '\w+(?=:x:0:)' /etc/passwd
+grep,-vE '^(#|$)',Hides comments and empty lines (clean view of a config file),"grep -vE '^(#|$)' /etc/ssh/sshd_config"
+grep,"""[p]attern""","Trick: the grep process doesn't match its own pattern, so it doesn't show in ps",ps aux | grep '[s]shd'
 ps,aux,"Shows every process of every user, with its owner",ps aux | grep root | head
 ping,-c,Number of packets to send,ping -c 1 192.168.100.1
 ping,-W,Maximum seconds to wait for a reply,ping -c 1 -W 1 192.168.100.1

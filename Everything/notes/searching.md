@@ -2,7 +2,7 @@
 
 > Find files anywhere on the system and locate where commands live.
 
-**Linux Commands** · **6** commands · **67** parameters  ·  [⬅ Back to index](../README.md)
+**Linux Commands** · **7** commands · **76** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -14,6 +14,7 @@
 | [`command`](#cmd-command) | With -v, shows the path of a command, similar to which |
 | [`xargs`](#cmd-xargs) | Takes a command's output and uses it as the arguments of another command |
 | [`locate`](#cmd-locate) | Finds files by name using a prebuilt database; fast (refresh it with updatedb) |
+| [`egrep`](#cmd-egrep) | Old alias of grep -E (deprecated, prefer grep -E) |
 
 ---
 
@@ -109,6 +110,15 @@ grep "error" log.txt
 | `(?<=...)` | Lookbehind (-P): the match must come right after ... (which isn't shown) | `grep -oP '(?<=from )[0-9.]+' auth.log` |
 | `\d` | Perl regex (-P): any digit | `grep -oP '\d+' file.txt` |
 | `\s` | Perl regex (-P): a whitespace character (space, tab) | `grep -oP 'port\s\d+' auth.log` |
+| `-r` | Searches every file inside a folder and its subfolders | `grep -r "password" /var/www/` |
+| `-R` | Like -r, but also follows symbolic links | `grep -R "password" /etc/` |
+| `-w` | Matches whole words only (root, not rootkit) | `grep -w root /etc/passwd` |
+| `-F` | Fixed string: no regex; special characters are taken literally | `grep -F "1.2.3.4" access.log` |
+| `\\|` | OR in basic regex (without -E) | `grep "root\\|admin" /etc/passwd` |
+| `\b` | Word boundary: the start or end of a word | `grep -P '\bport\b' sshd_config` |
+| `(?=...)` | Lookahead (-P): the match must be followed by ... (which isn't shown) | `grep -oP '\w+(?=:x:0:)' /etc/passwd` |
+| `-vE '^(#\|$)'` | Hides comments and empty lines (clean view of a config file) | `grep -vE '^(#\|$)' /etc/ssh/sshd_config` |
+| `"[p]attern"` | Trick: the grep process doesn't match its own pattern, so it doesn't show in ps | `ps aux \| grep '[s]shd'` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 
@@ -177,6 +187,20 @@ Finds files by name using a prebuilt database; fast (refresh it with updatedb)
 
 ```bash
 locate seclists
+```
+
+<sub>[⬆ Back to top](#commands)</sub>
+
+---
+
+<a id="cmd-egrep"></a>
+
+## `egrep`
+
+Old alias of grep -E (deprecated, prefer grep -E)
+
+```bash
+egrep 'root|admin' /etc/passwd
 ```
 
 <sub>[⬆ Back to top](#commands)</sub>

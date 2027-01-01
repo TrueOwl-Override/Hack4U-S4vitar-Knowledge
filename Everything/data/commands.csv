@@ -35,6 +35,7 @@ Searching,which,Shows where a command or program is installed,which python3
 Searching,command,"With -v, shows the path of a command, similar to which",command -v python3
 Searching,xargs,Takes a command's output and uses it as the arguments of another command,"find . -name ""*.log"" | xargs ls -l"
 Searching,locate,Finds files by name using a prebuilt database; fast (refresh it with updatedb),locate seclists
+Searching,egrep,"Old alias of grep -E (deprecated, prefer grep -E)","egrep 'root|admin' /etc/passwd"
 Text Processing,echo,Prints text or a variable's value to the terminal,"echo ""Hello world"""
 Text Processing,awk,Processes and filters text by columns,awk '{print $2}' data.txt
 Text Processing,cut,"Extracts parts of a line of text, splitting it by a delimiter","cut -d "":"" -f 1 /etc/passwd"
@@ -181,6 +182,8 @@ System & Device Files,~/.bashrc,"Bash config loaded by every new interactive she
 System & Device Files,~/.zshrc,Same as ~/.bashrc but for Zsh,source ~/.zshrc
 System & Device Files,/etc/crontab,System-wide cron jobs (it has an extra column for the user that runs each job),cat /etc/crontab
 System & Device Files,/etc/cron.*,"Folders with scheduled scripts: cron.d, cron.hourly, cron.daily, cron.weekly, cron.monthly",ls -la /etc/cron.*
+System & Device Files,/etc/ssh/sshd_config,"SSH server settings (port, PermitRootLogin, PasswordAuthentication...)","grep -vE '^(#|$)' /etc/ssh/sshd_config"
+System & Device Files,/etc/services,List of well-known port numbers and their service names,"grep -w ""22/tcp"" /etc/services"
 Git,git clone,"Downloads a full copy of a remote repository (like GitHub), with all its files and history",git clone https://github.com/user/project.git
 Git,git log,"Lists every commit in the project with its ID, author, date and message",git log
 Git,git show,Shows the details and changes applied in a specific commit,git show a1b2c3d

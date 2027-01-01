@@ -27,6 +27,7 @@ Searching,find,"Searches for files and folders by criteria (name, type, permissi
 Searching,xargs,Takes a command's output and uses it as the arguments of another command,"find . -name ""*.log"" | xargs ls -l"
 Searching,locate,Finds files by name using a prebuilt database; fast (refresh it with updatedb),locate seclists
 Searching,command,"With -v, shows the path of a command, similar to which",command -v python3
+Searching,egrep,"Old alias of grep -E (deprecated, prefer grep -E)","egrep 'root|admin' /etc/passwd"
 Text Processing,echo,Prints text or a variable's value to the terminal,"echo ""Hello world"""
 Text Processing,awk,Processes and filters text by columns,awk '{print $2}' data.txt
 Text Processing,tr,Translates or replaces characters of the incoming text with others,"echo ""a:b:c"" | tr ':' ' '"
@@ -125,6 +126,8 @@ System & Device Files,~/.bashrc,"Bash config loaded by every new interactive she
 System & Device Files,~/.zshrc,Same as ~/.bashrc but for Zsh,source ~/.zshrc
 System & Device Files,/etc/crontab,System-wide cron jobs (it has an extra column for the user that runs each job),cat /etc/crontab
 System & Device Files,/etc/cron.*,"Folders with scheduled scripts: cron.d, cron.hourly, cron.daily, cron.weekly, cron.monthly",ls -la /etc/cron.*
+System & Device Files,/etc/ssh/sshd_config,"SSH server settings (port, PermitRootLogin, PasswordAuthentication...)","grep -vE '^(#|$)' /etc/ssh/sshd_config"
+System & Device Files,/etc/services,List of well-known port numbers and their service names,"grep -w ""22/tcp"" /etc/services"
 Script Basics,(command),"Runs the command in a subshell, a child process separate from the main script",(ping -c 1 192.168.1.1) &
 Script Basics,$(),Runs the command inside the parentheses and uses its output (command substitution),"echo ""I'm in $(pwd)"""
 Script Basics,$$,Special variable with the PID of the current shell,echo $$

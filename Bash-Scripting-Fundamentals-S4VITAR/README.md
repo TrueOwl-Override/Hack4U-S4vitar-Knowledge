@@ -4,7 +4,7 @@
 
 **My notes from S4vitar's Bash scripting fundamentals course: commands, parameters and scripting, grouped by what they do, with copy-ready examples.**
 
-![Commands](https://img.shields.io/badge/commands-192-2ea44f?style=for-the-badge) ![Parameters](https://img.shields.io/badge/parameters-387-0969da?style=for-the-badge) ![Categories](https://img.shields.io/badge/categories-24-8250df?style=for-the-badge)
+![Commands](https://img.shields.io/badge/commands-195-2ea44f?style=for-the-badge) ![Parameters](https://img.shields.io/badge/parameters-401-0969da?style=for-the-badge) ![Categories](https://img.shields.io/badge/categories-24-8250df?style=for-the-badge)
 
 🌐 **Searchable web version:** [`docs/index.html`](docs/index.html)
 
@@ -20,7 +20,7 @@
 |:-:|:--|:--|
 | 📁 | **[Navigation & Files](notes/navigation-files.md)** | `file` `ls` `ln` `readlink` `touch` `rm` `mkdir` `basename` `pushd` `popd` `cp` `*` `dirname` `stat` `pwd` `cd` |
 | 📝 | **[Viewing & Editing Files](notes/viewing-editing-files.md)** | `cat` `head` `man` `tail` `diff` `vi` |
-| 🔍 | **[Searching](notes/searching.md)** | `which` `grep` `find` `xargs` `locate` `command` |
+| 🔍 | **[Searching](notes/searching.md)** | `which` `grep` `find` `xargs` `locate` `command` `egrep` |
 | ✂️ | **[Text Processing](notes/text-processing.md)** | `echo` `awk` `tr` `sort` `uniq` `tee` `cut` `column` `wc` `sed` `printf` |
 | 🔀 | **[Pipes, Redirection & Operators](notes/pipes-redirection-operators.md)** | `\|` `&>/dev/null` `2>/dev/null` `&&` `\|\|` `&` `<` `<<` `<<<` `>` `\|&` `2>` `<(command)` `>(command)` `>&2` `\` `>>` `;` `2>&1` |
 | 👤 | **[Users & Groups](notes/users-groups.md)** | `sudo` `id` `whoami` |
@@ -31,7 +31,7 @@
 | 🔑 | **[SSH & Remote Access](notes/ssh-remote-access.md)** | `ssh-keygen` |
 | 🧬 | **[Binary, Encoding & Compression](notes/binary-encoding-compression.md)** | `bc` `strings` `dd` `hexedit` `xxd` `md5sum` `hashid` `hash-identifier` `base64` |
 | 📦 | **[System & Packages](notes/system-packages.md)** | `uname` `uptime` `date` `apt` `notify-send` `dunst` `paru` |
-| 🗂️ | **[System & Device Files](notes/system-device-files.md)** | `/dev/null` `/dev/zero` `/dev/urandom` `/etc/` `/tmp/` `/usr/share/seclists/` `/opt/` `/var/log/auth.log` `/bin/bash` `/etc/passwd` `/etc/ssh/` `/usr/local/` `~/.bashrc` `~/.zshrc` `/etc/crontab` `/etc/cron.*` |
+| 🗂️ | **[System & Device Files](notes/system-device-files.md)** | `/dev/null` `/dev/zero` `/dev/urandom` `/etc/` `/tmp/` `/usr/share/seclists/` `/opt/` `/var/log/auth.log` `/bin/bash` `/etc/passwd` `/etc/ssh/` `/usr/local/` `~/.bashrc` `~/.zshrc` `/etc/crontab` `/etc/cron.*` `/etc/ssh/sshd_config` `/etc/services` |
 
 ### 🐚 Bash Scripting
 

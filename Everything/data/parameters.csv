@@ -181,6 +181,15 @@ grep,(...)?,Makes the whole group optional,grep -E 'https?://(www\.)?' urls.txt
 grep,(?<=...),Lookbehind (-P): the match must come right after ... (which isn't shown),grep -oP '(?<=from )[0-9.]+' auth.log
 grep,\d,Perl regex (-P): any digit,grep -oP '\d+' file.txt
 grep,\s,"Perl regex (-P): a whitespace character (space, tab)",grep -oP 'port\s\d+' auth.log
+grep,-r,Searches every file inside a folder and its subfolders,"grep -r ""password"" /var/www/"
+grep,-R,"Like -r, but also follows symbolic links","grep -R ""password"" /etc/"
+grep,-w,"Matches whole words only (root, not rootkit)",grep -w root /etc/passwd
+grep,-F,Fixed string: no regex; special characters are taken literally,"grep -F ""1.2.3.4"" access.log"
+grep,\|,OR in basic regex (without -E),"grep ""root\|admin"" /etc/passwd"
+grep,\b,Word boundary: the start or end of a word,grep -P '\bport\b' sshd_config
+grep,(?=...),Lookahead (-P): the match must be followed by ... (which isn't shown),grep -oP '\w+(?=:x:0:)' /etc/passwd
+grep,-vE '^(#|$)',Hides comments and empty lines (clean view of a config file),"grep -vE '^(#|$)' /etc/ssh/sshd_config"
+grep,"""[p]attern""","Trick: the grep process doesn't match its own pattern, so it doesn't show in ps",ps aux | grep '[s]shd'
 find,-size,Filters the search by file size,find -size 1033c
 find,-perm -o+w,Finds files that others can write to,"find / -type f -name ""*.sh"" -user root -perm -o+w 2>/dev/null"
 find,-perm -2000,Finds files with the SGID permission,find / -perm -2000 2>/dev/null

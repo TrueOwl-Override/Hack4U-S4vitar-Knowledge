@@ -2,7 +2,7 @@
 
 > Special device files and system paths you read from or write to.
 
-**Linux Commands** · **16** commands · **1** parameters  ·  [⬅ Back to index](../README.md)
+**Linux Commands** · **18** commands · **1** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -24,6 +24,8 @@
 | [`~/.zshrc`](#cmd-zshrc) | Same as ~/.bashrc but for Zsh |
 | [`/etc/crontab`](#cmd-etc-crontab) | System-wide cron jobs (it has an extra column for the user that runs each job) |
 | [`/etc/cron.*`](#cmd-etc-cron) | Folders with scheduled scripts: cron.d, cron.hourly, cron.daily, cron.weekly, cron.monthly |
+| [`/etc/ssh/sshd_config`](#cmd-etc-ssh-sshd-config) | SSH server settings (port, PermitRootLogin, PasswordAuthentication...) |
+| [`/etc/services`](#cmd-etc-services) | List of well-known port numbers and their service names |
 
 ---
 
@@ -249,6 +251,34 @@ Folders with scheduled scripts: cron.d, cron.hourly, cron.daily, cron.weekly, cr
 
 ```bash
 ls -la /etc/cron.*
+```
+
+<sub>[⬆ Back to top](#commands)</sub>
+
+---
+
+<a id="cmd-etc-ssh-sshd-config"></a>
+
+## `/etc/ssh/sshd_config`
+
+SSH server settings (port, PermitRootLogin, PasswordAuthentication...)
+
+```bash
+grep -vE '^(#|$)' /etc/ssh/sshd_config
+```
+
+<sub>[⬆ Back to top](#commands)</sub>
+
+---
+
+<a id="cmd-etc-services"></a>
+
+## `/etc/services`
+
+List of well-known port numbers and their service names
+
+```bash
+grep -w "22/tcp" /etc/services
 ```
 
 <sub>[⬆ Back to top](#commands)</sub>

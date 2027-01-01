@@ -4,7 +4,7 @@
 
 **Everything I've learned from every course, mixed together and grouped by what it does, with copy-ready examples.**
 
-![Commands](https://img.shields.io/badge/commands-272-2ea44f?style=for-the-badge) ![Parameters](https://img.shields.io/badge/parameters-579-0969da?style=for-the-badge) ![Categories](https://img.shields.io/badge/categories-25-8250df?style=for-the-badge)
+![Commands](https://img.shields.io/badge/commands-275-2ea44f?style=for-the-badge) ![Parameters](https://img.shields.io/badge/parameters-588-0969da?style=for-the-badge) ![Categories](https://img.shields.io/badge/categories-25-8250df?style=for-the-badge)
 
 🌐 **Searchable web version:** [`docs/index.html`](docs/index.html)
 
@@ -20,7 +20,7 @@
 |:-:|:--|:--|
 | 📁 | **[Navigation & Files](notes/navigation-files.md)** | `pwd` `ls` `cd` `mkdir` `touch` `cp` `ln` `rm` `file` `stat` `*` `readlink` `basename` `pushd` `popd` `mv` `shred` `rsync` `dirname` |
 | 📝 | **[Viewing & Editing Files](notes/viewing-editing-files.md)** | `cat` `more` `less` `head` `tail` `rev` `diff` `nano` `vi` `man` `cmp` |
-| 🔍 | **[Searching](notes/searching.md)** | `find` `grep` `which` `command` `xargs` `locate` |
+| 🔍 | **[Searching](notes/searching.md)** | `find` `grep` `which` `command` `xargs` `locate` `egrep` |
 | ✂️ | **[Text Processing](notes/text-processing.md)** | `echo` `awk` `cut` `tr` `sed` `sort` `wc` `uniq` `tee` `sponge` `column` `printf` |
 | 🔀 | **[Pipes, Redirection & Operators](notes/pipes-redirection-operators.md)** | `\|` `;` `&&` `\|\|` `&` `>` `>>` `2>/dev/null` `2>&1` `&>/dev/null` `exec` `disown` `<` `<<` `<<<` `\|&` `2>` `<(command)` `>(command)` `>&2` `\` |
 | 👤 | **[Users & Groups](notes/users-groups.md)** | `whoami` `id` `sudo` `su` `useradd` `usermod` `passwd` `groupadd` |
@@ -31,7 +31,7 @@
 | 🔑 | **[SSH & Remote Access](notes/ssh-remote-access.md)** | `ssh` `sshpass` `ssh-keygen` `ssh-copy-id` |
 | 🧬 | **[Binary, Encoding & Compression](notes/binary-encoding-compression.md)** | `strings` `xxd` `ghex` `base64` `md5sum` `bc` `7z` `dd` `hexedit` `dump` `extundelete` `restore` `ext4magic` `photorec` `debugfs` `tar` `hashid` `hash-identifier` |
 | 📦 | **[System & Packages](notes/system-packages.md)** | `apt` `parrot-upgrade` `reboot` `neofetch` `uname` `uptime` `date` `notify-send` `dunst` `mount` `umount` `lsblk` `fstrim` `df` `sync` `mkfs.ext4` `blkdiscard` `nvme` `systemctl` `paru` |
-| 🗂️ | **[System & Device Files](notes/system-device-files.md)** | `/dev/null` `/dev/zero` `/dev/urandom` `/etc/` `/tmp/` `/usr/share/seclists/` `/opt/` `/var/log/auth.log` `/bin/bash` `/etc/passwd` `/etc/ssh/` `/usr/local/` `~/.bashrc` `~/.zshrc` `/etc/crontab` `/etc/cron.*` |
+| 🗂️ | **[System & Device Files](notes/system-device-files.md)** | `/dev/null` `/dev/zero` `/dev/urandom` `/etc/` `/tmp/` `/usr/share/seclists/` `/opt/` `/var/log/auth.log` `/bin/bash` `/etc/passwd` `/etc/ssh/` `/usr/local/` `~/.bashrc` `~/.zshrc` `/etc/crontab` `/etc/cron.*` `/etc/ssh/sshd_config` `/etc/services` |
 | 🌿 | **[Git](notes/git.md)** | `git clone` `git log` `git show` `git branch` `git checkout` `git tag` `git add` `git commit` `git push` |
 
 ### 🐚 Bash Scripting
