@@ -2,7 +2,7 @@
 
 > Special device files and system paths you read from or write to.
 
-**Linux Commands** · **12** commands · **1** parameters  ·  [⬅ Back to index](../README.md)
+**Linux Commands** · **16** commands · **1** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -20,6 +20,10 @@
 | [`/etc/passwd`](#cmd-etc-passwd) | List of the system's users, one per line (user:x:UID:GID:info:home:shell) |
 | [`/etc/ssh/`](#cmd-etc-ssh) | SSH client and server configuration (sshd_config) and host keys |
 | [`/usr/local/`](#cmd-usr-local) | Programs and scripts installed by hand by the admin (bin/ sbin/ share/) |
+| [`~/.bashrc`](#cmd-bashrc) | Bash config loaded by every new interactive shell (aliases, PATH, functions) |
+| [`~/.zshrc`](#cmd-zshrc) | Same as ~/.bashrc but for Zsh |
+| [`/etc/crontab`](#cmd-etc-crontab) | System-wide cron jobs (it has an extra column for the user that runs each job) |
+| [`/etc/cron.*`](#cmd-etc-cron) | Folders with scheduled scripts: cron.d, cron.hourly, cron.daily, cron.weekly, cron.monthly |
 
 ---
 
@@ -189,6 +193,62 @@ Programs and scripts installed by hand by the admin (bin/ sbin/ share/)
 
 ```bash
 ls -l /usr/local/bin/
+```
+
+<sub>[⬆ Back to top](#commands)</sub>
+
+---
+
+<a id="cmd-bashrc"></a>
+
+## `~/.bashrc`
+
+Bash config loaded by every new interactive shell (aliases, PATH, functions)
+
+```bash
+source ~/.bashrc
+```
+
+<sub>[⬆ Back to top](#commands)</sub>
+
+---
+
+<a id="cmd-zshrc"></a>
+
+## `~/.zshrc`
+
+Same as ~/.bashrc but for Zsh
+
+```bash
+source ~/.zshrc
+```
+
+<sub>[⬆ Back to top](#commands)</sub>
+
+---
+
+<a id="cmd-etc-crontab"></a>
+
+## `/etc/crontab`
+
+System-wide cron jobs (it has an extra column for the user that runs each job)
+
+```bash
+cat /etc/crontab
+```
+
+<sub>[⬆ Back to top](#commands)</sub>
+
+---
+
+<a id="cmd-etc-cron"></a>
+
+## `/etc/cron.*`
+
+Folders with scheduled scripts: cron.d, cron.hourly, cron.daily, cron.weekly, cron.monthly
+
+```bash
+ls -la /etc/cron.*
 ```
 
 <sub>[⬆ Back to top](#commands)</sub>

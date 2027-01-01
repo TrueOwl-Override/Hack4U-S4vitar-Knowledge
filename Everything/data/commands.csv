@@ -177,6 +177,10 @@ System & Device Files,/bin/bash,Path of the Bash binary (the one the shebang poi
 System & Device Files,/etc/passwd,"List of the system's users, one per line (user:x:UID:GID:info:home:shell)",cat /etc/passwd
 System & Device Files,/etc/ssh/,SSH client and server configuration (sshd_config) and host keys,ls -l /etc/ssh/
 System & Device Files,/usr/local/,Programs and scripts installed by hand by the admin (bin/ sbin/ share/),ls -l /usr/local/bin/
+System & Device Files,~/.bashrc,"Bash config loaded by every new interactive shell (aliases, PATH, functions)",source ~/.bashrc
+System & Device Files,~/.zshrc,Same as ~/.bashrc but for Zsh,source ~/.zshrc
+System & Device Files,/etc/crontab,System-wide cron jobs (it has an extra column for the user that runs each job),cat /etc/crontab
+System & Device Files,/etc/cron.*,"Folders with scheduled scripts: cron.d, cron.hourly, cron.daily, cron.weekly, cron.monthly",ls -la /etc/cron.*
 Git,git clone,"Downloads a full copy of a remote repository (like GitHub), with all its files and history",git clone https://github.com/user/project.git
 Git,git log,"Lists every commit in the project with its ID, author, date and message",git log
 Git,git show,Shows the details and changes applied in a specific commit,git show a1b2c3d
@@ -202,6 +206,8 @@ Script Basics,$BASHPID,"Real PID of the process, also inside subshells",echo $BA
 Script Basics,{ },Groups commands in the current shell (variables persist; needs ; before }),{ cmd1; cmd2; }
 Script Basics,:,Null command: does nothing and always returns 0 (handy for while : or : ${var:=value}),while :; do sleep 1; done
 Script Basics,$?,Exit code of the last command (0 = success; anything else = error),"ping -c 1 -W 1 10.10.10.5 &>/dev/null; echo $?"
+Script Basics,.,"Same as source: runs a script in the current shell, so its variables and functions stay",. ./functions.sh
+Script Basics,${BASH_SOURCE[0]},"Path of the current script file (right even when it's sourced, unlike $0)","cd ""$(dirname ""${BASH_SOURCE[0]}"")"""
 Variables & Arithmetic,"variable=""Hello""",Declares a variable and assigns it some text (no spaces around the =),"greeting=""Hello""; echo $greeting"
 Variables & Arithmetic,$variable or ${variable},Reads a variable's value; the braces mark where the name ends when it's stuck to other text,"file=""data""; echo ""${file}_backup.txt"""
 Variables & Arithmetic,${color_variable},Variables that hold ANSI color codes; put one before the text to color it and close with the end-color variable,"greenColour=""\e[0;32m\033[1m""; endColour=""\033[0m\e[0m""; echo -e ""${greenColour}[+] Hello${endColour}"""

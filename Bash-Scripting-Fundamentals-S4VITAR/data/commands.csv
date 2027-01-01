@@ -13,6 +13,8 @@ Navigation & Files,cp,Copies files or folders from one place to another,cp file.
 Navigation & Files,*,"Wildcard that matches anything, to select several files at once",ls *.txt
 Navigation & Files,dirname,"Keeps just the path, without the file name",dirname /tmp/scan.txt
 Navigation & Files,stat,"Shows detailed info about a file or directory: permissions, size and access/modification dates",stat file.txt
+Navigation & Files,pwd,Shows the full path of the current directory,pwd
+Navigation & Files,cd,Changes directory,cd /var/log
 Viewing & Editing Files,cat,Prints a file's contents to the terminal,cat notes.txt
 Viewing & Editing Files,head,Shows the first lines of a file or text (10 by default),head -n 1 file.txt
 Viewing & Editing Files,man,Opens the manual of a command,man bc
@@ -24,6 +26,7 @@ Searching,grep,Searches and filters lines of text that match a pattern,"grep ""e
 Searching,find,"Searches for files and folders by criteria (name, type, permissions, date, etc.)","find /home -name ""*.txt"""
 Searching,xargs,Takes a command's output and uses it as the arguments of another command,"find . -name ""*.log"" | xargs ls -l"
 Searching,locate,Finds files by name using a prebuilt database; fast (refresh it with updatedb),locate seclists
+Searching,command,"With -v, shows the path of a command, similar to which",command -v python3
 Text Processing,echo,Prints text or a variable's value to the terminal,"echo ""Hello world"""
 Text Processing,awk,Processes and filters text by columns,awk '{print $2}' data.txt
 Text Processing,tr,Translates or replaces characters of the incoming text with others,"echo ""a:b:c"" | tr ':' ' '"
@@ -76,6 +79,7 @@ Processes & Scheduling,kill,Ends a process by its PID,kill 1234
 Processes & Scheduling,sleep,Pauses for a given number of seconds,sleep 5
 Processes & Scheduling,pgrep,Finds a process's PID by name,pgrep -x nginx
 Processes & Scheduling,time,Measures how long a command takes to run,time sleep 2
+Processes & Scheduling,crontab,"Lets you view, create and edit a user's Cron jobs (scheduled tasks)",crontab -l
 Networking,ping,Sends packets to a host to check if it's reachable,ping -c 1 192.168.100.1
 Networking,hostname,Shows or changes the machine's network name,hostname
 Networking,ip,Shows and manages network interfaces and their IPs,ip a
@@ -117,6 +121,10 @@ System & Device Files,/bin/bash,Path of the Bash binary (the one the shebang poi
 System & Device Files,/etc/passwd,"List of the system's users, one per line (user:x:UID:GID:info:home:shell)",cat /etc/passwd
 System & Device Files,/etc/ssh/,SSH client and server configuration (sshd_config) and host keys,ls -l /etc/ssh/
 System & Device Files,/usr/local/,Programs and scripts installed by hand by the admin (bin/ sbin/ share/),ls -l /usr/local/bin/
+System & Device Files,~/.bashrc,"Bash config loaded by every new interactive shell (aliases, PATH, functions)",source ~/.bashrc
+System & Device Files,~/.zshrc,Same as ~/.bashrc but for Zsh,source ~/.zshrc
+System & Device Files,/etc/crontab,System-wide cron jobs (it has an extra column for the user that runs each job),cat /etc/crontab
+System & Device Files,/etc/cron.*,"Folders with scheduled scripts: cron.d, cron.hourly, cron.daily, cron.weekly, cron.monthly",ls -la /etc/cron.*
 Script Basics,(command),"Runs the command in a subshell, a child process separate from the main script",(ping -c 1 192.168.1.1) &
 Script Basics,$(),Runs the command inside the parentheses and uses its output (command substitution),"echo ""I'm in $(pwd)"""
 Script Basics,$$,Special variable with the PID of the current shell,echo $$
@@ -132,6 +140,8 @@ Script Basics,$BASHPID,"Real PID of the process, also inside subshells",echo $BA
 Script Basics,{ },Groups commands in the current shell (variables persist; needs ; before }),{ cmd1; cmd2; }
 Script Basics,:,Null command: does nothing and always returns 0 (handy for while : or : ${var:=value}),while :; do sleep 1; done
 Script Basics,$?,Exit code of the last command (0 = success; anything else = error),"ping -c 1 -W 1 10.10.10.5 &>/dev/null; echo $?"
+Script Basics,.,"Same as source: runs a script in the current shell, so its variables and functions stay",. ./functions.sh
+Script Basics,${BASH_SOURCE[0]},"Path of the current script file (right even when it's sourced, unlike $0)","cd ""$(dirname ""${BASH_SOURCE[0]}"")"""
 Variables & Arithmetic,declare,"Declares variables with attributes, for example making them integers",declare -i counter=0
 Variables & Arithmetic,array=(1 2 3),"Declares an array (a list of values); in zsh indexes start at 1, so test it in bash",my_array=(1 2 3 4)
 Variables & Arithmetic,"variable=""Hello""",Declares a variable and assigns it some text (no spaces around the =),"greeting=""Hello""; echo $greeting"

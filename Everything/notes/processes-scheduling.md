@@ -2,7 +2,7 @@
 
 > See what's running, limit or repeat commands, and schedule jobs with cron.
 
-**Linux Commands** · **10** commands · **13** parameters  ·  [⬅ Back to index](../README.md)
+**Linux Commands** · **10** commands · **14** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -158,6 +158,7 @@ crontab -l
 | `* * * * * command` | Cron job format: Minute Hour Day-of-month Month Day-of-week Command; * means every value (every minute, hour, etc.) | `* * * * * /home/user/script.sh` |
 | `*/3 * * * *` | */N means every N units; this one runs every 3 minutes | `*/3 * * * * /home/user/script.sh` |
 | `* * * * 6` | The 5th field is the day of the week: 0 or 7 Sunday ... 6 Saturday; this one runs every minute on Saturdays | `* * * * 6 /home/user/script.sh` |
+| `-l` | Lists the current user's cron jobs | `crontab -l` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 

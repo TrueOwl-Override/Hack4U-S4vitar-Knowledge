@@ -2,7 +2,7 @@
 
 > See what's running, limit or repeat commands, and schedule jobs with cron.
 
-**Linux Commands** · **7** commands · **6** parameters  ·  [⬅ Back to index](../README.md)
+**Linux Commands** · **8** commands · **7** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -15,6 +15,7 @@
 | [`sleep`](#cmd-sleep) | Pauses for a given number of seconds |
 | [`pgrep`](#cmd-pgrep) | Finds a process's PID by name |
 | [`time`](#cmd-time) | Measures how long a command takes to run |
+| [`crontab`](#cmd-crontab) | Lets you view, create and edit a user's Cron jobs (scheduled tasks) |
 
 ---
 
@@ -129,5 +130,23 @@ Measures how long a command takes to run
 ```bash
 time sleep 2
 ```
+
+<sub>[⬆ Back to top](#commands)</sub>
+
+---
+
+<a id="cmd-crontab"></a>
+
+## `crontab`
+
+Lets you view, create and edit a user's Cron jobs (scheduled tasks)
+
+```bash
+crontab -l
+```
+
+| Parameter | What it does | Example |
+|:--|:--|:--|
+| `-l` | Lists the current user's cron jobs | `crontab -l` |
 
 <sub>[⬆ Back to top](#commands)</sub>

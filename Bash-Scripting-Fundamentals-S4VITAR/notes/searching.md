@@ -2,7 +2,7 @@
 
 > Find files anywhere on the system and locate where commands live.
 
-**Linux Commands** · **5** commands · **53** parameters  ·  [⬅ Back to index](../README.md)
+**Linux Commands** · **6** commands · **54** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -13,6 +13,7 @@
 | [`find`](#cmd-find) | Searches for files and folders by criteria (name, type, permissions, date, etc.) |
 | [`xargs`](#cmd-xargs) | Takes a command's output and uses it as the arguments of another command |
 | [`locate`](#cmd-locate) | Finds files by name using a prebuilt database; fast (refresh it with updatedb) |
+| [`command`](#cmd-command) | With -v, shows the path of a command, similar to which |
 
 ---
 
@@ -146,5 +147,23 @@ Finds files by name using a prebuilt database; fast (refresh it with updatedb)
 ```bash
 locate seclists
 ```
+
+<sub>[⬆ Back to top](#commands)</sub>
+
+---
+
+<a id="cmd-command"></a>
+
+## `command`
+
+With -v, shows the path of a command, similar to which
+
+```bash
+command -v python3
+```
+
+| Parameter | What it does | Example |
+|:--|:--|:--|
+| `-v` | Shows the path of a command, similar to which | `command -v python3` |
 
 <sub>[⬆ Back to top](#commands)</sub>

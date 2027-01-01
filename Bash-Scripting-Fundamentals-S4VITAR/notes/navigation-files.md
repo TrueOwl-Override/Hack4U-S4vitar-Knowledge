@@ -2,7 +2,7 @@
 
 > Move around the filesystem and create, copy, delete and inspect files and folders.
 
-**Linux Commands** · **14** commands · **10** parameters  ·  [⬅ Back to index](../README.md)
+**Linux Commands** · **16** commands · **12** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -22,6 +22,8 @@
 | [`*`](#cmd-sym-42) | Wildcard that matches anything, to select several files at once |
 | [`dirname`](#cmd-dirname) | Keeps just the path, without the file name |
 | [`stat`](#cmd-stat) | Shows detailed info about a file or directory: permissions, size and access/modification dates |
+| [`pwd`](#cmd-pwd) | Shows the full path of the current directory |
+| [`cd`](#cmd-cd) | Changes directory |
 
 ---
 
@@ -54,6 +56,7 @@ ls /etc
 | `-l /usr/bin/sh` | On a link, shows where it points (sh → dash or bash) | `ls -l /usr/bin/sh` |
 | `-l` | Detailed listing (permissions, owner, size, date) | `ls -l /etc` |
 | `-ld` | Shows the directory's own details (permissions, owner) instead of listing its content | `ls -ld /etc/ssh` |
+| `-la` | Combines -l (details) and -a (hidden files) | `ls -la /etc/cron.d` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 
@@ -226,6 +229,10 @@ Keeps just the path, without the file name
 dirname /tmp/scan.txt
 ```
 
+| Parameter | What it does | Example |
+|:--|:--|:--|
+| `"$0"` | Folder where the script lives (to load files that sit next to it) | `source "$(dirname "$0")/lib/utils.sh"` |
+
 <sub>[⬆ Back to top](#commands)</sub>
 
 ---
@@ -244,5 +251,33 @@ stat file.txt
 |:--|:--|:--|
 | `-c%s` | Prints only the size in bytes | `stat -c%s file.txt` |
 | `-c%U` | Prints only the owner's user name | `stat -c%U /etc/shadow` |
+
+<sub>[⬆ Back to top](#commands)</sub>
+
+---
+
+<a id="cmd-pwd"></a>
+
+## `pwd`
+
+Shows the full path of the current directory
+
+```bash
+pwd
+```
+
+<sub>[⬆ Back to top](#commands)</sub>
+
+---
+
+<a id="cmd-cd"></a>
+
+## `cd`
+
+Changes directory
+
+```bash
+cd /var/log
+```
 
 <sub>[⬆ Back to top](#commands)</sub>

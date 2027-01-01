@@ -2,7 +2,7 @@
 
 > Move around the filesystem and create, copy, delete and inspect files and folders.
 
-**Linux Commands** · **19** commands · **32** parameters  ·  [⬅ Back to index](../README.md)
+**Linux Commands** · **19** commands · **34** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -67,6 +67,7 @@ ls /etc
 | `~/.local/share/Trash/files/` | Trash folder of the desktop (files deleted with rm never go here) | `ls ~/.local/share/Trash/files/` |
 | `/mnt` | Folder used to temporarily mount disks and partitions | `sudo mount /dev/nvme0n1p3 /mnt && ls /mnt/Users/` |
 | `-ld` | Shows the directory's own details (permissions, owner) instead of listing its content | `ls -ld /etc/ssh` |
+| `-la` | Combines -l (details) and -a (hidden files) | `ls -la /etc/cron.d` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 
@@ -347,5 +348,9 @@ Keeps just the path, without the file name
 ```bash
 dirname /tmp/scan.txt
 ```
+
+| Parameter | What it does | Example |
+|:--|:--|:--|
+| `"$0"` | Folder where the script lives (to load files that sit next to it) | `source "$(dirname "$0")/lib/utils.sh"` |
 
 <sub>[⬆ Back to top](#commands)</sub>

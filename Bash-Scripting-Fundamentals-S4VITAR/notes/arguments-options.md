@@ -2,7 +2,7 @@
 
 > Read what's passed to your script: positional arguments and flags parsed with getopts.
 
-**Bash Scripting** · **6** commands · **2** parameters  ·  [⬅ Back to index](../README.md)
+**Bash Scripting** · **6** commands · **3** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -59,6 +59,10 @@ All the arguments, each kept separate; always prefer "$@" over "$*"
 ```bash
 for a in "$@"; do echo "[$a]"; done
 ```
+
+| Parameter | What it does | Example |
+|:--|:--|:--|
+| `${@:-list}` | Default list of arguments when none are given | `for port in ${@:-22 80 443}; do echo $port; done` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 

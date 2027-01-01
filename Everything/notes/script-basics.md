@@ -2,7 +2,7 @@
 
 > The building blocks of every script: the shebang, exit codes, command substitution and subshells.
 
-**Bash Scripting** · **16** commands · **12** parameters  ·  [⬅ Back to index](../README.md)
+**Bash Scripting** · **18** commands · **15** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -24,6 +24,8 @@
 | [`{ }`](#cmd-sym-123-125) | Groups commands in the current shell (variables persist; needs ; before }) |
 | [`:`](#cmd-sym-58) | Null command: does nothing and always returns 0 (handy for while : or : ${var:=value}) |
 | [`$?`](#cmd-sym-36-63) | Exit code of the last command (0 = success; anything else = error) |
+| [`.`](#cmd-sym-46) | Same as source: runs a script in the current shell, so its variables and functions stay |
+| [`${BASH_SOURCE[0]}`](#cmd-bash-source-0) | Path of the current script file (right even when it's sourced, unlike $0) |
 
 ---
 
@@ -178,6 +180,9 @@ set -u
 | Parameter | What it does | Example |
 |:--|:--|:--|
 | `-u` | Aborts the script if you use an undefined variable | `set -u` |
+| `-e` | Stops the script as soon as a command fails | `set -e` |
+| `-o pipefail` | A pipeline fails if any of its commands fails (not only the last one) | `set -o pipefail` |
+| `-euo pipefail` | Strict mode: -e, -u and pipefail together at the top of the script | `set -euo pipefail` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 
@@ -275,6 +280,34 @@ Exit code of the last command (0 = success; anything else = error)
 
 ```bash
 ping -c 1 -W 1 10.10.10.5 &>/dev/null; echo $?
+```
+
+<sub>[⬆ Back to top](#commands)</sub>
+
+---
+
+<a id="cmd-sym-46"></a>
+
+## `.`
+
+Same as source: runs a script in the current shell, so its variables and functions stay
+
+```bash
+. ./functions.sh
+```
+
+<sub>[⬆ Back to top](#commands)</sub>
+
+---
+
+<a id="cmd-bash-source-0"></a>
+
+## `${BASH_SOURCE[0]}`
+
+Path of the current script file (right even when it's sourced, unlike $0)
+
+```bash
+cd "$(dirname "${BASH_SOURCE[0]}")"
 ```
 
 <sub>[⬆ Back to top](#commands)</sub>

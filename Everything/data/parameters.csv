@@ -257,9 +257,11 @@ ls,/home,"Folder holding each user's personal directory (/home/mary, /home/john)
 ls,~/.local/share/Trash/files/,Trash folder of the desktop (files deleted with rm never go here),ls ~/.local/share/Trash/files/
 ls,/mnt,Folder used to temporarily mount disks and partitions,sudo mount /dev/nvme0n1p3 /mnt && ls /mnt/Users/
 ls,-ld,"Shows the directory's own details (permissions, owner) instead of listing its content",ls -ld /etc/ssh
+ls,-la,Combines -l (details) and -a (hidden files),ls -la /etc/cron.d
 crontab,* * * * * command,"Cron job format: Minute Hour Day-of-month Month Day-of-week Command; * means every value (every minute, hour, etc.)",* * * * * /home/user/script.sh
 crontab,*/3 * * * *,*/N means every N units; this one runs every 3 minutes,*/3 * * * * /home/user/script.sh
 crontab,* * * * 6,The 5th field is the day of the week: 0 or 7 Sunday ... 6 Saturday; this one runs every minute on Saturdays,* * * * 6 /home/user/script.sh
+crontab,-l,Lists the current user's cron jobs,crontab -l
 watch,-n 1,Sets the interval in seconds between runs; here every 1 second,watch -n 1 ls -l /tmp
 more,v,"From inside more, opens visual mode (the vi editor) on the content",v (inside more)
 more,:set shell=/bin/bash,"Once in visual mode (after Esc + Shift + :), sets Bash as the shell to use",:set shell=/bin/bash
@@ -463,12 +465,17 @@ readlink,-f,Follows every link to the real path; with /proc/$$/exe shows the rea
 uptime,-p,Shows the uptime in a readable format,uptime -p
 ip,a,Lists the interfaces with their IP addresses,ip a | grep inet | head -n 1 | awk '{print $2}'
 ip,-4 addr show,Shows the IPv4 of an interface; pair it with grep -oP to pull just the IP,ip -4 addr show eth0 | grep -oP '(?<=inet\s)\d+(\.\d+){3}'
+ip,route get,Shows which interface and source IP would be used to reach an address,ip route get 1.1.1.1
 bc,scale=2,Sets how many decimals bc uses,"echo ""scale=2; 10/3"" | bc"
 bc,sqrt(),Square root (add scale for decimals),"echo ""scale=2; sqrt(2)"" | bc"
 bc,^,Power in bc (in Bash it's ** instead),"echo ""2^10"" | bc"
 set,-u,Aborts the script if you use an undefined variable,set -u
+set,-e,Stops the script as soon as a command fails,set -e
+set,-o pipefail,A pipeline fails if any of its commands fails (not only the last one),set -o pipefail
+set,-euo pipefail,"Strict mode: -e, -u and pipefail together at the top of the script",set -euo pipefail
 dig,+short,Shows only the resolved IP,dig +short scanme.nmap.org
 nc,-nlvp,"Leaves a listener on a port (n no DNS, l listen, v verbose, p port)",nc -nlvp 443
+nc,-w,Timeout in seconds for the connection (it gives up if there's no answer),nc -w 2 10.10.10.5 80
 "$1, $2...",${1:-default},"Takes the first argument, or a default value if there isn't one",target=${1:-scanme.nmap.org}
 "$1, $2...",${10},"From argument 10 on, you need braces",echo ${10}
 $(),`command`,"Backticks do the same as $(...), capturing a command's output (he prefers $(...))",ip=`whoami`
@@ -569,3 +576,5 @@ local,-a,Local indexed array,local -a ports=(22 80 443)
 local,-A,Local associative array (key=value),local -A users=([root]=0)
 stat,-c%s,Prints only the size in bytes,stat -c%s file.txt
 stat,-c%U,Prints only the owner's user name,stat -c%U /etc/shadow
+dirname,"""$0""",Folder where the script lives (to load files that sit next to it),"source ""$(dirname ""$0"")/lib/utils.sh"""
+$@,${@:-list},Default list of arguments when none are given,"for port in ${@:-22 80 443}; do echo $port; done"

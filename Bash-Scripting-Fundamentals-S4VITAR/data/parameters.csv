@@ -99,6 +99,7 @@ which,tool &>/dev/null,Checks quietly whether a tool is installed (exit code 0 i
 ls,-l /usr/bin/sh,"On a link, shows where it points (sh → dash or bash)",ls -l /usr/bin/sh
 ls,-l,"Detailed listing (permissions, owner, size, date)",ls -l /etc
 ls,-ld,"Shows the directory's own details (permissions, owner) instead of listing its content",ls -ld /etc/ssh
+ls,-la,Combines -l (details) and -a (hidden files),ls -la /etc/cron.d
 sudo,pacman -S,Arch Linux: installs a package,sudo pacman -S dash
 sudo,su,Switches to the root session permanently until you exit,sudo su
 ln,-sf,Creates a symbolic link and replaces it if it already exists,sudo ln -sf /usr/bin/dash /usr/bin/sh
@@ -112,6 +113,7 @@ readlink,-f,Follows every link to the real path; with /proc/$$/exe shows the rea
 uptime,-p,Shows the uptime in a readable format,uptime -p
 ip,a,Lists the interfaces with their IP addresses,ip a | grep inet | head -n 1 | awk '{print $2}'
 ip,-4 addr show,Shows the IPv4 of an interface; pair it with grep -oP to pull just the IP,ip -4 addr show eth0 | grep -oP '(?<=inet\s)\d+(\.\d+){3}'
+ip,route get,Shows which interface and source IP would be used to reach an address,ip route get 1.1.1.1
 declare,-a,Declares the variable as an array,declare -a my_array=(1 2 3 4)
 declare,-A,Declares an associative array (keys are text instead of numbers),declare -A students; students[marcelo]=30; echo ${students[marcelo]}
 declare,-i,"Makes the variable an integer, so its value is treated as a number",declare -i counter=0
@@ -160,6 +162,9 @@ awk,NR>1 {print $N},Skips the first line (the header) and prints a field,ss -tn 
 awk,'$N ~ /regex/',Prints the lines whose field N matches the regex,awk -F: '$7 ~ /bash/' /etc/passwd
 awk,'$N !~ /regex/',Prints the lines whose field N does NOT match the regex,awk -F: '$7 !~ /nologin/' /etc/passwd
 set,-u,Aborts the script if you use an undefined variable,set -u
+set,-e,Stops the script as soon as a command fails,set -e
+set,-o pipefail,A pipeline fails if any of its commands fails (not only the last one),set -o pipefail
+set,-euo pipefail,"Strict mode: -e, -u and pipefail together at the top of the script",set -euo pipefail
 "variable=""Hello""",${name:-default},"Uses 'default' if the variable is empty, without assigning it",echo ${name:-Marcelo}
 "variable=""Hello""",${name:=default},Uses 'default' and also assigns it to the variable,echo ${name:=Marcelo}
 "variable=""Hello""",${var##*:},Removes the longest match from the start (here everything up to the last :),port=${addr##*:}
@@ -205,6 +210,7 @@ set,-u,Aborts the script if you use an undefined variable,set -u
 "variable=""Hello""",${var//?/*},Replaces every character with * (masks a password),"echo ""${password//?/*}"""
 dig,+short,Shows only the resolved IP,dig +short scanme.nmap.org
 nc,-nlvp,"Leaves a listener on a port (n no DNS, l listen, v verbose, p port)",nc -nlvp 443
+nc,-w,Timeout in seconds for the connection (it gives up if there's no answer),nc -w 2 10.10.10.5 80
 tr,"' ' ','",Replaces spaces with commas,"echo ""a b c"" | tr ' ' ','"
 tr,':' ' ',"Replaces every "":"" with a space in the processed text","echo ""a:b:c"" | tr ':' ' '"
 tr,' ' '\n',Turns spaces into newlines,"echo ""a b c"" | tr ' ' '\n'"
@@ -376,3 +382,7 @@ local,-a,Local indexed array,local -a ports=(22 80 443)
 local,-A,Local associative array (key=value),local -A users=([root]=0)
 stat,-c%s,Prints only the size in bytes,stat -c%s file.txt
 stat,-c%U,Prints only the owner's user name,stat -c%U /etc/shadow
+command,-v,"Shows the path of a command, similar to which",command -v python3
+crontab,-l,Lists the current user's cron jobs,crontab -l
+dirname,"""$0""",Folder where the script lives (to load files that sit next to it),"source ""$(dirname ""$0"")/lib/utils.sh"""
+$@,${@:-list},Default list of arguments when none are given,"for port in ${@:-22 80 443}; do echo $port; done"

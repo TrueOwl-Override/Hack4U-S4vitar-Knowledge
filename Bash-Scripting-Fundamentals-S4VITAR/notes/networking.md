@@ -2,7 +2,7 @@
 
 > Network interfaces, open ports and sockets, and raw connections with netcat.
 
-**Linux Commands** · **12** commands · **11** parameters  ·  [⬅ Back to index](../README.md)
+**Linux Commands** · **12** commands · **13** parameters  ·  [⬅ Back to index](../README.md)
 
 <a id="commands"></a>
 
@@ -70,6 +70,7 @@ ip a
 |:--|:--|:--|
 | `a` | Lists the interfaces with their IP addresses | `ip a \| grep inet \| head -n 1 \| awk '{print $2}'` |
 | `-4 addr show` | Shows the IPv4 of an interface; pair it with grep -oP to pull just the IP | `ip -4 addr show eth0 \| grep -oP '(?<=inet\s)\d+(\.\d+){3}'` |
+| `route get` | Shows which interface and source IP would be used to reach an address | `ip route get 1.1.1.1` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 
@@ -120,6 +121,7 @@ nc 192.168.1.10 80
 | Parameter | What it does | Example |
 |:--|:--|:--|
 | `-nlvp` | Leaves a listener on a port (n no DNS, l listen, v verbose, p port) | `nc -nlvp 443` |
+| `-w` | Timeout in seconds for the connection (it gives up if there's no answer) | `nc -w 2 10.10.10.5 80` |
 
 <sub>[⬆ Back to top](#commands)</sub>
 
